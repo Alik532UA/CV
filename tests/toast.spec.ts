@@ -55,7 +55,7 @@ test.describe("Email toast", () => {
 
 	test.describe("clipboard available", () => {
 		test.beforeEach(async ({ page }) => {
-			await page.goto(`${SITE_BASE}/`);
+			await page.goto(`${SITE_BASE}/?stand=messengers`);
 			await waitForHydration(page);
 			await emailLink(page).waitFor({ state: "visible" });
 			await primeClipboard(page);
@@ -157,7 +157,7 @@ test.describe("Email toast", () => {
 	});
 
 	test("falls back to a mailto link when clipboard is unavailable", async ({ page }) => {
-		await page.goto(`${SITE_BASE}/`);
+		await page.goto(`${SITE_BASE}/?stand=messengers`);
 		await waitForHydration(page);
 		await emailLink(page).waitFor({ state: "visible" });
 		await page.evaluate(() => {

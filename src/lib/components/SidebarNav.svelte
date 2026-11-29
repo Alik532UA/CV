@@ -17,23 +17,32 @@
     import { pdfModal } from "$lib/controllers/PdfModalState.svelte";
     import { CONTACTS } from "$lib/config/contacts";
     import { handleEmailCopy } from "$lib/utils/emailCopy";
+    import { standMode } from "$lib/services/standMode.svelte";
+    import QrTriggerButton from "$lib/components/ui/QrTriggerButton.svelte";
 
     let { activeSection = "hero" } = $props<{ activeSection?: string }>();
 
     let t = $derived(translations[language.current]);
 
+    const handleStandContact = (e: MouseEvent) => {
+        standMode.handleContactClick(e);
+    };
+
     const contactLinks = [
-        { label: "LinkedIn", href: CONTACTS.linkedin, icon: IconLinkedIn, external: true },
-        { label: "WhatsApp", href: CONTACTS.whatsapp, icon: IconWhatsApp, external: true },
-        { label: "Telegram", href: CONTACTS.telegram, icon: IconTelegram, external: true },
-        { label: "Viber", href: CONTACTS.viber, icon: IconViber, external: true },
+        { label: "LinkedIn", href: CONTACTS.linkedin, icon: IconLinkedIn, external: true, onclick: handleStandContact },
+        { label: "WhatsApp", href: CONTACTS.whatsapp, icon: IconWhatsApp, external: true, onclick: handleStandContact },
+        { label: "Telegram", href: CONTACTS.telegram, icon: IconTelegram, external: true, onclick: handleStandContact },
+        { label: "Viber", href: CONTACTS.viber, icon: IconViber, external: true, onclick: handleStandContact },
         {
             label: "Email",
             href: `mailto:${CONTACTS.email}`,
             icon: Mail,
             external: false,
             testid: "sidebar-email-link",
-            onclick: handleEmailCopy
+            onclick: (e: MouseEvent) => {
+                if (standMode.handleContactClick(e)) return;
+                handleEmailCopy(e);
+            }
         }
     ];
 
@@ -89,6 +98,12 @@
                     <link.icon size={20} aria-hidden="true" />
                 </a>
             {/each}
+            <QrTriggerButton
+                className="contact-icon"
+                iconSize={16}
+                circleSize={24}
+                testid="sidebar-qr-btn"
+            />
         </div>
         <button class="pdf-button" onclick={() => pdfModal.open()} data-testid="sidebar-pdf-btn">
             <FileText size={18} aria-hidden="true" />
@@ -111,7 +126,7 @@
 <style>
     /* nav already has flex: 1, so this sits at the bottom without margin tricks */
     .sidebar-contacts {
-        padding: 0 20px 12px;
+        padding: 0 10px 12px;
         display: flex;
         flex-direction: column;
         gap: 10px;
@@ -123,19 +138,20 @@
         gap: 4px;
     }
 
-    .contact-icon {
+    :global(.contact-icon) {
         display: flex;
         align-items: center;
         justify-content: center;
-        width: 40px;
-        height: 40px;
+        width: 33px;
+        height: 33px;
         border-radius: 10px;
         color: var(--text-secondary);
         border: 1px solid var(--border-color);
+        cursor: pointer;
         transition: var(--transition);
     }
 
-    .contact-icon:hover {
+    :global(.contact-icon:hover) {
         color: var(--accent-primary);
         border-color: var(--accent-primary);
     }

@@ -26,6 +26,7 @@
 	import FloatingAiButton from "$lib/components/ui/FloatingAiButton.svelte";
 	import Toast from "$lib/components/ui/Toast.svelte";
 	import { logService } from "$lib/services/logService.svelte";
+	import { standMode } from "$lib/services/standMode.svelte";
 
 	let { children } = $props();
 
@@ -120,6 +121,7 @@
 
 		// Migrate storage keys before initialization
 		migrateStorageKeys();
+		standMode.applyParam(page.url.searchParams.get("stand"));
 
 		// Initialize global states
 		// theme.init() підписується на prefers-color-scheme і піднімає
@@ -196,6 +198,12 @@
 	<FloatingAiButton />
 {/if}
 <Toast />
+
+{#if standMode.modalOpen}
+	{#await import("$lib/components/ui/QrContactModal.svelte") then { default: QrContactModal }}
+		<QrContactModal />
+	{/await}
+{/if}
 
 <style>
 	.skip-link {

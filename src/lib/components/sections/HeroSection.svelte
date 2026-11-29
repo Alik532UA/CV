@@ -4,6 +4,8 @@
     import { t } from "$lib/controllers/I18nState.svelte";
     import { EMAIL, CONTACTS } from "$lib/config/contacts";
     import { handleEmailCopy } from "$lib/utils/emailCopy";
+    import { standMode } from "$lib/services/standMode.svelte";
+    import QrTriggerButton from "$lib/components/ui/QrTriggerButton.svelte";
     import IconLinkedIn from "$lib/components/icons/IconLinkedIn.svelte";
     import IconWhatsApp from "$lib/components/icons/IconWhatsApp.svelte";
     import IconTelegram from "$lib/components/icons/IconTelegram.svelte";
@@ -44,6 +46,7 @@
                     class="btn-secondary icon-only"
                     aria-label="LinkedIn"
                     title="LinkedIn"
+                    onclick={(e) => standMode.handleContactClick(e)}
                 >
                     <IconLinkedIn size={20} />
                 </a>
@@ -55,6 +58,7 @@
                     class="btn-secondary icon-only"
                     aria-label="WhatsApp"
                     title="WhatsApp"
+                    onclick={(e) => standMode.handleContactClick(e)}
                 >
                     <IconWhatsApp size={20} />
                 </a>
@@ -66,6 +70,7 @@
                     class="btn-secondary icon-only"
                     aria-label="Telegram"
                     title="Telegram"
+                    onclick={(e) => standMode.handleContactClick(e)}
                 >
                     <IconTelegram size={20} />
                 </a>
@@ -77,19 +82,29 @@
                     class="btn-secondary icon-only"
                     aria-label="Viber"
                     title="Viber"
+                    onclick={(e) => standMode.handleContactClick(e)}
                 >
                     <IconViber size={20} />
                 </a>
                 <a
                     href="mailto:{EMAIL}"
                     class="btn-secondary icon-only"
-                    onclick={handleEmailCopy}
+                    onclick={(e) => {
+                        if (standMode.handleContactClick(e)) return;
+                        handleEmailCopy(e);
+                    }}
                     data-testid="hero-email-link"
                     aria-label={t.ui.email}
                     title={t.ui.email}
                 >
                     <Mail size={20} aria-hidden="true" />
                 </a>
+                <QrTriggerButton
+                    className="btn-secondary icon-only"
+                    iconSize={17}
+                    circleSize={28}
+                    testid="hero-qr-btn"
+                />
                 <button
                     class="btn-secondary nowrap-btn pdf-btn"
                     onclick={onOpenPdfModal}
@@ -262,7 +277,7 @@
     @media (max-width: 768px) {
         .contacts-grid {
             display: grid;
-            grid-template-columns: repeat(5, minmax(0, 1fr));
+            grid-template-columns: repeat(6, minmax(0, 1fr));
             gap: 10px;
             margin-bottom: 25px;
             width: 100%;
