@@ -121,14 +121,14 @@ describe("посилання звідси несуть мову, якою чит
 	it("кладе мову в шлях, коли в сусіда вона не типова", () => {
 		expect(siblingUrl("mindstep", "uk")).toBe("https://alik532ua.github.io/MindStep/?lang=uk");
 		expect(siblingUrl("digitalworkshop", "ja")).toBe(
-			"https://alik532ua.github.io/DigitalWorkshop/ja/"
+			"https://digitalworkshop.pp.ua/ja/"
 		);
 		expect(siblingUrl("teatralo4ka", "en")).toBe("https://teatralo4ka.odesa.ua/en/");
 	});
 
 	it("кладе мову в параметр, коли шлях її назвати не може", () => {
 		expect(siblingUrl("digitalworkshop", "uk")).toBe(
-			"https://alik532ua.github.io/DigitalWorkshop/?lang=uk"
+			"https://digitalworkshop.pp.ua/?lang=uk"
 		);
 		expect(siblingUrl("vetcrewgames", "uk")).toBe(
 			"https://alik532ua.github.io/VetCrewGames/?lang=uk"

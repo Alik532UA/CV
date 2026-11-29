@@ -10,8 +10,8 @@
     import { jsonLdScript } from "$lib/security/jsonLd";
 
     let t = $derived(translations[language.current]);
-    let title = $derived(t.hero.greeting);
-    let description = $derived(t.hero.description);
+    let title = $derived(`${t.hero.greeting} | Alik Zapolnov — CV (Odesa, UA)`);
+    let description = $derived(`Alik Zapolnov (alik532ua, Odesa, UA) — ${t.hero.description}`);
     let imageUrl = $derived(`${SITE_ORIGIN}${SITE_BASE}/images/profile.jpg`);
 
     // Each language has its own address now. English resolves at both /CV/
@@ -41,6 +41,7 @@
         "@context": "https://schema.org",
         "@type": "Person",
         name: "Alik Zapolnov",
+        alternateName: ["Alik", "alik532", "alik532ua", "alikcv", "Alik IT"],
         jobTitle: "Automation QA Engineer",
         description,
         url: canonical,
@@ -56,6 +57,7 @@
             name: "Odesa Polytechnic National University"
         },
         knowsAbout: [
+            "IT",
             "Test Automation",
             "Quality Assurance",
             "Playwright",
@@ -63,19 +65,23 @@
             "C#",
             "Java",
             "Svelte",
+            "SvelteKit",
+            "TypeScript",
+            "Web Development",
             "AI Integration",
             "Large Language Models"
         ],
         sameAs: [
+            "https://github.com/Alik532UA",
             "https://linkedin.com/in/alik-qa-engineer",
             "https://t.me/alik532",
-            "https://alik532ua.github.io/DigitalWorkshop/"
+            "https://digitalworkshop.pp.ua/"
         ]
     });
 </script>
 
 <svelte:head>
-    <title>{title} | Alik Zapolnov</title>
+    <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="author" content="Alik Zapolnov" />
     {#if hidden}
@@ -99,7 +105,7 @@
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonical} />
-    <meta property="og:title" content="{title} | CV" />
+    <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:locale" content={ogLocale(language.current)} />
     <!-- SEO-v8 § 5: `og:locale` називає мову ЦІЄЇ сторінки, а решта мов
@@ -132,7 +138,7 @@
     <!-- Twitter -->
     <meta property="twitter:card" content="summary_large_image" />
     <meta property="twitter:url" content={canonical} />
-    <meta property="twitter:title" content="{title} | CV" />
+    <meta property="twitter:title" content={title} />
     <meta property="twitter:description" content={description} />
     <meta property="twitter:image" content={imageUrl} />
 

@@ -87,8 +87,8 @@ export const SIBLINGS = {
 		trailingSlash: true
 	},
 	digitalworkshop: {
-		origin: 'https://alik532ua.github.io',
-		base: '/DigitalWorkshop',
+		origin: 'https://digitalworkshop.pp.ua',
+		base: '',
 		locales: [
 			'en',
 			'en-us',

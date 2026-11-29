@@ -1,31 +1,33 @@
-# Alik Zapolnov — QA Engineer & Frontend Developer Portfolio
+# Alik Zapolnov (alik532ua / alikcv) — QA Engineer & IT Portfolio (Odesa, UA)
 
-> Interactive multilingual resume and portfolio of Alik Zapolnov: Automation QA Engineer and Fullstack Developer specializing in SvelteKit, TypeScript, Test Automation, and AI Integrations.
+> Interactive multilingual CV and portfolio of Alik Zapolnov (alik532, alik532ua, alikcv) from Odesa, Ukraine: Automation QA Engineer, IT specialist, and Fullstack Developer specializing in SvelteKit, TypeScript, Test Automation, and AI Integrations.
 
 ## Main Pages
 
-- [Resume / Portfolio (English)](https://alik532ua.github.io/CV/): Full career profile, professional background, skills, and portfolio projects.
-- [Резюме українською](https://alik532ua.github.io/CV/uk/): Повний профіль українською мовою.
-- [履歴書 (日本語)](https://alik532ua.github.io/CV/ja/): 日本語版レジュメ・経歴書.
+- [Resume / CV (English)](https://alikcv.pp.ua/): Full career profile, professional background, skills, and portfolio projects.
+- [Резюме українською](https://alikcv.pp.ua/uk/): Повний профіль українською мовою (Одеса, Україна).
+- [Resume / CV (US English)](https://alikcv.pp.ua/en-us/): US English version of the resume.
+- [履歴書 (日本語)](https://alikcv.pp.ua/ja/): 日本語版レジュメ・経歴書.
 
 ## Key Skills & Expertise
 
-- Automation QA: Playwright, Cypress, Vitest, Jest, Test-Driven Development (TDD), CI/CD workflows (GitHub Actions).
-- Frontend & Fullstack: SvelteKit 2, Svelte 5 (Runes), TypeScript, HTML5/CSS3, TailwindCSS, REST APIs.
-- AI & LLM Systems: Generative Engine Optimization (GEO/LLMO), AI agent workflows, prompt engineering, RAG pipelines.
-- Standards & Quality: WCAG accessibility, web performance optimization (Core Web Vitals), Observability & Sentry integration.
+- Automation QA: Playwright, Selenium, WinAppDriver, Appium, Vitest, Jest, Test-Driven Development (TDD), CI/CD workflows (GitHub Actions).
+- Frontend & Fullstack: SvelteKit 2, Svelte 5 (Runes), TypeScript, HTML5/CSS3, REST APIs.
+- AI & LLM Systems: Generative Engine Optimization (GEO/LLMO), AI agent workflows, prompt engineering, STT/TTS.
+- Standards & Quality: WCAG accessibility, web performance optimization (Core Web Vitals).
 
 ## Selected Projects
 
-- [DigitalWorkshop](https://alik532ua.github.io/DigitalWorkshop/): Interactive suite of digital web utilities and applications.
+- [DigitalWorkshop](https://digitalworkshop.pp.ua/): Personal IT studio and catalog of interactive web utilities, apps, and games by Alik Zapolnov (Odesa, UA).
 - [MindStep](https://alik532ua.github.io/MindStep/): Step-by-step cognitive training game.
 - [Slovko](https://alik532ua.github.io/Slovko/): Daily Ukrainian word puzzle game.
-- [Adopt an Animal](https://adoptananimal.github.io/adoptananimal/): Rescued animal adoption portal.
+- [Adopt an Animal](https://adoptananimal.in.ua/): Rescued animal adoption portal.
 
 ## Contacts
 
+- Website: https://alikcv.pp.ua/
 - Email: alikzapolnov@gmail.com
-- Telegram: https://t.me/alik532
+- Telegram: https://t.me/alik532 (alik532)
 - LinkedIn: https://linkedin.com/in/alik-qa-engineer
-- GitHub: https://github.com/Alik532UA
-- [Sitemap](https://alik532ua.github.io/CV/sitemap.xml): XML index of verified resume routes.
+- GitHub: https://github.com/Alik532UA (Alik532UA)
+- [Sitemap](https://alikcv.pp.ua/sitemap.xml): XML index of verified resume routes.
