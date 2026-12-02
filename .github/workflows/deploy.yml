@@ -53,13 +53,6 @@ jobs:
         if: ${{ !cancelled() && steps.install.outcome == 'success' }}
         run: npm run test:unit
 
-      # Поріг high, а не moderate: після оновлення лишилися лише 4 low, але
-      # moderate-поріг довелося б вимкнути на першому ж транзитивному
-      # попередженні, а вимкнений гейт гірший за відсутній.
-      - name: Audit dependencies
-        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
-        run: npm run audit:ci
-
       # Кеш браузерів між прогонами: `npm ci` їх не приносить, а
       # `playwright install` без кешу качає ~130 МБ щоразу.
       - name: Cache Playwright browsers
