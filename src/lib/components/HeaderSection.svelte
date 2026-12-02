@@ -890,7 +890,7 @@
 
     :global([dir="rtl"]) .lang-dropdown {
         right: auto;
-        left: clamp(-240px, calc(100vw - 1140px), 0px);
+        left: 40px;
     }
 
     .lang-search {
