@@ -1,7 +1,7 @@
 <script lang="ts">
     import BaseModal from "./BaseModal.svelte";
     import { resolve } from "$app/paths";
-    import { FileText, FileCode, Sparkles } from "lucide-svelte";
+    import { FileText, FileCode, Sparkles } from "@lucide/svelte";
     import { t } from "#lib/controllers/I18nState.svelte.ts";
     import { fill } from "#lib/i18n/fill.ts";
     import { aiChat } from "#lib/controllers/AiChatState.svelte.ts";

@@ -1,5 +1,5 @@
 <script lang="ts">
-    import { Trophy, Lightbulb, Award, Car, Languages, Puzzle, Star } from "lucide-svelte";
+    import { Trophy, Lightbulb, Award, Car, Languages, Puzzle, Star } from "@lucide/svelte";
     import FlagUK from "#lib/components/flags/FlagUK.svelte";
     import FlagEN from "#lib/components/flags/FlagEN.svelte";
     import FlagRVC from "#lib/components/flags/FlagRVC.svelte";

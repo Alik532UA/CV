@@ -6,7 +6,7 @@
 	import { t } from "#lib/controllers/I18nState.svelte.ts";
 	import { fill } from "#lib/i18n/fill.ts";
 	import { logService } from "#lib/services/logService.svelte.ts";
-	import { Check, Copy, Eye, RotateCcw, EyeOff } from "lucide-svelte";
+	import { Check, Copy, Eye, RotateCcw, EyeOff } from "@lucide/svelte";
 	import { fade, scale } from "svelte/transition";
 
 	let copied = $state(false);

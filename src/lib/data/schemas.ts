@@ -1,4 +1,4 @@
-import type { Icon } from "lucide-svelte";
+import type { LucideIcon } from "@lucide/svelte";
 
 /**
  * Форма даних резюме — типами, а не схемою рантайму.
@@ -27,7 +27,7 @@ import type { Icon } from "lucide-svelte";
  */
 
 /**
- * Компонент значка з `lucide-svelte`.
+ * Компонент значка з `@lucide/svelte`.
  *
  * Тут стояло `icon: z.any()`. Це не «поле без типу», а гірше: `z.infer`
  * розкривав `any` у ВСІХ споживачів `Skill`, тож `<skill.icon size={16} />`
@@ -35,7 +35,7 @@ import type { Icon } from "lucide-svelte";
  * `any` в CODE-QUALITY-v8 § 6.4.1 саме про цей випадок, і ESLint його не
  * бачив, бо `any` тут писався не словом `any`, а викликом `z.any()`.
  */
-export type IconComponent = typeof Icon;
+export type IconComponent = LucideIcon;
 
 export interface Skill {
 	id: string;

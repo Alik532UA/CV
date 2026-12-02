@@ -1,5 +1,5 @@
 <script lang="ts">
-    import { GraduationCap } from "lucide-svelte";
+    import { GraduationCap } from "@lucide/svelte";
     import Section from "../ui/Section.svelte";
     import { t } from "#lib/controllers/I18nState.svelte.ts";
     import { educationData } from "#lib/data/education.ts";

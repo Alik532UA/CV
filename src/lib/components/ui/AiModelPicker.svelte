@@ -4,7 +4,7 @@
     import { t } from "#lib/controllers/I18nState.svelte.ts";
     import { fill } from "#lib/i18n/fill.ts";
     import { providerStatus } from "#lib/services/aiChain.ts";
-    import { Check, ChevronDown, Zap } from "lucide-svelte";
+    import { Check, ChevronDown, Zap } from "@lucide/svelte";
 
     /**
      * Бейдж моделі — водночас перемикач.

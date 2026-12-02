@@ -111,6 +111,7 @@ class LanguageState {
 				if (asked !== DEFAULT_LANGUAGE) {
 					params.delete("lang");
 					const rest = params.toString();
+					// eslint-disable-next-line svelte/no-navigation-without-resolve -- langPath() будує шлях через resolve()
 					goto(`${langPath(asked)}${rest ? `?${rest}` : ""}`, {
 						replace: true,
 						reset: false
@@ -121,6 +122,7 @@ class LanguageState {
 				if (isLanguage(saved)) {
 					this.current = saved;
 					logService.info("i18n", `Initializing language from storage: ${saved}`);
+					// eslint-disable-next-line svelte/no-navigation-without-resolve -- langPath() будує шлях через resolve()
 					goto(langPath(saved), { replace: true, reset: false });
 				}
 			}
@@ -153,6 +155,7 @@ class LanguageState {
 			// Same route id (/[[lang]]) with only the parameter changing, so
 			// SvelteKit updates in place instead of remounting — the switch stays
 			// as seamless as it was with ?lang=.
+			// eslint-disable-next-line svelte/no-navigation-without-resolve -- langPath() будує шлях через resolve()
 			goto(langPath(lang), { reset: false });
 			setTimeout(() => {
 				this.isChanging = false;

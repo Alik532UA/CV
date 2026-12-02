@@ -1,5 +1,5 @@
 <script lang="ts">
-    import { ChevronDown, Briefcase } from "lucide-svelte";
+    import { ChevronDown, Briefcase } from "@lucide/svelte";
     import { slide } from "svelte/transition";
     import Section from "../ui/Section.svelte";
     import { t } from "#lib/controllers/I18nState.svelte.ts";

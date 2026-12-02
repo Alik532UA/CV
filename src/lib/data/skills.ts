@@ -14,7 +14,7 @@ import {
     BarChart,
     Folder,
     Flame
-} from "lucide-svelte";
+} from "@lucide/svelte";
 import type { SkillsData } from "./schemas.ts";
 
 export const skillsData: SkillsData = {

@@ -9,7 +9,7 @@
         Sparkles,
         Mail,
         FileText,
-    } from "lucide-svelte";
+    } from "@lucide/svelte";
     import IconLinkedIn from "#lib/components/icons/IconLinkedIn.svelte";
     import IconWhatsApp from "#lib/components/icons/IconWhatsApp.svelte";
     import IconTelegram from "#lib/components/icons/IconTelegram.svelte";

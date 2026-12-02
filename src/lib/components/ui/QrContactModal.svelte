@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { onDestroy, onMount, tick } from "svelte";
 	import QRCode from "qrcode";
-	import { Mail, X } from "lucide-svelte";
+	import { Mail, X } from "@lucide/svelte";
 	import { CONTACTS } from "#lib/config/contacts.ts";
 	import { language, t } from "#lib/controllers/I18nState.svelte.ts";
 	import { getQrStrings } from "#lib/data/qrStrings.ts";

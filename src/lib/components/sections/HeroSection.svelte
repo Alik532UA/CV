@@ -1,5 +1,5 @@
 <script lang="ts">
-    import { MapPin, Mail, FileText } from "lucide-svelte";
+    import { MapPin, Mail, FileText } from "@lucide/svelte";
     import { resolve } from "$app/paths";
     import { t } from "#lib/controllers/I18nState.svelte.ts";
     import { EMAIL, CONTACTS } from "#lib/config/contacts.ts";

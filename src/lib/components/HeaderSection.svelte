@@ -7,7 +7,7 @@
         Shapes,
         Volume2,
         VolumeX,
-    } from "lucide-svelte";
+    } from "@lucide/svelte";
     import FlagEN from "#lib/components/flags/FlagEN.svelte";
     import { LANGUAGE_META, LANGUAGE_GROUP_ORDER, LANGUAGE_GROUP_LABELS, languageBadge } from "#lib/i18n/languageMeta.ts";
     import { onMount, onDestroy } from "svelte";

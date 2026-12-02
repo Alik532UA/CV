@@ -1,5 +1,5 @@
 <script lang="ts">
-    import { ExternalLink, Code, Sparkles, Filter } from "lucide-svelte";
+    import { ExternalLink, Code, Sparkles, Filter } from "@lucide/svelte";
     import { resolve } from "$app/paths";
     import Section from "../ui/Section.svelte";
     import { language, t } from "#lib/controllers/I18nState.svelte.ts";

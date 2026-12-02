@@ -1,5 +1,5 @@
 <script lang="ts">
-    import { ChevronDown, Monitor, Globe, Smartphone, Zap } from "lucide-svelte";
+    import { ChevronDown, Monitor, Globe, Smartphone, Zap } from "@lucide/svelte";
     import { slide } from "svelte/transition";
     import { skillsData } from "#lib/data/skills.ts";
     import Section from "../ui/Section.svelte";

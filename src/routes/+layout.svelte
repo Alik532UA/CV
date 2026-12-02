@@ -86,6 +86,7 @@
 			// Only sync Section Hash here
 			if (section.active && url.hash !== `#${section.active}`) {
 				url.hash = section.active;
+				// eslint-disable-next-line svelte/no-navigation-without-resolve -- повний URL із window.location.href разом із базовим шляхом
 				goto(url.toString(), { shallow: true, replace: true });
 			}
 		}

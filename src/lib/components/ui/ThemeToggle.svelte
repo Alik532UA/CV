@@ -1,5 +1,5 @@
 <script lang="ts">
-    import { Sun, Moon } from "lucide-svelte";
+    import { Sun, Moon } from "@lucide/svelte";
     import { t } from "#lib/controllers/I18nState.svelte.ts";
     import { theme } from "#lib/controllers/UiState.svelte.ts";
 

@@ -1,7 +1,7 @@
 <script lang="ts">
     import { aiChat } from "#lib/controllers/AiChatState.svelte.ts";
     import { t } from "#lib/controllers/I18nState.svelte.ts";
-    import { Sparkles } from "lucide-svelte";
+    import { Sparkles } from "@lucide/svelte";
 </script>
 
 <button

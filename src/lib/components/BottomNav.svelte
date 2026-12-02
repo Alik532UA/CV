@@ -7,7 +7,7 @@
         Rocket,
         GraduationCap,
         Sparkles,
-    } from "lucide-svelte";
+    } from "@lucide/svelte";
 
     let { activeSection = "hero" }: { activeSection?: string } = $props();
     
