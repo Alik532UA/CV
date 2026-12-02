@@ -21,7 +21,7 @@ import { resolve } from "node:path";
 const ROOT = resolve(__dirname, "..");
 const read = (p: string) => readFileSync(resolve(ROOT, p), "utf8");
 
-const SVELTE_CONFIG = read("svelte.config.js");
+const SVELTE_CONFIG = read("vite.config.ts");
 const APP_HTML = read("src/app.html");
 
 function sourceFiles(): string[] {

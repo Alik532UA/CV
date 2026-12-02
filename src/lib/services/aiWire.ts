@@ -8,7 +8,7 @@
  * `src/**`), а виконується у Cloudflare Worker.
  */
 
-import type { AiProviderEntry, AiWire } from "../config/aiProviders";
+import type { AiProviderEntry, AiWire } from "../config/aiProviders.ts";
 
 export interface AiPromptMessage {
 	role: "user" | "model";

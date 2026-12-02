@@ -1,7 +1,7 @@
-import { browser } from "$app/environment";
+import { browser } from "$app/env";
 import { MediaQuery } from "svelte/reactivity";
-import { storage } from "$lib/services/storage";
-import { logService } from "$lib/services/logService.svelte";
+import { storage } from "#lib/services/storage.ts";
+import { logService } from "#lib/services/logService.svelte.ts";
 
 /**
  * Touch devices keep the native bar: scrolling there is done with a finger, and

@@ -1,5 +1,5 @@
-import { browser, dev } from "$app/environment";
-import { storage, storageFailures } from "$lib/services/storage";
+import { browser, dev } from "$app/env";
+import { storage, storageFailures } from "#lib/services/storage.ts";
 
 export type LogLevel = "info" | "warn" | "error";
 

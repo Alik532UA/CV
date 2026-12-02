@@ -1,8 +1,8 @@
 <script lang="ts">
     import BaseModal from "./BaseModal.svelte";
     import AiModelPicker from "./AiModelPicker.svelte";
-    import { aiChat } from "$lib/controllers/AiChatState.svelte";
-    import { t } from "$lib/controllers/I18nState.svelte";
+    import { aiChat } from "#lib/controllers/AiChatState.svelte.ts";
+    import { t } from "#lib/controllers/I18nState.svelte.ts";
     import { Sparkles, CheckCircle2, AlertCircle, Send, RotateCcw, Bot, User, Loader2 } from "lucide-svelte";
 
     let jobInput = $state("");

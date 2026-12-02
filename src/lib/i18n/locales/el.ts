@@ -1,4 +1,4 @@
-import type { Translations } from "../schema";
+import type { Translations } from "../schema.ts";
 
 export const el: Translations = {
     lastUpdate: "Τελευταία ενημέρωση: 18 Νοεμβρίου 2026",

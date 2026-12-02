@@ -1,4 +1,4 @@
-import type { Translations } from "../schema";
+import type { Translations } from "../schema.ts";
 
 // הערה: זהו תרגום טקסט בלבד. האתר אינו תומך עדיין בפריסת RTL
 // (כיוון הממשק, יישור, מיקום סמלים) — הטקסט העברי יוצג נכון,

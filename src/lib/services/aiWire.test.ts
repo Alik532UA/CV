@@ -1,6 +1,6 @@
 // @vitest-environment node
 import { describe, expect, it } from "vitest";
-import type { AiProviderEntry } from "$lib/config/aiProviders";
+import type { AiProviderEntry } from "#lib/config/aiProviders.ts";
 import {
 	buildBindingInput,
 	buildWireRequest,

@@ -1,8 +1,8 @@
 <script lang="ts">
 	import { page } from "$app/state";
 	import { Home } from "lucide-svelte";
-	import { language, t } from "$lib/controllers/I18nState.svelte";
-	import { langPath } from "$lib/i18n/routing";
+	import { language, t } from "#lib/controllers/I18nState.svelte.ts";
+	import { langPath } from "#lib/i18n/routing.ts";
 
 	/**
 	 * The page SvelteKit renders when a load function throws or a route does not

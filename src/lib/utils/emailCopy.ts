@@ -1,6 +1,6 @@
-import { EMAIL } from "$lib/config/contacts";
-import { toast } from "$lib/controllers/toast.svelte";
-import { t } from "$lib/controllers/I18nState.svelte";
+import { EMAIL } from "#lib/config/contacts.ts";
+import { toast } from "#lib/controllers/toast.svelte.ts";
+import { t } from "#lib/controllers/I18nState.svelte.ts";
 
 /**
  * Copy the address and offer a mail client, rather than firing mailto: straight

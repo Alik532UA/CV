@@ -1,5 +1,5 @@
-import { browser } from "$app/environment";
-import { STORAGE_PREFIX } from "$lib/config/storage";
+import { browser } from "$app/env";
+import { STORAGE_PREFIX } from "#lib/config/storage.ts";
 
 /**
  * Facade over Web Storage (STORAGE-NAMESPACE-v8).

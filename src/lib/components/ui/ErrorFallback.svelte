@@ -1,6 +1,6 @@
 <script lang="ts">
     import type { HTMLAttributes } from "svelte/elements";
-    import { t } from "$lib/controllers/I18nState.svelte";
+    import { t } from "#lib/controllers/I18nState.svelte.ts";
 
     /**
      * What a `<svelte:boundary>` shows when one section of the page throws.

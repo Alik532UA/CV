@@ -1,32 +1,32 @@
 <script lang="ts">
 	import "../app.css";
-	import SidebarNav from "$lib/components/SidebarNav.svelte";
-	import BottomNav from "$lib/components/BottomNav.svelte";
-	import HeaderSection from "$lib/components/HeaderSection.svelte";
-	import DynamicBackground from "$lib/components/DynamicBackground.svelte";
-	import SEO from "$lib/components/SEO.svelte";
+	import SidebarNav from "#lib/components/SidebarNav.svelte";
+	import BottomNav from "#lib/components/BottomNav.svelte";
+	import HeaderSection from "#lib/components/HeaderSection.svelte";
+	import DynamicBackground from "#lib/components/DynamicBackground.svelte";
+	import SEO from "#lib/components/SEO.svelte";
 	import { onMount } from "svelte";
-	import { browser } from "$app/environment";
+	import { browser } from '$app/env';
 	import { page } from "$app/state";
-	import { replaceState, afterNavigate } from "$app/navigation";
-	import { language, t } from "$lib/controllers/I18nState.svelte";
-	import { theme, background, section } from "$lib/controllers/UiState.svelte";
-	import { sound } from "$lib/controllers/SoundState.svelte";
-	import { shortcuts } from "$lib/controllers/ShortcutState.svelte";
-	import { scrollbar } from "$lib/controllers/ScrollbarState.svelte";
-	import PageScrollbar from "$lib/components/ui/PageScrollbar.svelte";
-	import Minimap from "$lib/components/ui/Minimap.svelte";
-	import ScrollbarContextMenu from "$lib/components/ui/ScrollbarContextMenu.svelte";
-	import { migrateStorageKeys } from "$lib/utils/storageMigration";
-	import { isHiddenRoute } from "$lib/i18n/routing";
-	import { initAnalytics, trackPageView } from "$lib/services/analytics";
-	import { webVitals } from "$lib/controllers/webVitals.svelte";
-	import { observeSections } from "$lib/utils/sectionObserver";
-	import LogCopyButton from "$lib/components/ui/LogCopyButton.svelte";
-	import FloatingAiButton from "$lib/components/ui/FloatingAiButton.svelte";
-	import Toast from "$lib/components/ui/Toast.svelte";
-	import { logService } from "$lib/services/logService.svelte";
-	import { standMode } from "$lib/services/standMode.svelte";
+	import { goto, afterNavigate } from "$app/navigation";
+	import { language, t } from "#lib/controllers/I18nState.svelte.ts";
+	import { theme, background, section } from "#lib/controllers/UiState.svelte.ts";
+	import { sound } from "#lib/controllers/SoundState.svelte.ts";
+	import { shortcuts } from "#lib/controllers/ShortcutState.svelte.ts";
+	import { scrollbar } from "#lib/controllers/ScrollbarState.svelte.ts";
+	import PageScrollbar from "#lib/components/ui/PageScrollbar.svelte";
+	import Minimap from "#lib/components/ui/Minimap.svelte";
+	import ScrollbarContextMenu from "#lib/components/ui/ScrollbarContextMenu.svelte";
+	import { migrateStorageKeys } from "#lib/utils/storageMigration.ts";
+	import { isHiddenRoute } from "#lib/i18n/routing.ts";
+	import { initAnalytics, trackPageView } from "#lib/services/analytics.ts";
+	import { webVitals } from "#lib/controllers/webVitals.svelte.ts";
+	import { observeSections } from "#lib/utils/sectionObserver.ts";
+	import LogCopyButton from "#lib/components/ui/LogCopyButton.svelte";
+	import FloatingAiButton from "#lib/components/ui/FloatingAiButton.svelte";
+	import Toast from "#lib/components/ui/Toast.svelte";
+	import { logService } from "#lib/services/logService.svelte.ts";
+	import { standMode } from "#lib/services/standMode.svelte.ts";
 
 	let { children } = $props();
 
@@ -86,13 +86,14 @@
 			// Only sync Section Hash here
 			if (section.active && url.hash !== `#${section.active}`) {
 				url.hash = section.active;
-				// eslint-disable-next-line svelte/no-navigation-without-resolve
-				replaceState(url.toString(), {});
+				goto(url.toString(), { shallow: true, replace: true });
 			}
 		}
 	});
 
-	afterNavigate(() => {
+	afterNavigate(({ shallow, type }) => {
+		if (shallow && type === 'goto') return;
+
 		isRouterReady = true;
 
 		// Fires on the initial load too, so this covers both the first view and
@@ -200,7 +201,7 @@
 <Toast />
 
 {#if standMode.modalOpen}
-	{#await import("$lib/components/ui/QrContactModal.svelte") then { default: QrContactModal }}
+	{#await import("#lib/components/ui/QrContactModal.svelte") then { default: QrContactModal }}
 		<QrContactModal />
 	{/await}
 {/if}

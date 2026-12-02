@@ -1,5 +1,5 @@
-import { browser } from "$app/environment";
-import { storage } from "./storage";
+import { browser } from "$app/env";
+import { storage } from "./storage.ts";
 
 export type ContactMode = "messengers" | "adaptive" | "qr";
 
@@ -75,13 +75,8 @@ class StandModeState {
 	 */
 	handleContactClick(event: MouseEvent): boolean {
 		if (!this.enabled) return false;
-		if (
-			event.metaKey ||
-			event.ctrlKey ||
-			event.shiftKey ||
-			event.altKey ||
-			(event.button !== undefined && event.button !== 0)
-		) {
+
+		if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== undefined && event.button !== 0) {
 			return false;
 		}
 		event.preventDefault();

@@ -1,4 +1,4 @@
-import type { Translations } from "../schema";
+import type { Translations } from "../schema.ts";
 
 export const sq: Translations = {
     lastUpdate: "Përditësimi i fundit: 18 nëntor 2026",

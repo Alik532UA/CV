@@ -1,4 +1,4 @@
-import { CanvasEngine } from "./CanvasEngine";
+import { CanvasEngine } from "./CanvasEngine.ts";
 
 interface Particle {
     x: number;

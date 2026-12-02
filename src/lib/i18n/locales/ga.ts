@@ -1,4 +1,4 @@
-import type { Translations } from "../schema";
+import type { Translations } from "../schema.ts";
 
 export const ga: Translations = {
     lastUpdate: "Nuashonrú deireanach: 18 Samhain 2026",

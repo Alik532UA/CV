@@ -7,8 +7,8 @@
 		COVERAGE_ORDER,
 		sortChecks,
 		type Coverage
-	} from "$lib/data/betaChecklist";
-	import { betaChecklist, type Vote } from "$lib/controllers/BetaChecklistState.svelte";
+	} from "#lib/data/betaChecklist.ts";
+	import { betaChecklist, type Vote } from "#lib/controllers/BetaChecklistState.svelte.ts";
 
 	/**
 	 * Сторінка ручної перевірки (BETA-CHECKLIST-v8).
@@ -111,7 +111,7 @@
 			перейменування: воно не чіпає `id` пункта й тому нікому не стирає
 			прогрес (§ 2.2).
 		-->
-		<a class="beta-back" href={resolve("/")} data-testid="beta-home-link">
+		<a class="beta-back" href={resolve("")} data-testid="beta-home-link">
 			← {BETA_UI.back[lang]}
 		</a>
 

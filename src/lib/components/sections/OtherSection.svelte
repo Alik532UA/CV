@@ -1,10 +1,10 @@
 <script lang="ts">
     import { Trophy, Lightbulb, Award, Car, Languages, Puzzle, Star } from "lucide-svelte";
-    import FlagUK from "$lib/components/flags/FlagUK.svelte";
-    import FlagEN from "$lib/components/flags/FlagEN.svelte";
-    import FlagRVC from "$lib/components/flags/FlagRVC.svelte";
+    import FlagUK from "#lib/components/flags/FlagUK.svelte";
+    import FlagEN from "#lib/components/flags/FlagEN.svelte";
+    import FlagRVC from "#lib/components/flags/FlagRVC.svelte";
     import Section from "../ui/Section.svelte";
-    import { t } from "$lib/controllers/I18nState.svelte";
+    import { t } from "#lib/controllers/I18nState.svelte.ts";
 </script>
 
 <Section id="other" title={t.other.title}>

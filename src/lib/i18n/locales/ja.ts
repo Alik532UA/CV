@@ -1,4 +1,4 @@
-import type { Translations } from "../schema";
+import type { Translations } from "../schema.ts";
 
 export const ja: Translations = {
     lastUpdate: "最終更新日: 2026年11月18日",

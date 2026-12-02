@@ -1,7 +1,7 @@
 <script lang="ts">
-	import { language } from "$lib/controllers/I18nState.svelte";
-	import { getQrStrings } from "$lib/data/qrStrings";
-	import { standMode } from "$lib/services/standMode.svelte";
+	import { language } from "#lib/controllers/I18nState.svelte.ts";
+	import { getQrStrings } from "#lib/data/qrStrings.ts";
+	import { standMode } from "#lib/services/standMode.svelte.ts";
 
 	interface Props {
 		className?: string;

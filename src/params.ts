@@ -1,5 +1,5 @@
-import type { ParamMatcher } from "@sveltejs/kit";
-import { isLanguage } from "$lib/controllers/I18nState.svelte";
+import { defineParams } from '@sveltejs/kit/params';
+import { isLanguage } from '#lib/i18n/languages.ts';
 
 /**
  * Matcher for the `[[lang=lang]]` segment (SVELTEKIT-DATA-v8 § 2.2).
@@ -16,4 +16,8 @@ import { isLanguage } from "$lib/controllers/I18nState.svelte";
  * `isLanguage` is the same predicate the rest of the app uses, so the matcher
  * and the language list cannot drift apart.
  */
-export const match = ((param: string) => isLanguage(param)) satisfies ParamMatcher;
+const matchLang = (param: string) => isLanguage(param);
+
+export const params = defineParams({
+	lang: (param) => (matchLang(param) ? param : undefined)
+});

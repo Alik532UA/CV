@@ -2,7 +2,7 @@
 import { describe, expect, it } from "vitest";
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
-import { ALL_CHECKS, BETA_TABS, COVERAGE_ORDER, sortChecks } from "$lib/data/betaChecklist";
+import { ALL_CHECKS, BETA_TABS, COVERAGE_ORDER, sortChecks } from "#lib/data/betaChecklist.ts";
 
 /**
  * Інваріанти над чеклистом (BETA-CHECKLIST-v8 § 5).

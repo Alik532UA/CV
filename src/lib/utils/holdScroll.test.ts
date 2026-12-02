@@ -2,7 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 // Як у theme.test.ts: гілка браузера — це весь предмет цих випадків, а тихий
 // `false` дав би зелений прогін, у якому не виконалося нічого.
-vi.mock("$app/environment", () => ({ browser: true, dev: false }));
+vi.mock("$app/env", () => ({ browser: true, dev: false }));
 
 const { HoldScroll } = await import("./holdScroll.svelte");
 

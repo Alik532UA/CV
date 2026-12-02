@@ -1,6 +1,6 @@
-import { browser } from "$app/environment";
-import { STORAGE_PREFIX } from "$lib/config/storage";
-import { storage } from "$lib/services/storage";
+import { browser } from "$app/env";
+import { STORAGE_PREFIX } from "#lib/config/storage.ts";
+import { storage } from "#lib/services/storage.ts";
 
 /** Keys this project wrote before the namespace existed. */
 const LEGACY_KEYS = ["theme", "backgroundType", "lang"];
@@ -61,20 +61,20 @@ export function migrateStorageKeys() {
 	// so this one line covers SSR and "storage is unavailable" both.
 	if (!browser || storage.get(MIGRATION_KEY)) return;
 
-	for (const key of LEGACY_KEYS) {
-		try {
-			const legacy = localStorage.getItem(key);
-			// A prefixed value already there wins: it is newer by construction.
-			if (legacy !== null && localStorage.getItem(STORAGE_PREFIX + key) === null) {
-				localStorage.setItem(STORAGE_PREFIX + key, legacy);
-			}
-		} catch {
-			// Storage blocked, quota full, or the key unreadable. Nothing to migrate
-			// is a normal outcome, not an error worth breaking hydration over.
-		}
-	}
+        for (const key of LEGACY_KEYS) {
+                try {
+                        const legacy = localStorage.getItem(key);
+                        // A prefixed value already there wins: it is newer by construction.
+                        if (legacy !== null && localStorage.getItem(STORAGE_PREFIX + key) === null) {
+                                localStorage.setItem(STORAGE_PREFIX + key, legacy);
+                        }
+                } catch {
+                        // Storage blocked, quota full, or the key unreadable. Nothing to migrate
+                        // is a normal outcome, not an error worth breaking hydration over.
+                }
+        }
 
-	// Through the facade: it cannot throw, and a failure here only costs one
-	// repeat of the copy above, which is idempotent.
-	storage.set(MIGRATION_KEY, "true");
+        // Through the facade: it cannot throw, and a failure here only costs one
+        // repeat of the copy above, which is idempotent.
+        storage.set(MIGRATION_KEY, "true");
 }

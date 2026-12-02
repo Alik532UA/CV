@@ -1,4 +1,4 @@
-import { AuthError, NetworkError, NotFoundError, ValidationError } from './AppError';
+import { AuthError, NetworkError, NotFoundError, ValidationError } from './AppError.ts';
 
 export type ErrorMessageKey =
 	| 'errors.validation'

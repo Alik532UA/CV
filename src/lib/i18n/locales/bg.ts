@@ -1,4 +1,4 @@
-import type { Translations } from "../schema";
+import type { Translations } from "../schema.ts";
 
 export const bg: Translations = {
     lastUpdate: "Последна актуализация: 18 ноември 2026",

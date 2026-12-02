@@ -1,4 +1,4 @@
-import type { Translations } from "../schema";
+import type { Translations } from "../schema.ts";
 
 export const ko: Translations = {
     lastUpdate: "마지막 업데이트: 2026년 11월 18일",

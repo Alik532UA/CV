@@ -1,7 +1,7 @@
-import type { Handle } from "@sveltejs/kit";
-import { base } from "$app/paths";
-import { isLanguage, type Language } from "$lib/controllers/I18nState.svelte";
-import { bcp47, DEFAULT_LANGUAGE, textDirection } from "$lib/i18n/routing";
+import type { Handle } from "@sveltejs/kit/hooks";
+import { resolve } from "$app/paths";
+import { isLanguage, type Language } from "#lib/controllers/I18nState.svelte.ts";
+import { bcp47, DEFAULT_LANGUAGE, textDirection } from "#lib/i18n/routing.ts";
 
 /**
  * Ставить `lang` на `<html>` у ЗІБРАНОМУ HTML кожної сторінки.
@@ -22,23 +22,23 @@ import { bcp47, DEFAULT_LANGUAGE, textDirection } from "$lib/i18n/routing";
  * на порядок, який нам ніхто не обіцяв.
  */
 function languageFromPath(pathname: string): Language {
-	const withoutBase = base && pathname.startsWith(base) ? pathname.slice(base.length) : pathname;
-	const segment = withoutBase.split("/").filter(Boolean)[0];
-	return isLanguage(segment) ? segment : DEFAULT_LANGUAGE;
+        const withoutBase = resolve("") && pathname.startsWith(resolve("")) ? pathname.slice(resolve("").length) : pathname;
+        const segment = withoutBase.split("/").filter(Boolean)[0];
+        return isLanguage(segment) ? segment : DEFAULT_LANGUAGE;
 }
 
 export const handle: Handle = ({ event, resolve }) => {
-	const language = languageFromPath(event.url.pathname);
-	const lang = bcp47(language);
-	// `dir` разом із `lang`, і з тієї самої причини: іврит у списку мов був від
-	// початку, а `dir="rtl"` у проєкті не існував ніде. Сторінка /he/ їхала
-	// зліва направо — розділові знаки не на тому кінці рядка, і документ, який
-	// і браузер, і читалка вважали LTR (I18N-v8 § 6).
-	const dir = textDirection(language);
+        const language = languageFromPath(event.url.pathname);
+        const lang = bcp47(language);
+        // `dir` разом із `lang`, і з тієї самої причини: іврит у списку мов був від
+        // початку, а `dir="rtl"` у проєкті не існував ніде. Сторінка /he/ їхала
+        // зліва направо — розділові знаки не на тому кінці рядка, і документ, який
+        // і браузер, і читалка вважали LTR (I18N-v8 § 6).
+        const dir = textDirection(language);
 
-	return resolve(event, {
-		// Плейсхолдер, а не regex по всьому документу: заміна `lang="en"`
-		// наосліп зачепила б і `hreflang="en"` у тегах alternate.
-		transformPageChunk: ({ html }) => html.replace("%lang%", lang).replace("%dir%", dir)
-	});
+        return resolve(event, {
+                // Плейсхолдер, а не regex по всьому документу: заміна `lang="en"`
+                // наосліп зачепила б і `hreflang="en"` у тегах alternate.
+                transformPageChunk: ({ html }) => html.replace("%lang%", lang).replace("%dir%", dir)
+        });
 };

@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { toast, type ToastMessage } from "$lib/controllers/toast.svelte";
-	import { t } from "$lib/controllers/I18nState.svelte";
+	import { toast, type ToastMessage } from "#lib/controllers/toast.svelte.ts";
+	import { t } from "#lib/controllers/I18nState.svelte.ts";
 	import { CopyCheck, AlertCircle, AlertTriangle, Info, X } from "lucide-svelte";
 	import { fly, fade } from "svelte/transition";
 	import { MediaQuery } from "svelte/reactivity";

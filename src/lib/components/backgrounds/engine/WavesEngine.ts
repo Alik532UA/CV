@@ -1,4 +1,4 @@
-import { CanvasEngine } from "./CanvasEngine";
+import { CanvasEngine } from "./CanvasEngine.ts";
 
 export class WavesEngine extends CanvasEngine {
     private waveTime = 0;

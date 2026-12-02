@@ -5,8 +5,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
  * thing: what the controller does with what comes back. That is where the
  * dishonest answers used to be invented.
  */
-vi.mock("$env/dynamic/public", () => ({ env: { PUBLIC_AI_PROXY_URL: "http://proxy.test" } }));
-vi.mock("$app/environment", () => ({ browser: true, dev: false }));
+vi.mock("$app/env/public", () => ({ PUBLIC_AI_PROXY_URL: "http://proxy.test" }));
+vi.mock("$app/env", () => ({ browser: true, dev: false }));
 vi.mock("$app/navigation", () => ({ goto: vi.fn() }));
 
 const { aiChat } = await import("./AiChatState.svelte");

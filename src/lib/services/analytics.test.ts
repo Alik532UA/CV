@@ -1,6 +1,6 @@
 import { describe, expect, it, vi, beforeEach, afterEach } from 'vitest';
 
-vi.mock('$app/environment', () => ({
+vi.mock('$app/env', () => ({
 	browser: true,
 	dev: true
 }));
@@ -23,7 +23,7 @@ describe('CV analytics service (dev & test guards)', () => {
 	});
 
 	it('мовчить на localhost навіть при dev: false (preview/локальні тести)', async () => {
-		vi.doMock('$app/environment', () => ({ browser: true, dev: false }));
+		vi.doMock('$app/env', () => ({ browser: true, dev: false }));
 		Object.defineProperty(window, 'location', {
 			value: { hostname: 'localhost', origin: 'http://localhost:5299', pathname: '/CV/' },
 			writable: true,
@@ -39,7 +39,7 @@ describe('CV analytics service (dev & test guards)', () => {
 	});
 
 	it('мовчить при navigator.webdriver: true навіть на робочому домені', async () => {
-		vi.doMock('$app/environment', () => ({ browser: true, dev: false }));
+		vi.doMock('$app/env', () => ({ browser: true, dev: false }));
 		Object.defineProperty(window, 'location', {
 			value: { hostname: 'alik532ua.github.io', origin: 'https://alik532ua.github.io', pathname: '/CV/' },
 			writable: true,
@@ -69,7 +69,7 @@ describe('CV analytics service (dev & test guards)', () => {
 describe('сигнал приватності від браузера (ANALYTICS-v9 § 4.2)', () => {
 	beforeEach(() => {
 		vi.resetModules();
-		vi.doMock('$app/environment', () => ({ browser: true, dev: false }));
+		vi.doMock('$app/env', () => ({ browser: true, dev: false }));
 		Object.defineProperty(window, 'location', {
 			value: { hostname: 'alik532ua.github.io', origin: 'https://alik532ua.github.io', pathname: '/CV/' },
 			writable: true,
@@ -80,7 +80,7 @@ describe('сигнал приватності від браузера (ANALYTICS
 
 	afterEach(() => {
 		vi.unstubAllGlobals();
-		vi.doUnmock('$app/environment');
+		vi.doUnmock('$app/env');
 	});
 
 	/** Підміняє `navigator`, лишаючи решту jsdom на місці. */

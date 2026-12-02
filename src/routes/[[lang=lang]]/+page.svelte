@@ -21,20 +21,20 @@
     // Ліниве завантаження тут нічого не економило: сторінка одна, усі п'ять
     // секцій показуються завжди, тож їхні чанки все одно вантажаться одразу
     // після гідрації — лише на крок пізніше й повз prerender.
-    import HeroSection from "$lib/components/sections/HeroSection.svelte";
-    import ExperienceSection from "$lib/components/sections/ExperienceSection.svelte";
-    import SkillsSection from "$lib/components/sections/SkillsSection.svelte";
-    import ProjectsSection from "$lib/components/sections/ProjectsSection.svelte";
-    import EducationSection from "$lib/components/sections/EducationSection.svelte";
-    import OtherSection from "$lib/components/sections/OtherSection.svelte";
-    import { pdfModal } from "$lib/controllers/PdfModalState.svelte";
-    import { aiChat } from "$lib/controllers/AiChatState.svelte";
+    import HeroSection from "#lib/components/sections/HeroSection.svelte";
+    import ExperienceSection from "#lib/components/sections/ExperienceSection.svelte";
+    import SkillsSection from "#lib/components/sections/SkillsSection.svelte";
+    import ProjectsSection from "#lib/components/sections/ProjectsSection.svelte";
+    import EducationSection from "#lib/components/sections/EducationSection.svelte";
+    import OtherSection from "#lib/components/sections/OtherSection.svelte";
+    import { pdfModal } from "#lib/controllers/PdfModalState.svelte.ts";
+    import { aiChat } from "#lib/controllers/AiChatState.svelte.ts";
 
     // UI
-    import ErrorFallback from "$lib/components/ui/ErrorFallback.svelte";
-    import { toast } from "$lib/controllers/toast.svelte";
-    import { logService } from "$lib/services/logService.svelte";
-    import { t } from "$lib/controllers/I18nState.svelte";
+    import ErrorFallback from "#lib/components/ui/ErrorFallback.svelte";
+    import { toast } from "#lib/controllers/toast.svelte.ts";
+    import { logService } from "#lib/services/logService.svelte.ts";
+    import { t } from "#lib/controllers/I18nState.svelte.ts";
 
     /**
      * Обидві модалки живуть окремими чанками, і доти їхнє завантаження стояло в
@@ -56,8 +56,8 @@
      */
     // Два різні типи, а не один спільний: у PdfModal є bindable-проп `show`,
     // у AiMatchModal пропів немає взагалі, і спільний тип збрехав би про обидва.
-    type PdfModalComponent = typeof import("$lib/components/ui/PdfModal.svelte").default;
-    type AiModalComponent = typeof import("$lib/components/ui/AiMatchModal.svelte").default;
+    type PdfModalComponent = typeof import("#lib/components/ui/PdfModal.svelte").default;
+    type AiModalComponent = typeof import("#lib/components/ui/AiMatchModal.svelte").default;
 
     let PdfModal = $state<PdfModalComponent | null>(null);
     let AiMatchModal = $state<AiModalComponent | null>(null);
@@ -88,7 +88,7 @@
         if (!pdfModal.isOpen || PdfModal) return;
         void loadModal(
             "pdf",
-            () => import("$lib/components/ui/PdfModal.svelte"),
+            () => import("#lib/components/ui/PdfModal.svelte"),
             () => pdfModal.close()
         ).then((component) => (PdfModal = component));
     });
@@ -97,7 +97,7 @@
         if (!aiChat.isOpen || AiMatchModal) return;
         void loadModal(
             "ai",
-            () => import("$lib/components/ui/AiMatchModal.svelte"),
+            () => import("#lib/components/ui/AiMatchModal.svelte"),
             () => aiChat.close()
         ).then((component) => (AiMatchModal = component));
     });

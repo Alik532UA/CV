@@ -1,4 +1,4 @@
-import type { ScrollbarMode } from "$lib/controllers/ScrollbarState.svelte";
+import type { ScrollbarMode } from "#lib/controllers/ScrollbarState.svelte.ts";
 
 /**
  * Single source for the mode list. It is rendered by the context menu, and would

@@ -8,7 +8,7 @@
  * час теж передається (`now`), щоб тести не залежали від годинника.
  */
 
-import type { AiProviderEntry } from "../config/aiProviders";
+import type { AiProviderEntry } from "../config/aiProviders.ts";
 
 /**
  * Причина, чому провайдер не відповів. Розділення важливе: до цього будь-яка

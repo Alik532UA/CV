@@ -1,7 +1,7 @@
 // @vitest-environment node
 // Логіка ланцюжка не торкається DOM — jsdom тут лише сповільнював би запуск.
 import { describe, expect, it } from "vitest";
-import { AI_PROVIDERS, type AiProviderEntry } from "$lib/config/aiProviders";
+import { AI_PROVIDERS, type AiProviderEntry } from "#lib/config/aiProviders.ts";
 import {
 	buildChain,
 	classifyBindingError,

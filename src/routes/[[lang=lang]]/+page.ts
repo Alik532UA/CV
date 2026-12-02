@@ -1,8 +1,8 @@
 import { error } from "@sveltejs/kit";
-import { experienceData } from "$lib/data/experience";
-import { skillsData } from "$lib/data/skills";
-import { SUPPORTED_LANGUAGES, isLanguage } from "$lib/controllers/I18nState.svelte";
-import { DEFAULT_LANGUAGE } from "$lib/i18n/routing";
+import { experienceData } from "#lib/data/experience.ts";
+import { skillsData } from "#lib/data/skills.ts";
+import { SUPPORTED_LANGUAGES, isLanguage } from "#lib/controllers/I18nState.svelte.ts";
+import { DEFAULT_LANGUAGE } from "#lib/i18n/routing.ts";
 import type { PageLoad } from "./$types";
 
 /**

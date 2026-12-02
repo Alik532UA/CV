@@ -1,7 +1,7 @@
-import { browser } from "$app/environment";
+import { browser } from "$app/env";
 import { on } from "svelte/events";
-import { storage } from "$lib/services/storage";
-import { logService } from "$lib/services/logService.svelte";
+import { storage } from "#lib/services/storage.ts";
+import { logService } from "#lib/services/logService.svelte.ts";
 
 /** Експортується заради тестів: синглтон нижче не дає зібрати чистий екземпляр. */
 export class ThemeState {
@@ -109,11 +109,11 @@ export class ThemeState {
 		await new Promise((r) => setTimeout(r, 50));
 
 		setTimeout(() => {
-			const next = this.current === "dark" ? "light" : "dark";
-			this.set(next);
+				const next = this.current === "dark" ? "light" : "dark";
+				this.set(next);
 
 			setTimeout(() => {
-				this.isChanging = false;
+						this.isChanging = false;
 			}, 300);
 		}, 200);
 	}
@@ -260,7 +260,7 @@ class BackgroundState {
 
 	/** For the B shortcut: four options, so it steps rather than toggles. */
 	cycle() {
-		this.set((((this.type + 1) % 4) as 0 | 1 | 2 | 3));
+		this.set((this.type + 1) % 4 as 0 | 1 | 2 | 3);
 	}
 }
 

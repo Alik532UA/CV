@@ -1,5 +1,5 @@
 <script lang="ts">
-    import { t, type Language } from "$lib/controllers/I18nState.svelte";
+    import { t, type Language } from "#lib/controllers/I18nState.svelte.ts";
     import {
         Sparkles,
         Waves,
@@ -8,8 +8,8 @@
         Volume2,
         VolumeX,
     } from "lucide-svelte";
-    import FlagEN from "$lib/components/flags/FlagEN.svelte";
-    import { LANGUAGE_META, LANGUAGE_GROUP_ORDER, LANGUAGE_GROUP_LABELS, languageBadge } from "$lib/i18n/languageMeta";
+    import FlagEN from "#lib/components/flags/FlagEN.svelte";
+    import { LANGUAGE_META, LANGUAGE_GROUP_ORDER, LANGUAGE_GROUP_LABELS, languageBadge } from "#lib/i18n/languageMeta.ts";
     import { onMount, onDestroy } from "svelte";
     /**
      * All five controllers are imported directly, the way `langMenu` already
@@ -30,10 +30,10 @@
      * SVELTE-CORE-v8 § 3.3 — and `src/context-conventions.test.ts` now keeps a
      * string-keyed context from coming back.
      */
-    import { langMenu, background } from "$lib/controllers/UiState.svelte";
-    import { language } from "$lib/controllers/I18nState.svelte";
-    import ThemeToggle from "$lib/components/ui/ThemeToggle.svelte";
-    import { sound } from "$lib/controllers/SoundState.svelte";
+    import { langMenu, background } from "#lib/controllers/UiState.svelte.ts";
+    import { language } from "#lib/controllers/I18nState.svelte.ts";
+    import ThemeToggle from "#lib/components/ui/ThemeToggle.svelte";
+    import { sound } from "#lib/controllers/SoundState.svelte.ts";
 
     let isBgDropdownOpen = $state(false);
     let langQuery = $state("");

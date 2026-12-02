@@ -11,13 +11,13 @@
         particlesCount = 128,
         wavesCount = 4,
         shapesLineWidth = 256,
-    } = $props<{
+    }: {
         backgroundType?: 0 | 1 | 2 | 3;
         theme?: string;
         particlesCount?: number;
         wavesCount?: number;
         shapesLineWidth?: number;
-    }>();
+    } = $props();
 
     let fixedHeight = $state("100dvh");
     let lastWidth = 0;

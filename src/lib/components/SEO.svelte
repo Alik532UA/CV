@@ -1,13 +1,13 @@
 <script lang="ts">
     import { page } from "$app/state";
-    import { language, translations } from "$lib/controllers/I18nState.svelte";
-    import { INDEXED_LANGUAGES, bcp47, isHiddenRoute, isIndexed, langUrl, ogLocale } from "$lib/i18n/routing";
+    import { language, translations } from "#lib/controllers/I18nState.svelte.ts";
+    import { INDEXED_LANGUAGES, bcp47, isHiddenRoute, isIndexed, langUrl, ogLocale } from "#lib/i18n/routing.ts";
     // Both values come from one place, and the reasons they cannot be taken
     // from `page.url.origin` or from `base` live there (config/site.js): during
     // prerender the first is a host that does not resolve, and the second is
     // relative, which glued onto an origin gives "https://host./images/...".
-    import { SITE_BASE, SITE_ORIGIN } from "$lib/config/site.js";
-    import { jsonLdScript } from "$lib/security/jsonLd";
+    import { SITE_BASE, SITE_ORIGIN } from "#lib/config/site.js";
+    import { jsonLdScript } from "#lib/security/jsonLd.ts";
 
     let t = $derived(translations[language.current]);
     let title = $derived(`${t.hero.greeting} | Alik Zapolnov — CV (Odesa, UA)`);

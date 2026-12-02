@@ -1,10 +1,10 @@
 <script lang="ts">
-    import { browser } from "$app/environment";
+    import { browser } from '$app/env';
     import { afterNavigate } from "$app/navigation";
     import { Spring } from "svelte/motion";
     import { MediaQuery } from "svelte/reactivity";
-    import { scrollbar } from "$lib/controllers/ScrollbarState.svelte";
-    import { HoldScroll } from "$lib/utils/holdScroll.svelte";
+    import { scrollbar } from "#lib/controllers/ScrollbarState.svelte.ts";
+    import { HoldScroll } from "#lib/utils/holdScroll.svelte.ts";
 
     /** Thickness at rest and when expanded, px. */
     const REST_WIDTH = 10;
@@ -92,9 +92,7 @@
     });
 
     /** What the thumb should occupy at the current page height. */
-    const rawThumbHeight = $derived(
-        Math.max((viewportHeight / pageHeight) * viewportHeight, MIN_THUMB)
-    );
+    const rawThumbHeight = $derived(Math.max(viewportHeight / pageHeight * viewportHeight, MIN_THUMB));
 
     /**
      * The height is sprung because it jumped whenever the page height changed —
@@ -119,7 +117,7 @@
         if (dragging) return dragThumbTop;
         const maxScroll = pageHeight - viewportHeight;
         if (maxScroll <= 0) return 0;
-        return (scrollY / maxScroll) * (viewportHeight - thumbHeight);
+        return scrollY / maxScroll * (viewportHeight - thumbHeight);
     });
 
     function measure() {
@@ -135,7 +133,8 @@
      * It fires on its own too, but a frame or two later — and that is exactly the
      * moment the thumb would still be the previous page's height.
      */
-    afterNavigate(() => {
+    afterNavigate(({ shallow, type }) => {
+        if (shallow && type === 'goto') return;
         if (enabled) measure();
     });
 
@@ -145,7 +144,7 @@
         if (!enabled) return;
         measure();
 
-        const onScroll = () => (scrollY = window.scrollY);
+        const onScroll = () => scrollY = window.scrollY;
         window.addEventListener("scroll", onScroll, { passive: true });
 
         // The page height changes for more reasons than resize: images arrive,
@@ -177,7 +176,7 @@
         const clamped = Math.min(Math.max(wanted, 0), maxThumbTop);
         dragThumbTop = clamped;
         window.scrollTo({
-            top: (clamped / maxThumbTop) * (pageHeight - viewportHeight),
+            top: clamped / maxThumbTop * (pageHeight - viewportHeight),
             behavior: "instant"
         });
     }
@@ -273,8 +272,8 @@
     }}
     onpointerup={endDrag}
     onpointercancel={endDrag}
-    onpointerleave={() => (pointerInside = false)}
-/>
+    onpointerleave={() => pointerInside = false}
+></svelte:window>
 
 <!-- Mounted on `enabled`, not `visible`: a bar that left the DOM on a page with
      nothing to scroll would have nothing to animate away. -->

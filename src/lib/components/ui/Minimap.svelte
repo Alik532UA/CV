@@ -1,11 +1,11 @@
 <script lang="ts">
-    import { browser } from "$app/environment";
+    import { browser } from '$app/env';
     import { afterNavigate } from "$app/navigation";
     import { Spring } from "svelte/motion";
     import { MediaQuery } from "svelte/reactivity";
-    import { t } from "$lib/controllers/I18nState.svelte";
-    import { scrollbar } from "$lib/controllers/ScrollbarState.svelte";
-    import { HoldScroll } from "$lib/utils/holdScroll.svelte";
+    import { t } from "#lib/controllers/I18nState.svelte.ts";
+    import { scrollbar } from "#lib/controllers/ScrollbarState.svelte.ts";
+    import { HoldScroll } from "#lib/utils/holdScroll.svelte.ts";
 
     /** Width of the schematic strip. Deliberately NOT proportional: stripes do not
      *  need the width, and 180px holding six grey dashes eats the screen for nothing. */
@@ -108,18 +108,16 @@
      */
     const markerHeight = $derived(
         isFull
-            ? Math.max(viewportHeight * scale, MIN_MARKER)
-            : Math.max((viewportHeight / pageHeight) * mapHeight, MIN_MARKER)
-    );
-    const pxPerScroll = $derived(
-        Math.max(mapHeight - markerHeight, 0) / Math.max(pageHeight - viewportHeight, 1)
-    );
+        ? Math.max(viewportHeight * scale, MIN_MARKER)
+        : Math.max(viewportHeight / pageHeight * mapHeight, MIN_MARKER));
+
+    const pxPerScroll = $derived(Math.max(mapHeight - markerHeight, 0) / Math.max(pageHeight - viewportHeight, 1));
 
     const markerTop = $derived.by(() => {
         if (dragging) return dragMarkerTop;
         const maxScroll = pageHeight - viewportHeight;
         if (maxScroll <= 0) return 0;
-        return (scrollY / maxScroll) * Math.max(mapHeight - markerHeight, 0);
+        return scrollY / maxScroll * Math.max(mapHeight - markerHeight, 0);
     });
 
     /**
@@ -241,7 +239,9 @@
      * Between two pages of similar height the element is never unmounted, so none of
      * the checks below fire and the minimap keeps showing the PREVIOUS page.
      */
-    afterNavigate(() => {
+    afterNavigate(({ shallow, type }) => {
+        if (shallow && type === 'goto') return;
+
         clonedAtHeight = 0;
         clonedHost = null;
         clonedVersion = -1;
@@ -302,7 +302,7 @@
         measure();
         measureBlocks();
 
-        const onScroll = () => (scrollY = window.scrollY);
+        const onScroll = () => scrollY = window.scrollY;
         window.addEventListener("scroll", onScroll, { passive: true });
 
         const observer = new ResizeObserver(() => {
@@ -373,7 +373,7 @@
         const clamped = Math.min(Math.max(wanted, 0), maxMarkerTop);
         dragMarkerTop = clamped;
         window.scrollTo({
-            top: (clamped / maxMarkerTop) * (pageHeight - viewportHeight),
+            top: clamped / maxMarkerTop * (pageHeight - viewportHeight),
             behavior: "instant"
         });
     }
@@ -470,8 +470,8 @@
     }}
     onpointerup={endDrag}
     onpointercancel={endDrag}
-    onpointerleave={() => (pointerInside = false)}
-/>
+    onpointerleave={() => pointerInside = false}
+></svelte:window>
 
 <!-- Mounted on `visible`, so the element is simply absent on a page with nothing to
      scroll. Nothing here needs an exit animation — the strip's only movement is the

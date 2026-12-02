@@ -1,11 +1,11 @@
 <script lang="ts">
-	import { browser } from "$app/environment";
+	import { browser } from '$app/env';
 	import { page } from "$app/state";
 	import { onDestroy } from "svelte";
-	import { debugState } from "$lib/controllers/DebugState.svelte";
-	import { t } from "$lib/controllers/I18nState.svelte";
-	import { fill } from "$lib/i18n/fill";
-	import { logService } from "$lib/services/logService.svelte";
+	import { debugState } from "#lib/controllers/DebugState.svelte.ts";
+	import { t } from "#lib/controllers/I18nState.svelte.ts";
+	import { fill } from "#lib/i18n/fill.ts";
+	import { logService } from "#lib/services/logService.svelte.ts";
 	import { Check, Copy, Eye, RotateCcw, EyeOff } from "lucide-svelte";
 	import { fade, scale } from "svelte/transition";
 
@@ -40,8 +40,8 @@
 			await navigator.clipboard.writeText(report);
 			fallbackReport = null;
 			copied = true;
-			copyTimer = setTimeout(() => (copied = false), 1500);
-		} catch (err) {
+			copyTimer = setTimeout(() => copied = false, 1500);
+		} catch(err) {
 			logService.warn("ui", `Failed to copy the log report: ${String(err)}`);
 			fallbackReport = report;
 		}
@@ -82,7 +82,12 @@
 	}
 </script>
 
-<svelte:window onkeydown={handleGlobalKeydown} onclick={() => { if (showMenu) showMenu = false; }} />
+<svelte:window
+	onkeydown={handleGlobalKeydown}
+	onclick={() => {
+		if (showMenu) showMenu = false;
+	}}
+></svelte:window>
 
 {#if fallbackReport}
 	<textarea
@@ -176,7 +181,10 @@
 
 	{#if isModalOpen}
 		{#await import('./ErrorLogModal.svelte') then { default: ErrorLogModal }}
-			<ErrorLogModal isOpen={isModalOpen} onclose={() => (isModalOpen = false)} />
+			<ErrorLogModal
+				isOpen={isModalOpen}
+				onclose={() => isModalOpen = false}
+			/>
 		{/await}
 	{/if}
 {/if}

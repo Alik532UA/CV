@@ -3,10 +3,10 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 // Fixed to `true` rather than left to whatever the test environment resolves:
 // the whole point of these cases is the browser branch, and a silent `false`
 // would make every one of them pass by never touching storage at all.
-vi.mock("$app/environment", () => ({ browser: true }));
+vi.mock("$app/env", () => ({ browser: true }));
 
 const { storage, storageFailures, resetStorageFailures } = await import("./storage");
-const { STORAGE_PREFIX } = await import("$lib/config/storage");
+const { STORAGE_PREFIX } = await import("#lib/config/storage.ts");
 
 /**
  * Storage facade invariants (STORAGE-NAMESPACE-v8).

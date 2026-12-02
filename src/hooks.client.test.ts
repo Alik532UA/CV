@@ -20,7 +20,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
  */
 
 const logError = vi.fn();
-vi.mock('$lib/services/logService.svelte', () => ({
+vi.mock('#lib/services/logService.svelte.ts', () => ({
 	logService: { error: (...args: unknown[]) => logError(...args) }
 }));
 
@@ -31,20 +31,20 @@ describe('handleError клієнта', () => {
 		logError.mockClear();
 	});
 
-	const call = async (status: number, error: unknown) => {
+	const call = async (kind: 'framework' | 'app' | 'unknown', error: unknown) => {
 		const { handleError } = await import('./hooks.client');
-		return handleError({ error, event, status, message: String(status) });
+		return handleError({ kind, error, event } as never);
 	};
 
 	it('404 НЕ потрапляє ні в журнал, ні в лічильник помилок', async () => {
-		const result = await call(404, new Error('Not Found'));
+		const result = await call('framework', { status: 404, message: 'Not Found' });
 
 		expect(logError, 'помилкова адреса — не збій застосунку').not.toHaveBeenCalled();
 		expect(result, 'повернення значення намалювало б сторінку помилки як збій').toBeUndefined();
 	});
 
 	it('справжня помилка потрапляє в журнал разом зі шляхом', async () => {
-		await call(500, new Error('boom'));
+		await call('unknown', new Error('boom'));
 
 		expect(logError).toHaveBeenCalledTimes(1);
 		const [category, line] = logError.mock.calls[0] as [string, string];
@@ -54,7 +54,7 @@ describe('handleError клієнта', () => {
 	});
 
 	it('відвідувачу віддається узагальнений текст, а не повідомлення рантайму', async () => {
-		const result = await call(500, new Error('Cannot read properties of undefined'));
+		const result = await call('unknown', new Error('Cannot read properties of undefined'));
 
 		expect(result?.message).toBeTruthy();
 		expect(
@@ -64,7 +64,7 @@ describe('handleError клієнта', () => {
 	});
 
 	it('не-Error теж переживає нормалізацію, а не падає всередині гачка', async () => {
-		await expect(call(500, 'рядок замість Error')).resolves.toBeTruthy();
+		await expect(call('unknown', 'рядок замість Error')).resolves.toBeTruthy();
 		expect(logError.mock.calls[0]?.[1]).toContain('рядок замість Error');
 	});
 });

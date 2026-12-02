@@ -2,14 +2,14 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 // Як у storage.test.ts: гілка браузера — це весь предмет цих випадків, а тихий
 // `false` дав би зелений прогін, у якому не виконалося нічого.
-vi.mock("$app/environment", () => ({ browser: true, dev: false }));
+vi.mock("$app/env", () => ({ browser: true, dev: false }));
 
 const { ThemeState } = await import("./UiState.svelte");
 // Читаємо через фасад, а не через голий `localStorage`: перевіряти треба рівно
 // ту умову, від якої залежить код (`storage.get("theme")` в `init()`), а не її
 // переказ. Заразом не доводиться розширювати список винятків
 // `no-restricted-globals` — префікс має власні тести у storage.test.ts.
-const { storage } = await import("$lib/services/storage");
+const { storage } = await import("#lib/services/storage.ts");
 
 /**
  * Тема йде за системою рівно доти, доки користувач не вибрав сам

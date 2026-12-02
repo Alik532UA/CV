@@ -1,8 +1,8 @@
 <script lang="ts">
     import { onMount } from "svelte";
-    import { ParticlesEngine } from "./engine/ParticlesEngine";
+    import { ParticlesEngine } from "./engine/ParticlesEngine.ts";
 
-    let { theme = "dark", count = 128 } = $props<{ theme?: string; count?: number }>();
+    let { theme = "dark", count = 128 }: { theme?: string; count?: number } = $props();
 
     let canvas: HTMLCanvasElement;
     let engine = $state<ParticlesEngine>();

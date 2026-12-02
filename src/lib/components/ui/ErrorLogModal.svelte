@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { focusTrap } from '$lib/utils/focusTrap';
-	import { logService } from '$lib/services/logService.svelte';
+	import { focusTrap } from '#lib/utils/focusTrap.ts';
+	import { logService } from '#lib/services/logService.svelte.ts';
 	import { Bug, Check, Copy, Trash2, X } from 'lucide-svelte';
 	import { onDestroy } from 'svelte';
 	import ErrorLogItem from './ErrorLogItem.svelte';

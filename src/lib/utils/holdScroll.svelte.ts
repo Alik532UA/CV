@@ -1,4 +1,4 @@
-import { browser } from "$app/environment";
+import { browser } from "$app/env";
 
 /** How long to wait before starting to move. */
 const DELAY_MS = 1000;

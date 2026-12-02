@@ -1,8 +1,8 @@
 <script lang="ts">
     import { onMount } from "svelte";
-    import { WavesEngine } from "./engine/WavesEngine";
+    import { WavesEngine } from "./engine/WavesEngine.ts";
 
-    let { theme = "dark", layers = 4 } = $props<{ theme?: string; layers?: number }>();
+    let { theme = "dark", layers = 4 }: { theme?: string; layers?: number } = $props();
 
     let canvas: HTMLCanvasElement;
     let engine = $state<WavesEngine>();

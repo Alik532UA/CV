@@ -1,4 +1,4 @@
-import type { Translations } from "../schema";
+import type { Translations } from "../schema.ts";
 
 export const mk: Translations = {
     lastUpdate: "Последно ажурирање: 18 ноември 2026",

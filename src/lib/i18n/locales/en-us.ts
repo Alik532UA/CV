@@ -1,5 +1,5 @@
-import type { Translations } from "../schema";
-import { en } from "./en";
+import type { Translations } from "../schema.ts";
+import { en } from "./en.ts";
 
 /**
  * American English, built from `en` (British) instead of copied.

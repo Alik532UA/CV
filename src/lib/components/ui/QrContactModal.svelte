@@ -2,16 +2,16 @@
 	import { onDestroy, onMount, tick } from "svelte";
 	import QRCode from "qrcode";
 	import { Mail, X } from "lucide-svelte";
-	import { CONTACTS } from "$lib/config/contacts";
-	import { language, t } from "$lib/controllers/I18nState.svelte";
-	import { getQrStrings } from "$lib/data/qrStrings";
-	import { buildQrTargetUrl } from "$lib/services/qrUrl";
-	import { standMode } from "$lib/services/standMode.svelte";
-	import { handleEmailCopy } from "$lib/utils/emailCopy";
-	import IconLinkedIn from "$lib/components/icons/IconLinkedIn.svelte";
-	import IconWhatsApp from "$lib/components/icons/IconWhatsApp.svelte";
-	import IconTelegram from "$lib/components/icons/IconTelegram.svelte";
-	import IconViber from "$lib/components/icons/IconViber.svelte";
+	import { CONTACTS } from "#lib/config/contacts.ts";
+	import { language, t } from "#lib/controllers/I18nState.svelte.ts";
+	import { getQrStrings } from "#lib/data/qrStrings.ts";
+	import { buildQrTargetUrl } from "#lib/services/qrUrl.ts";
+	import { standMode } from "#lib/services/standMode.svelte.ts";
+	import { handleEmailCopy } from "#lib/utils/emailCopy.ts";
+	import IconLinkedIn from "#lib/components/icons/IconLinkedIn.svelte";
+	import IconWhatsApp from "#lib/components/icons/IconWhatsApp.svelte";
+	import IconTelegram from "#lib/components/icons/IconTelegram.svelte";
+	import IconViber from "#lib/components/icons/IconViber.svelte";
 	import StandModeSegmented from "./StandModeSegmented.svelte";
 
 	/** Hold duration (ms) on the QR frame to toggle the hidden stand-mode menu. */

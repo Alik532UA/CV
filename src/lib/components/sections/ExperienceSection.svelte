@@ -2,8 +2,8 @@
     import { ChevronDown, Briefcase } from "lucide-svelte";
     import { slide } from "svelte/transition";
     import Section from "../ui/Section.svelte";
-    import { t } from "$lib/controllers/I18nState.svelte";
-    import { experienceData } from "$lib/data/experience";
+    import { t } from "#lib/controllers/I18nState.svelte.ts";
+    import { experienceData } from "#lib/data/experience.ts";
 
     let showNonIT = $state(false);
 </script>

@@ -26,10 +26,12 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
  * перевірка «наше видалено» проходить і на фільтрі, якого немає.
  */
 
-vi.mock("$app/paths", () => ({ base: "/CV" }));
+vi.mock("$app/paths", () => ({
+	resolve: (path = "") => `/CV/${path}`
+}));
 
 const { hardReset, RESET_PRESSES_DEV, RESET_PRESSES_PROD } = await import("./resetService");
-const { STORAGE_PREFIX } = await import("$lib/config/storage");
+const { STORAGE_PREFIX } = await import("#lib/config/storage.ts");
 
 const ORIGIN = "https://alik532ua.github.io";
 

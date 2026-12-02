@@ -1,4 +1,4 @@
-import type { ExperienceData } from "./schemas";
+import type { ExperienceData } from "./schemas.ts";
 
 export const experienceData: ExperienceData = {
     it: [

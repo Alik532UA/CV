@@ -29,13 +29,14 @@ import { DEFAULT_LANGUAGE, langUrl } from "./i18n/routing";
  */
 
 const ROW = SIBLINGS.cv;
+const LANGUAGES_SOURCE = readFileSync("src/lib/i18n/languages.ts", "utf8");
 const STATE = readFileSync("src/lib/controllers/I18nState.svelte.ts", "utf8");
 
 /** Мови з оголошення `SUPPORTED_LANGUAGES`, а не переписані сюди руками. */
 function declaredLanguages(): string[] {
-	const block = /SUPPORTED_LANGUAGES: readonly Language\[\] = \[([\s\S]*?)\];/.exec(STATE);
+	const block = /SUPPORTED_LANGUAGES: readonly Language\[\] = \[([\s\S]*?)\];/.exec(LANGUAGES_SOURCE);
 	if (!block) return [];
-	return [...block[1].matchAll(/"([\w-]+)"/g)].map((m) => m[1]).sort();
+	return [...block[1].matchAll(/['"]([\w-]+)['"]/g)].map((m) => m[1]).sort();
 }
 
 describe("рядок цього сайту в таблиці сусідів", () => {

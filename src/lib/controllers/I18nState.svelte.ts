@@ -1,75 +1,55 @@
-import { en } from "../i18n/locales/en";
-import { enUS } from "../i18n/locales/en-us";
-import { uk } from "../i18n/locales/uk";
-import { ja } from "../i18n/locales/ja";
-import { es } from "../i18n/locales/es";
-import { ca } from "../i18n/locales/ca";
-import { fr } from "../i18n/locales/fr";
-import { pt } from "../i18n/locales/pt";
-import { it } from "../i18n/locales/it";
-import { de } from "../i18n/locales/de";
-import { nl } from "../i18n/locales/nl";
-import { be } from "../i18n/locales/be";
-import { pl } from "../i18n/locales/pl";
-import { cs } from "../i18n/locales/cs";
-import { sk } from "../i18n/locales/sk";
-import { bg } from "../i18n/locales/bg";
-import { hr } from "../i18n/locales/hr";
-import { sl } from "../i18n/locales/sl";
-import { mk } from "../i18n/locales/mk";
-import { ro } from "../i18n/locales/ro";
-import { sv } from "../i18n/locales/sv";
-import { no } from "../i18n/locales/no";
-import { da } from "../i18n/locales/da";
-import { is } from "../i18n/locales/is";
-import { fi } from "../i18n/locales/fi";
-import { el } from "../i18n/locales/el";
-import { ga } from "../i18n/locales/ga";
-import { cy } from "../i18n/locales/cy";
-import { et } from "../i18n/locales/et";
-import { lv } from "../i18n/locales/lv";
-import { lt } from "../i18n/locales/lt";
-import { crh } from "../i18n/locales/crh";
-import { ka } from "../i18n/locales/ka";
-import { sq } from "../i18n/locales/sq";
-import { ko } from "../i18n/locales/ko";
-import { tr } from "../i18n/locales/tr";
-import { he } from "../i18n/locales/he";
-import { mt } from "../i18n/locales/mt";
-import { chk } from "../i18n/locales/chk";
-import { pon } from "../i18n/locales/pon";
-import { kos } from "../i18n/locales/kos";
-import { yap } from "../i18n/locales/yap";
-import { browser } from "$app/environment";
-import { storage } from "$lib/services/storage";
-import { logService } from "$lib/services/logService.svelte";
-import { track } from "$lib/services/analytics";
+import { en } from "../i18n/locales/en.ts";
+import { enUS } from "../i18n/locales/en-us.ts";
+import { uk } from "../i18n/locales/uk.ts";
+import { ja } from "../i18n/locales/ja.ts";
+import { es } from "../i18n/locales/es.ts";
+import { ca } from "../i18n/locales/ca.ts";
+import { fr } from "../i18n/locales/fr.ts";
+import { pt } from "../i18n/locales/pt.ts";
+import { it } from "../i18n/locales/it.ts";
+import { de } from "../i18n/locales/de.ts";
+import { nl } from "../i18n/locales/nl.ts";
+import { be } from "../i18n/locales/be.ts";
+import { pl } from "../i18n/locales/pl.ts";
+import { cs } from "../i18n/locales/cs.ts";
+import { sk } from "../i18n/locales/sk.ts";
+import { bg } from "../i18n/locales/bg.ts";
+import { hr } from "../i18n/locales/hr.ts";
+import { sl } from "../i18n/locales/sl.ts";
+import { mk } from "../i18n/locales/mk.ts";
+import { ro } from "../i18n/locales/ro.ts";
+import { sv } from "../i18n/locales/sv.ts";
+import { no } from "../i18n/locales/no.ts";
+import { da } from "../i18n/locales/da.ts";
+import { is } from "../i18n/locales/is.ts";
+import { fi } from "../i18n/locales/fi.ts";
+import { el } from "../i18n/locales/el.ts";
+import { ga } from "../i18n/locales/ga.ts";
+import { cy } from "../i18n/locales/cy.ts";
+import { et } from "../i18n/locales/et.ts";
+import { lv } from "../i18n/locales/lv.ts";
+import { lt } from "../i18n/locales/lt.ts";
+import { crh } from "../i18n/locales/crh.ts";
+import { ka } from "../i18n/locales/ka.ts";
+import { sq } from "../i18n/locales/sq.ts";
+import { ko } from "../i18n/locales/ko.ts";
+import { tr } from "../i18n/locales/tr.ts";
+import { he } from "../i18n/locales/he.ts";
+import { mt } from "../i18n/locales/mt.ts";
+import { chk } from "../i18n/locales/chk.ts";
+import { pon } from "../i18n/locales/pon.ts";
+import { kos } from "../i18n/locales/kos.ts";
+import { yap } from "../i18n/locales/yap.ts";
+import { browser } from "$app/env";
+import { storage } from "#lib/services/storage.ts";
+import { logService } from "#lib/services/logService.svelte.ts";
+import { track } from "#lib/services/analytics.ts";
 import { goto } from "$app/navigation";
-import { bcp47, DEFAULT_LANGUAGE, langPath, textDirection } from "$lib/i18n/routing";
-import type { Translations } from "$lib/i18n/schema";
+import { bcp47, DEFAULT_LANGUAGE, langPath, textDirection } from "#lib/i18n/routing.ts";
+import type { Translations } from "#lib/i18n/schema.ts";
+import { isLanguage, SUPPORTED_LANGUAGES, type Language } from "#lib/i18n/languages.ts";
 
-/**
- * "en" is British English and "en-us" American. The region subtag is lowercase
- * because this doubles as the URL segment, and /CV/en-us/ has to resolve on
- * case-sensitive static hosting — `bcp47()` in i18n/routing spells it back the
- * canonical way for `lang` and `hreflang` attributes.
- */
-export type Language =
-	| "en" | "en-us" | "uk" | "ja" | "es" | "fr" | "pt" | "it" | "de" | "nl" | "be"
-	| "pl" | "cs" | "sk" | "bg" | "hr" | "sl" | "mk" | "ro" | "sv" | "no" | "da" | "is"
-	| "ca" | "fi" | "el" | "ga" | "cy" | "et" | "lv" | "lt" | "crh" | "ka" | "sq" | "ko" | "tr" | "he" | "mt"
-	| "chk" | "pon" | "kos" | "yap";
-
-export const SUPPORTED_LANGUAGES: readonly Language[] = [
-	"en", "en-us", "uk", "ja", "es", "fr", "pt", "it", "de", "nl", "be",
-	"pl", "cs", "sk", "bg", "hr", "sl", "mk", "ro", "sv", "no", "da", "is",
-	"ca", "fi", "el", "ga", "cy", "et", "lv", "lt", "crh", "ka", "sq", "ko", "tr", "he", "mt",
-	"chk", "pon", "kos", "yap"
-];
-
-export function isLanguage(value: string | null | undefined): value is Language {
-	return !!value && (SUPPORTED_LANGUAGES as readonly string[]).includes(value);
-}
+export { isLanguage, SUPPORTED_LANGUAGES, type Language };
 
 class LanguageState {
 	current = $state<Language>("en");
@@ -131,11 +111,9 @@ class LanguageState {
 				if (asked !== DEFAULT_LANGUAGE) {
 					params.delete("lang");
 					const rest = params.toString();
-					// eslint-disable-next-line svelte/no-navigation-without-resolve
 					goto(`${langPath(asked)}${rest ? `?${rest}` : ""}`, {
-						replaceState: true,
-						noScroll: true,
-						keepFocus: true
+						replace: true,
+						reset: false
 					});
 				}
 			} else {
@@ -143,8 +121,7 @@ class LanguageState {
 				if (isLanguage(saved)) {
 					this.current = saved;
 					logService.info("i18n", `Initializing language from storage: ${saved}`);
-					// eslint-disable-next-line svelte/no-navigation-without-resolve
-					goto(langPath(saved), { replaceState: true, noScroll: true, keepFocus: true });
+					goto(langPath(saved), { replace: true, reset: false });
 				}
 			}
 		}
@@ -176,8 +153,7 @@ class LanguageState {
 			// Same route id (/[[lang]]) with only the parameter changing, so
 			// SvelteKit updates in place instead of remounting — the switch stays
 			// as seamless as it was with ?lang=.
-			// eslint-disable-next-line svelte/no-navigation-without-resolve
-			goto(langPath(lang), { noScroll: true, keepFocus: true });
+			goto(langPath(lang), { reset: false });
 			setTimeout(() => {
 				this.isChanging = false;
 			}, 50);

@@ -1,5 +1,5 @@
 <script lang="ts">
-	let { width = "16", height = "12", class: className = "" } = $props<{ width?: string; height?: string; class?: string }>();
+	let { width = "16", height = "12", class: className = "" }: { width?: string; height?: string; class?: string } = $props();
 </script>
 
 <svg

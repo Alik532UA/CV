@@ -227,10 +227,10 @@ describe("PROJECT-CONTEXT.md звірений із кодом", () => {
 	 * решту тексту.
 	 */
 	it("кількість мов та сама, що в переліку", () => {
-		const state = read("src/lib/controllers/I18nState.svelte.ts");
+		const state = read("src/lib/i18n/languages.ts");
 		const block = /SUPPORTED_LANGUAGES: readonly Language\[\] = \[([\s\S]*?)\];/.exec(state);
 		expect(block, "перелік мов більше не читається — перевірка мертва").toBeTruthy();
-		const count = [...block![1].matchAll(/"[\w-]+"/g)].length;
+		const count = [...block![1].matchAll(/['"][\w-]+['"]/g)].length;
 
 		expect(count).toBeGreaterThan(10);
 		const claimed = [...DOC.matchAll(/(\d+)\s+мов/g)].map((m) => Number(m[1]));

@@ -1,8 +1,8 @@
 <script lang="ts">
     import { onMount } from "svelte";
-    import { FloatingShapesEngine } from "./engine/FloatingShapesEngine";
+    import { FloatingShapesEngine } from "./engine/FloatingShapesEngine.ts";
 
-    let { theme = "dark", lineWidth = 256 } = $props<{ theme?: string; lineWidth?: number }>();
+    let { theme = "dark", lineWidth = 256 }: { theme?: string; lineWidth?: number } = $props();
 
     let canvas: HTMLCanvasElement;
     let engine = $state<FloatingShapesEngine>();

@@ -1,5 +1,5 @@
-import { storage } from "$lib/services/storage";
-import { ALL_CHECKS, BETA_TABS, type BetaCheck } from "$lib/data/betaChecklist";
+import { storage } from "#lib/services/storage.ts";
+import { ALL_CHECKS, BETA_TABS, type BetaCheck } from "#lib/data/betaChecklist.ts";
 
 /**
  * Прогрес ручної перевірки (BETA-CHECKLIST-v8 § 3, § 6).

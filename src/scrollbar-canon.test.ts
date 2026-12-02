@@ -17,7 +17,7 @@ const read = (p: string) => readFileSync(resolve(ROOT, p), "utf8");
 
 const APP_HTML = read("src/app.html");
 const CONTROLLER = read("src/lib/controllers/ScrollbarState.svelte.ts");
-const SVELTE_CONFIG = read("svelte.config.js");
+const SVELTE_CONFIG = read("vite.config.ts");
 
 /**
  * Every source file that could plausibly touch the class or call scrollTo.

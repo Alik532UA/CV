@@ -1,10 +1,10 @@
-import { env } from "$env/dynamic/public";
-import { AI_PROVIDERS, findProvider, type AiProviderEntry } from "$lib/config/aiProviders";
-import { pruneCooldowns, type CooldownMap } from "$lib/services/aiChain";
-import { logService } from "$lib/services/logService.svelte";
-import { storage } from "$lib/services/storage";
-import { language, t } from "$lib/controllers/I18nState.svelte";
-import { fill } from "$lib/i18n/fill";
+import { PUBLIC_AI_PROXY_URL } from "$app/env/public";
+import { AI_PROVIDERS, findProvider, type AiProviderEntry } from "#lib/config/aiProviders.ts";
+import { pruneCooldowns, type CooldownMap } from "#lib/services/aiChain.ts";
+import { logService } from "#lib/services/logService.svelte.ts";
+import { storage } from "#lib/services/storage.ts";
+import { language, t } from "#lib/controllers/I18nState.svelte.ts";
+import { fill } from "#lib/i18n/fill.ts";
 
 export interface MatchResult {
 	matchPercentage: number;
@@ -56,7 +56,7 @@ const PINNED_KEY = "ai-pinned-model";
 const CHAIN_HEAD: AiProviderEntry = [...AI_PROVIDERS].sort((a, b) => b.score - a.score)[0];
 
 function proxyUrl(): string {
-	return (env.PUBLIC_AI_PROXY_URL ?? "").replace(/\/+$/, "");
+	return (PUBLIC_AI_PROXY_URL ?? "").replace(/\/+$/, "");
 }
 
 /**
@@ -243,7 +243,7 @@ class AiChatState {
 		try {
 			const res = await fetch(`${proxyUrl()}/health`);
 			if (!res.ok) return;
-			const data = (await res.json()) as ProxyResponse;
+			const data = await res.json() as ProxyResponse;
 			if (Array.isArray(data.keyed)) this.keyedIds = data.keyed;
 			this.applyCooldowns(data.cooldowns);
 		} catch {

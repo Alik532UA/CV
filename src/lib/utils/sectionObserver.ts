@@ -1,6 +1,6 @@
 import { SvelteSet } from "svelte/reactivity";
-import { section } from "$lib/controllers/UiState.svelte";
-import { track } from "$lib/services/analytics";
+import { section } from "#lib/controllers/UiState.svelte.ts";
+import { track } from "#lib/services/analytics.ts";
 
 /**
  * «Яка секція зараз на екрані» — окрема відповідальність, і тому окремий файл

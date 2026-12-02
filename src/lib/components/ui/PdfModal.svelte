@@ -1,18 +1,18 @@
 <script lang="ts">
     import BaseModal from "./BaseModal.svelte";
-    import { base } from "$app/paths";
+    import { resolve } from "$app/paths";
     import { FileText, FileCode, Sparkles } from "lucide-svelte";
-    import { t } from "$lib/controllers/I18nState.svelte";
-    import { fill } from "$lib/i18n/fill";
-    import { aiChat } from "$lib/controllers/AiChatState.svelte";
-    import { track } from "$lib/services/analytics";
+    import { t } from "#lib/controllers/I18nState.svelte.ts";
+    import { fill } from "#lib/i18n/fill.ts";
+    import { aiChat } from "#lib/controllers/AiChatState.svelte.ts";
+    import { track } from "#lib/services/analytics.ts";
     import type { HTMLAttributes } from "svelte/elements";
     import {
         ATS_FILES,
         THEMED_FILES,
         PREVIEW_WIDTH,
         PREVIEW_HEIGHT
-    } from "$lib/config/cvDownloads";
+    } from "#lib/config/cvDownloads.ts";
 
     interface Props extends Omit<HTMLAttributes<HTMLDivElement>, 'title' | 'onclose'> {
         show: boolean;
@@ -66,7 +66,7 @@
                 >
                     <div class="pdf-preview">
                         <img
-                            src="{base}/pdf-preview/{file.image}"
+                            src="{resolve('')}/pdf-preview/{file.image}"
                             alt={fill(t.pdf_modal.previewAlt, { variant: t.pdf_modal[file.id] })}
                             loading="lazy"
                             decoding="async"

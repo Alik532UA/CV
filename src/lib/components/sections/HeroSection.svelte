@@ -1,20 +1,20 @@
 <script lang="ts">
     import { MapPin, Mail, FileText } from "lucide-svelte";
-    import { base } from "$app/paths";
-    import { t } from "$lib/controllers/I18nState.svelte";
-    import { EMAIL, CONTACTS } from "$lib/config/contacts";
-    import { handleEmailCopy } from "$lib/utils/emailCopy";
-    import { standMode } from "$lib/services/standMode.svelte";
-    import QrTriggerButton from "$lib/components/ui/QrTriggerButton.svelte";
-    import IconLinkedIn from "$lib/components/icons/IconLinkedIn.svelte";
-    import IconWhatsApp from "$lib/components/icons/IconWhatsApp.svelte";
-    import IconTelegram from "$lib/components/icons/IconTelegram.svelte";
-    import IconViber from "$lib/components/icons/IconViber.svelte";
+    import { resolve } from "$app/paths";
+    import { t } from "#lib/controllers/I18nState.svelte.ts";
+    import { EMAIL, CONTACTS } from "#lib/config/contacts.ts";
+    import { handleEmailCopy } from "#lib/utils/emailCopy.ts";
+    import { standMode } from "#lib/services/standMode.svelte.ts";
+    import QrTriggerButton from "#lib/components/ui/QrTriggerButton.svelte";
+    import IconLinkedIn from "#lib/components/icons/IconLinkedIn.svelte";
+    import IconWhatsApp from "#lib/components/icons/IconWhatsApp.svelte";
+    import IconTelegram from "#lib/components/icons/IconTelegram.svelte";
+    import IconViber from "#lib/components/icons/IconViber.svelte";
 
-    let { isMobile, onOpenPdfModal } = $props<{
+    let { isMobile, onOpenPdfModal }: {
         isMobile: boolean;
         onOpenPdfModal: () => void;
-    }>();
+    } = $props();
 
 </script>
 
@@ -127,7 +127,7 @@
         <div class="about-side">
             <div class="profile-card glass card">
                 <img
-                    src="{base}/images/profile.jpg"
+                    src="{resolve('')}/images/profile.jpg"
                     alt={t.ui.profilePhoto}
                     class="profile-img"
                     fetchpriority="high"

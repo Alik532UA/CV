@@ -1,4 +1,4 @@
-import { browser, dev } from "$app/environment";
+import { browser, dev } from '$app/env';
 
 /**
  * Google Analytics 4 (ANALYTICS-v9 § 1).
@@ -6,7 +6,7 @@ import { browser, dev } from "$app/environment";
 const GA_ID: string = "G-0G0N13KZG6";
 const PLACEHOLDER: string = "G-XXXXXXXXXX";
 
-const isConfigured = GA_ID !== PLACEHOLDER && /^G-[A-Z0-9]{6,}$/.test(GA_ID);
+const isConfigured = GA_ID !== PLACEHOLDER && (/^G-[A-Z0-9]{6,}$/).test(GA_ID);
 
 /**
  * Сигнал «не стежити», надісланий самим браузером (ANALYTICS-v9 § 4.2).
@@ -62,16 +62,16 @@ const isTestOrLocal = () => {
 // `dev`, `localhost` та автотести відключають аналітику, щоб тестовий трафік не потрапляв у продакшн.
 const enabled = () => browser && !dev && !isTestOrLocal() && isConfigured && !privacySignalSet();
 
-export type AnalyticsEvent =
-	| 'pdf_download'
-	| 'cv_download'
-	| 'project_click'
-	| 'ai_match_open'
-	| 'section_view'
-	| 'language_change'
-	| 'theme_change'
-	| 'contact_click'
-	| 'service_badge_click';
+export type AnalyticsEvent = 
+	'pdf_download' |
+	'cv_download' |
+	'project_click' |
+	'ai_match_open' |
+	'section_view' |
+	'language_change' |
+	'theme_change' |
+	'contact_click' |
+	'service_badge_click';
 
 type EventParams = Record<string, string | number | boolean>;
 
@@ -88,7 +88,7 @@ export function initAnalytics() {
 	if (!enabled() || started) return;
 	started = true;
 
-	const dataLayer = (window.dataLayer = window.dataLayer ?? []);
+	const dataLayer = window.dataLayer = window.dataLayer ?? [];
 	window.gtag = function gtag() {
 		// gtag.js reads the raw `arguments` object back off the queue, so this
 		// cannot be an arrow function taking rest parameters.

@@ -8,10 +8,10 @@
  * Чистий модуль без SvelteKit-імпортів: викликається з Cloudflare Worker.
  */
 
-// Шляхи відносні, а не через `$lib`: цей модуль збирає esbuild усередині
+// Шляхи відносні, а не через `#lib`: цей модуль збирає esbuild усередині
 // wrangler, який про алiаси SvelteKit не знає. Те саме в aiChain.ts і aiWire.ts.
-import { KNOWLEDGE_BASE_UA } from "../data/knowledgeBase";
-import type { AiPromptMessage } from "./aiWire";
+import { KNOWLEDGE_BASE_UA } from "../data/knowledgeBase.ts";
+import type { AiPromptMessage } from "./aiWire.ts";
 
 /**
  * Схема першої відповіді. Живе окремим рядком, бо потрапляє і в промпт, і в

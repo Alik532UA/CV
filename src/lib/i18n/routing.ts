@@ -1,6 +1,6 @@
-import { base } from "$app/paths";
-import { SITE_BASE } from "$lib/config/site.js";
-import type { Language } from "$lib/controllers/I18nState.svelte";
+import { resolve } from "$app/paths";
+import { SITE_BASE } from "#lib/config/site.js";
+import type { Language } from "#lib/controllers/I18nState.svelte.ts";
 
 /**
  * English is the site's default and lives at the bare path, because a CV is
@@ -86,7 +86,9 @@ export function ogLocale(lang: Language): string {
 
 /** Path for a language, with the trailing slash this site serves. */
 export function langPath(lang: Language): string {
-	return lang === DEFAULT_LANGUAGE ? `${base}/` : `${base}/${lang}/`;
+	return lang === DEFAULT_LANGUAGE
+		? resolve("/[[lang=lang]]", {})
+		: `${resolve("/[[lang=lang]]", { lang })}/`;
 }
 
 /**

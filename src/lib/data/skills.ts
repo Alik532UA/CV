@@ -15,7 +15,7 @@ import {
     Folder,
     Flame
 } from "lucide-svelte";
-import type { SkillsData } from "./schemas";
+import type { SkillsData } from "./schemas.ts";
 
 export const skillsData: SkillsData = {
     ai: [

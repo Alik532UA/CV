@@ -1,4 +1,4 @@
-import type { EducationItem } from "./schemas";
+import type { EducationItem } from "./schemas.ts";
 
 export const educationData: EducationItem[] = [
     {

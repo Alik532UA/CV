@@ -1,6 +1,6 @@
-import { base } from "$app/paths";
-import { STORAGE_PREFIX } from "$lib/config/storage";
-import { storage } from "$lib/services/storage";
+import { resolve } from "$app/paths";
+import { STORAGE_PREFIX } from "#lib/config/storage.ts";
+import { storage } from "#lib/services/storage.ts";
 
 /**
  * Emergency reset: wipe THIS project's local data and reload.
@@ -58,27 +58,27 @@ const CONFIRM_TEXT =
  * gesture wipes everything with no question asked.
  */
 export async function hardReset(askConfirmation = true): Promise<void> {
-	if (typeof window === "undefined") return;
+        if (typeof window === "undefined") return;
 
-	if (askConfirmation && !window.confirm(CONFIRM_TEXT)) return;
+        if (askConfirmation && !window.confirm(CONFIRM_TEXT)) return;
 
-	/*
-	 * Each half sits under its own `try`, not all of them together.
-	 *
-	 * A shared `try` would mean a failure in the first half cancels the second:
-	 * cookies refused to clear, so the caches stayed. A reset is called when things
-	 * are already broken, so it must do as much as it can.
-	 *
-	 * The empty `catch` blocks are not an oversight: there is nobody to tell and
-	 * nowhere to tell them — this page is about to disappear.
-	 */
-	try {
-		// Prefixed keys only — the neighbours on this origin are untouched.
-		storage.clear();
-		storage.session.clear();
-	} catch {
-		/* storage unavailable — the rest of the reset is still worth doing */
-	}
+        /*
+         * Each half sits under its own `try`, not all of them together.
+         *
+         * A shared `try` would mean a failure in the first half cancels the second:
+         * cookies refused to clear, so the caches stayed. A reset is called when things
+         * are already broken, so it must do as much as it can.
+         *
+         * The empty `catch` blocks are not an oversight: there is nobody to tell and
+         * nowhere to tell them — this page is about to disappear.
+         */
+        try {
+                // Prefixed keys only — the neighbours on this origin are untouched.
+                storage.clear();
+                storage.session.clear();
+        } catch {
+                /* storage unavailable — the rest of the reset is still worth doing */
+        }
 
 	try {
 		clearOwnCookies();
@@ -123,7 +123,8 @@ async function unregisterOwnWorkers(): Promise<void> {
 	if (!("serviceWorker" in navigator)) return;
 	try {
 		const registrations = await navigator.serviceWorker.getRegistrations();
-		const scopePrefix = new URL(`${base || ""}/`, window.location.origin).href;
+		const scopePrefix = new URL(resolve(""), window.location.origin).href;
+
 		await Promise.all(
 			registrations
 				.filter((registration) => registration.scope.startsWith(scopePrefix))
@@ -142,7 +143,7 @@ async function unregisterOwnWorkers(): Promise<void> {
  * production, empty in dev.
  */
 function clearOwnCookies(): void {
-	const path = base || "/";
+	const path = resolve("");
 	for (const raw of document.cookie.split(";")) {
 		const name = raw.split("=")[0]?.trim();
 		if (!name) continue;

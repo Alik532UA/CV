@@ -1,4 +1,4 @@
-import type { Translations } from "../schema";
+import type { Translations } from "../schema.ts";
 
 export const ka: Translations = {
     lastUpdate: "ბოლო განახლება: 18 ნოემბერი, 2026",

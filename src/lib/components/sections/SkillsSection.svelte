@@ -1,9 +1,9 @@
 <script lang="ts">
     import { ChevronDown, Monitor, Globe, Smartphone, Zap } from "lucide-svelte";
     import { slide } from "svelte/transition";
-    import { skillsData } from "$lib/data/skills";
+    import { skillsData } from "#lib/data/skills.ts";
     import Section from "../ui/Section.svelte";
-    import { t } from "$lib/controllers/I18nState.svelte";
+    import { t } from "#lib/controllers/I18nState.svelte.ts";
 
     let showMoreSkills = $state(false);
 

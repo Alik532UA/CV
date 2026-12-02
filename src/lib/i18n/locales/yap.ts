@@ -1,4 +1,4 @@
-import type { Translations } from "../schema";
+import type { Translations } from "../schema.ts";
 
 // DRAFT — UNVERIFIED MACHINE TRANSLATION. Yapese is an extremely
 // low-resource language for automated translation; this file was produced

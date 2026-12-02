@@ -2,7 +2,11 @@
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import config from '../svelte.config.js';
+
+import { loadConfig } from '@sveltejs/load-config';
+
+const loaded = await loadConfig(process.cwd());
+const config = loaded && 'config' in loaded ? loaded.config : undefined;
 
 /**
  * Хеш інлайн-скрипта у CSP мусить збігатися з тим, що обчислить БРАУЗЕР
@@ -56,7 +60,7 @@ function inlineScripts(): string[] {
 
 /** Хеші зі зібраного конфігу — те, що справді поїде в заголовок. */
 const cspHashes: string[] = (
-	(config as { kit?: { csp?: { directives?: Record<string, string[]> } } }).kit?.csp
+	(config as { csp?: { directives?: Record<string, string[]> } } | undefined)?.csp
 		?.directives?.['script-src'] ?? []
 ).filter((value) => typeof value === 'string' && value.startsWith('sha256-'));
 

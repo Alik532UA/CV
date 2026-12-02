@@ -1,4 +1,4 @@
-import type { Translations } from "../schema";
+import type { Translations } from "../schema.ts";
 
 export const lt: Translations = {
     lastUpdate: "Paskutinį kartą atnaujinta: 2026 m. lapkričio 18 d.",

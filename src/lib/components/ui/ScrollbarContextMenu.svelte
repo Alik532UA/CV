@@ -1,8 +1,8 @@
 <script lang="ts">
-    import { browser } from "$app/environment";
-    import { t } from "$lib/controllers/I18nState.svelte";
-    import { scrollbar, type ScrollbarMode } from "$lib/controllers/ScrollbarState.svelte";
-    import { SCROLLBAR_MODES } from "$lib/config/scrollbarModes";
+    import { browser } from '$app/env';
+    import { t } from "#lib/controllers/I18nState.svelte.ts";
+    import { scrollbar, type ScrollbarMode } from "#lib/controllers/ScrollbarState.svelte.ts";
+    import { SCROLLBAR_MODES } from "#lib/config/scrollbarModes.ts";
 
     /**
      * Width and height are needed so the menu does not run off the screen.
@@ -88,7 +88,7 @@
     }
 </script>
 
-<svelte:window oncontextmenu={onDocumentContextMenu} />
+<svelte:window oncontextmenu={onDocumentContextMenu}></svelte:window>
 
 {#if scrollbar.menu.open}
     <!-- The backdrop takes any press outside the menu and closes it. The right button
@@ -127,22 +127,22 @@
             <!-- menuitemradio with aria-checked rather than plain menuitem: the
                  options are mutually exclusive, and a screen reader has to say which
                  one is chosen. -->
-            <button
-                type="button"
-                class="scrollbar-menu__item"
-                class:active={scrollbar.mode === mode.id}
-                role="menuitemradio"
-                aria-checked={scrollbar.mode === mode.id}
-                onclick={() => choose(mode.id)}
-                data-testid="scrollbar-menu-{mode.id}-btn"
+                <button
+                    type="button"
+                    class="scrollbar-menu__item"
+                    class:active={scrollbar.mode === mode.id}
+                    role="menuitemradio"
+                    aria-checked={scrollbar.mode === mode.id}
+                    onclick={() => choose(mode.id)}
+                    data-testid="scrollbar-menu-{mode.id}-btn"
             >
                 {t.scrollbar[mode.label]}
             </button>
-        {/each}
-    </div>
+            {/each}
+        </div>
 
-    {#if showHold}
-        <!-- Тумблер, а не галочка: галочка з фіксованою колонкою лишала порожній
+        {#if showHold}
+            <!-- Тумблер, а не галочка: галочка з фіксованою колонкою лишала порожній
              відступ у вимкненому стані, і підпис висів без нічого ліворуч.
 
              Нативний `<input type="checkbox">` під ним, а не кнопка з

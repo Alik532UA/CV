@@ -1,9 +1,9 @@
 <script lang="ts">
-    import { AI_PROVIDERS } from "$lib/config/aiProviders";
-    import { aiChat } from "$lib/controllers/AiChatState.svelte";
-    import { t } from "$lib/controllers/I18nState.svelte";
-    import { fill } from "$lib/i18n/fill";
-    import { providerStatus } from "$lib/services/aiChain";
+    import { AI_PROVIDERS } from "#lib/config/aiProviders.ts";
+    import { aiChat } from "#lib/controllers/AiChatState.svelte.ts";
+    import { t } from "#lib/controllers/I18nState.svelte.ts";
+    import { fill } from "#lib/i18n/fill.ts";
+    import { providerStatus } from "#lib/services/aiChain.ts";
     import { Check, ChevronDown, Zap } from "lucide-svelte";
 
     /**

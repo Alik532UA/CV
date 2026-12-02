@@ -61,7 +61,7 @@ describe("PROJECT-STRUCTURE § 4.3 — існування ≠ досяжніст
 	 * Тепер будується справжній граф від точок входу SvelteKit: маршрути,
 	 * гачки, матчери параметрів — і `worker/index.ts`, бо чотири модуля
 	 * `src/lib/{config,services}` імпортує і сайт, і воркер (див.
-	 * PROJECT-CONTEXT.md). Специфікатори `$lib/…`, відносні шляхи, `.js` у
+	 * PROJECT-CONTEXT.md). Специфікатори `#lib/…`, відносні шляхи, `.js` у
 	 * записі імпорту при `.ts` на диску, `index.ts` у теці й динамічний
 	 * `import()` — усі розвʼязуються.
 	 *
@@ -69,13 +69,15 @@ describe("PROJECT-STRUCTURE § 4.3 — існування ≠ досяжніст
 	 * генерує сам SvelteKit, і на диску його немає.
 	 *
 	 * Перший прогін цієї форми знайшов `src/lib/index.ts` — заглушку зі
-	 * скафолда («place files you want to import through the `$lib` alias in
+	 * скафолда («place files you want to import through the `#lib` alias in
 	 * this folder»), один рядок комментаря, нуль імпортів. Стара форма її не
 	 * бачила, бо перевіряла лише `.svelte`.
 	 */
 	const ENTRY_POINTS = [
 		...globSync("src/routes/**/+*.{ts,svelte}", { cwd: ROOT }).map(rel),
 		...globSync("src/params/*.ts", { cwd: ROOT }).map(rel),
+		"src/params.ts",
+		"src/env.ts",
 		...globSync("worker/*.ts", { cwd: ROOT }).map(rel),
 		"src/hooks.client.ts",
 		"src/hooks.server.ts"
@@ -87,8 +89,8 @@ describe("PROJECT-STRUCTURE § 4.3 — існування ≠ досяжніст
 	/** Модуль, на який указує специфікатор; null — зовнішній або віртуальний. */
 	function resolveSpecifier(spec: string, from: string): string | null {
 		let base: string;
-		if (spec === "$lib") base = "src/lib/index";
-		else if (spec.startsWith("$lib/")) base = `src/lib/${spec.slice(5)}`;
+		if (spec === "#lib") base = "src/lib/index";
+		else if (spec.startsWith("#lib/")) base = `src/lib/${spec.slice(5)}`;
 		else if (spec.startsWith(".")) {
 			const dir = from.slice(0, from.lastIndexOf("/"));
 			const out: string[] = [];
@@ -151,10 +153,10 @@ describe("PROJECT-STRUCTURE § 4.3 — існування ≠ досяжніст
 				"розбір специфікаторів зламався"
 		).toBeGreaterThan(ENTRY_POINTS.length * 5);
 		// І доказ, що розвʼязувач розуміє саме ті форми, на які тут спираються.
-		expect(resolveSpecifier("$lib/services/storage", "src/routes/+layout.svelte")).toBe(
+		expect(resolveSpecifier("#lib/services/storage", "src/routes/+layout.svelte")).toBe(
 			"src/lib/services/storage.ts"
 		);
-		expect(resolveSpecifier("$lib/config/site.js", "src/lib/i18n/routing.ts")).toBe(
+		expect(resolveSpecifier("#lib/config/site.js", "src/lib/i18n/routing.ts")).toBe(
 			"src/lib/config/site.js"
 		);
 		expect(resolveSpecifier("./$types", "src/routes/+layout.ts")).toBeNull();
@@ -388,7 +390,7 @@ describe("PROJECT-STRUCTURE § 2.1 — у static/ немає сиріт", () => 
 		...globSync("scripts/*.{js,mjs}", { cwd: ROOT }).map(rel),
 		...globSync("static/*.{txt,xml}", { cwd: ROOT }).map(rel),
 		"src/app.html",
-		"svelte.config.js"
+		"vite.config.ts"
 	].filter((p) => existsSync(resolve(ROOT, p)));
 
 	function orphans(): string[] {

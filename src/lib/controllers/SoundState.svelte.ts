@@ -1,7 +1,7 @@
-import { browser } from "$app/environment";
-import { base } from "$app/paths";
-import { storage } from "$lib/services/storage";
-import { logService } from "$lib/services/logService.svelte";
+import { browser } from "$app/env";
+import { resolve } from "$app/paths";
+import { storage } from "#lib/services/storage.ts";
+import { logService } from "#lib/services/logService.svelte.ts";
 
 const SOUND_DIR = "gta-san-andreas-menu-sound";
 
@@ -182,16 +182,16 @@ class SoundState {
 
 		await Promise.all(
 			(Object.keys(SOUND_FILES) as SoundName[]).map(async (name) => {
-				try {
-					const response = await fetch(`${base}/${SOUND_DIR}/${SOUND_FILES[name]}`);
-					if (!response.ok) throw new Error(`HTTP ${response.status}`);
-					this.buffers.set(name, await ctx.decodeAudioData(await response.arrayBuffer()));
+			try {
+				const response = await fetch(resolve(`/${SOUND_DIR}/${SOUND_FILES[name]}`.slice(1)));
+				if (!response.ok) throw new Error(`HTTP ${response.status}`);
+				this.buffers.set(name, await ctx.decodeAudioData(await response.arrayBuffer()));
 				} catch (error) {
-					// Safari plays no Ogg Vorbis, so a decode failure here is expected
-					// rather than exceptional: that browser just stays silent.
-					const reason = error instanceof Error ? error.message : String(error);
-					logService.warn("sfx", `Could not load "${name}": ${reason}`);
-				}
+				// Safari plays no Ogg Vorbis, so a decode failure here is expected
+				// rather than exceptional: that browser just stays silent.
+				const reason = error instanceof Error ? error.message : String(error);
+				logService.warn("sfx", `Could not load "${name}": ${reason}`);
+			}
 			})
 		);
 	}

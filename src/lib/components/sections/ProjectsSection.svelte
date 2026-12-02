@@ -1,10 +1,10 @@
 <script lang="ts">
     import { ExternalLink, Code, Sparkles, Filter } from "lucide-svelte";
-    import { base } from "$app/paths";
+    import { resolve } from "$app/paths";
     import Section from "../ui/Section.svelte";
-    import { language, t } from "$lib/controllers/I18nState.svelte";
-    import { siblingUrl, type SiblingId } from "$lib/siblings";
-    import { track } from "$lib/services/analytics";
+    import { language, t } from "#lib/controllers/I18nState.svelte.ts";
+    import { siblingUrl, type SiblingId } from "#lib/siblings.ts";
+    import { track } from "#lib/services/analytics.ts";
 
     type ProjectCategory = "all" | "games" | "apps" | "websites";
     let activeFilter = $state<ProjectCategory>("all");
@@ -37,7 +37,7 @@
      * картинки і без категорії — мовчки, бо `undefined` у spread не помітний.
      *
      * `site` — коли ціль є одним із сайтів автора: тоді `siblingUrl` відкриває
-     * її мовою, якою читають тут (таблиця — `$lib/siblings`). `link` — коли ні:
+     * її мовою, якою читають тут (таблиця — `#lib/siblings`). `link` — коли ні:
      * YouTube і itch.io нашої мови не мають.
      *
      * Словники лишають те, що й мусять, — ТЕКСТ: назву, опис, підпис, стек.
@@ -74,30 +74,26 @@
 
     const projectKeys = Object.keys(PROJECTS);
 
-    const projectsList = $derived(
-        projectKeys
-            .map(key => {
-                const data = t.projects.items[key];
-                if (!data) return null;
-                const meta = PROJECTS[key];
-                return {
-                    ...data,
-                    ...meta,
-                    id: key,
-                    href: "site" in meta ? siblingUrl(meta.site, language.current) : meta.link
-                };
-            })
-            // Предикат, а не `Boolean`: той відсіює `null` у рантаймі, але тип
-            // лишає `| null`, і кожне звернення до картки в розмітці стає
-            // «possibly null» — сімнадцять помилок на один пропущений ключ.
-            .filter((project) => project !== null)
-    );
+    const projectsList = $derived(projectKeys.map((key) => {
+        const data = t.projects.items[key];
+        if (!data) return null;
+        const meta = PROJECTS[key];
+        return {
+            ...data,
+            ...meta,
+            id: key,
+            href: "site" in meta ? siblingUrl(meta.site, language.current) : meta.link
+        };
+    })
+    // Предикат, а не `Boolean`: той відсіює `null` у рантаймі, але тип
+    // лишає `| null`, і кожне звернення до картки в розмітці стає
+    // «possibly null» — сімнадцять помилок на один пропущений ключ.
+    .filter((project) => project !== null));
 
     const filteredProjects = $derived(
         activeFilter === "all"
-            ? projectsList
-            : projectsList.filter(p => p.category === activeFilter)
-    );
+        ? projectsList
+        : projectsList.filter((p) => p.category === activeFilter));
 </script>
 
 <Section id="projects" title={t.nav.projects}>
@@ -112,28 +108,23 @@
         </div>
         <button
             class="filter-btn {activeFilter === 'all' ? 'active' : ''}"
-            onclick={() => (activeFilter = "all")}
-        >
-            {t.projects.categories.all}
-        </button>
+            onclick={() => activeFilter = "all"}
+        >{t.projects.categories.all}</button>
+
         <button
             class="filter-btn {activeFilter === 'games' ? 'active' : ''}"
-            onclick={() => (activeFilter = "games")}
-        >
-            {t.projects.categories.games}
-        </button>
+            onclick={() => activeFilter = "games"}
+        >{t.projects.categories.games}</button>
+
         <button
             class="filter-btn {activeFilter === 'apps' ? 'active' : ''}"
-            onclick={() => (activeFilter = "apps")}
-        >
-            {t.projects.categories.apps}
-        </button>
+            onclick={() => activeFilter = "apps"}
+        >{t.projects.categories.apps}</button>
+
         <button
             class="filter-btn {activeFilter === 'websites' ? 'active' : ''}"
-            onclick={() => (activeFilter = "websites")}
-        >
-            {t.projects.categories.websites}
-        </button>
+            onclick={() => activeFilter = "websites"}
+        >{t.projects.categories.websites}</button>
     </div>
 
     <div class="projects-grid">
@@ -151,7 +142,7 @@
 
                 <div class="project-img">
                     <img
-                        src="{base}/images/{project.image}"
+                        src="{resolve('')}/images/{project.image}"
                         alt={project.title}
                         loading="lazy"
                         decoding="async"

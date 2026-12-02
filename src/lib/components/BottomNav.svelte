@@ -1,5 +1,5 @@
 <script lang="ts">
-    import { language, translations } from "$lib/controllers/I18nState.svelte";
+    import { language, translations } from "#lib/controllers/I18nState.svelte.ts";
     import {
         User,
         Briefcase,
@@ -9,7 +9,7 @@
         Sparkles,
     } from "lucide-svelte";
 
-    let { activeSection = "hero" } = $props<{ activeSection?: string }>();
+    let { activeSection = "hero" }: { activeSection?: string } = $props();
     
     let t = $derived(translations[language.current]);
 

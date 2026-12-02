@@ -1,10 +1,10 @@
-import { browser, dev } from "$app/environment";
-import { logService } from "$lib/services/logService.svelte";
-import { createKeySequence } from "$lib/services/keySequence";
-import { hardReset, RESET_PRESSES_DEV, RESET_PRESSES_PROD } from "$lib/services/resetService";
-import { debugState } from "$lib/controllers/DebugState.svelte";
-import { sound } from "$lib/controllers/SoundState.svelte";
-import { theme, background, langMenu, section } from "$lib/controllers/UiState.svelte";
+import { browser, dev } from "$app/env";
+import { logService } from "#lib/services/logService.svelte.ts";
+import { createKeySequence } from "#lib/services/keySequence.ts";
+import { hardReset, RESET_PRESSES_DEV, RESET_PRESSES_PROD } from "#lib/services/resetService.ts";
+import { debugState } from "#lib/controllers/DebugState.svelte.ts";
+import { sound } from "#lib/controllers/SoundState.svelte.ts";
+import { theme, background, langMenu, section } from "#lib/controllers/UiState.svelte.ts";
 
 /**
  * **KEY MAP FOR THIS PROJECT** — so the next agent does not re-derive it:
@@ -150,7 +150,7 @@ class ShortcutState {
 
 		// 1-9 pick a section outright. Numpad included: the codes differ, and a
 		// visitor pressing 3 does not care which 3 it was.
-		const digit = /^(?:Digit|Numpad)([1-9])$/.exec(event.code);
+		const digit = (/^(?:Digit|Numpad)([1-9])$/).exec(event.code);
 		if (digit) return section.goByIndex(Number(digit[1])) && "sound";
 
 		return false;

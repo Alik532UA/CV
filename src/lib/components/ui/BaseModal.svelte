@@ -1,6 +1,6 @@
 <script lang="ts">
     import { X } from "lucide-svelte";
-    import { t } from "$lib/controllers/I18nState.svelte";
+    import { t } from "#lib/controllers/I18nState.svelte.ts";
     import { fade, scale } from "svelte/transition";
     import { onMount, tick } from "svelte";
 

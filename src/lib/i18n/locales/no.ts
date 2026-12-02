@@ -1,4 +1,4 @@
-import type { Translations } from "../schema";
+import type { Translations } from "../schema.ts";
 
 export const no: Translations = {
     lastUpdate: "Sist oppdatert: 18. november 2026",

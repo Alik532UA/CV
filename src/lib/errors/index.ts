@@ -5,6 +5,6 @@ export {
 	NetworkError,
 	AuthError,
 	type NetworkErrorInit
-} from './AppError';
+} from './AppError.ts';
 
-export { errorToMessageKey, type ErrorMessageKey } from './errorToMessageKey';
+export { errorToMessageKey, type ErrorMessageKey } from './errorToMessageKey.ts';
