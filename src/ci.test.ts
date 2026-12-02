@@ -404,21 +404,30 @@ describe('версія Node узгоджена в трьох місцях (§ 2.
 		);
 		expect(nvmrcMajor, '.nvmrc не містить номера версії').not.toBeNaN();
 
-		const ciMajors = files
-			.flatMap((file) => [
-				...readWorkflow(file).matchAll(/node-version:\s*["']?v?(\d+)/g)
-			])
-			.map((m) => Number(m[1]));
+		const setupNodeSteps = files.flatMap((file) =>
+			stepsOf(readWorkflow(file))
+				.filter((s) => /uses:\s*actions\/setup-node@/.test(s.body))
+				.map((s) => ({ ...s, file }))
+		);
 		expect(
-			ciMajors.length,
-			'у workflow не знайдено node-version — перевірка мертва'
+			setupNodeSteps.length,
+			'у workflow не знайдено жодного кроку actions/setup-node — перевірка мертва'
 		).toBeGreaterThan(0);
 
-		const mismatch = [...new Set(ciMajors.filter((v) => v !== nvmrcMajor))];
-		expect(
-			mismatch,
-			`node-version у CI (${mismatch.join(', ')}) розходиться з .nvmrc (${nvmrcMajor})`
-		).toEqual([]);
+		const badSteps: string[] = [];
+		for (const step of setupNodeSteps) {
+			if (/node-version-file:\s*["']?\.nvmrc["']?/.test(step.body)) continue;
+			const literal = /node-version:\s*["']?v?(\d+)/.exec(step.body);
+			if (!literal) {
+				badSteps.push(`${step.file} → «${step.name}»: немає ані node-version-file: .nvmrc, ані node-version`);
+				continue;
+			}
+			const major = Number(literal[1]);
+			if (major !== nvmrcMajor) {
+				badSteps.push(`${step.file} → «${step.name}»: node-version ${major} розходиться з .nvmrc (${nvmrcMajor})`);
+			}
+		}
+		expect(badSteps, badSteps.join('\n')).toEqual([]);
 		expect(
 			nvmrcMajor,
 			`.nvmrc ${nvmrcMajor} не збігається з мажором engines.node "${engines}"`

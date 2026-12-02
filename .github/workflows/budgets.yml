@@ -65,18 +65,22 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v7
+        with:
+          persist-credentials: false
 
       - name: Install Node.js
         uses: actions/setup-node@v7
         with:
-          node-version: 22
+          node-version-file: .nvmrc
           cache: "npm"
 
       - name: Install dependencies
+        id: install
         run: npm ci
 
       - name: Build
         id: build
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
         run: npm run build
 
       # CI-CD-AND-TOOLS-v9 § 1.5 — «артефакт збірки не комітиться». Крок потрібен

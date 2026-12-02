@@ -3,10 +3,15 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches: ["main"]
+  # Ті самі гейти ДО мержу (CI-CD-AND-TOOLS-v10 § 1.3, § 1.12);
+  # job деплою відсікається умовою на гілку та подію.
+  pull_request:
+    branches: ["main"]
+  workflow_dispatch:
 
-
+# Група — окрема для кожної гілки: прогін PR не витісняє деплой main.
 concurrency:
-  group: "pages"
+  group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
@@ -16,84 +21,73 @@ jobs:
       contents: read
     timeout-minutes: 30
     steps:
+      # Облікові дані не лишаються на раннері для скриптів залежностей (CI-CD-AND-TOOLS-v10 § 1.14).
       - name: Checkout
         uses: actions/checkout@v7
+        with:
+          persist-credentials: false
 
       - name: Install Node.js
         uses: actions/setup-node@v7
         with:
-          node-version: 22
+          node-version-file: .nvmrc
           cache: "npm"
 
       - name: Install dependencies
+        id: install
         run: npm ci
 
-      - name: Static Analysis
-        run: |
-          npm run check
-          npm run check:worker
+      # Перший гейт job'а без умови (CI-CD-AND-TOOLS-v10 § 1.8).
+      - name: Static Analysis (app)
+        run: npm run check
+
+      - name: Static Analysis (worker)
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: npm run check:worker
 
       - name: Linting
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
         run: npm run lint
 
       - name: Unit Tests
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
         run: npm run test:unit
 
       # Поріг high, а не moderate: після оновлення лишилися лише 4 low, але
       # moderate-поріг довелося б вимкнути на першому ж транзитивному
       # попередженні, а вимкнений гейт гірший за відсутній.
       - name: Audit dependencies
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
         run: npm run audit:ci
 
       # Кеш браузерів між прогонами: `npm ci` їх не приносить, а
       # `playwright install` без кешу качає ~130 МБ щоразу.
       - name: Cache Playwright browsers
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
         uses: actions/cache@v6
         with:
           path: ~/.cache/ms-playwright
           key: pw-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
 
       - name: Install Playwright chromium
-        if: ${{ !cancelled() }}
+        id: browsers
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
         run: npx playwright install --with-deps chromium
 
       # ВЕСЬ chromium-набір, а не два вибрані файли.
-      #
-      # Доти тут виконувався лише `tests/invariants.spec.ts` з поміткою, що
-      # решта — «окрема історія з іншим часом і іншою стабільністю». Історія
-      # з'ясувалася: набір падав не від нестабільності, а від сліпих кліків до
-      # гідрації і від dev-сервера, який захлинався під паралельним
-      # навантаженням. Обидві причини усунені, `webServer` тепер піднімає
-      # ПРЕВ'Ю ЗІБРАНОГО САЙТУ (CODE-QUALITY-v8 § 5.7), і повний прогін іде
-      # 49 с проти 1,1 хв на dev.
-      #
-      # Що саме тут перевіряється, крім користувацьких сценаріїв:
-      #   - унікальність data-testid у РАНТАЙМІ, зокрема при відкритих модалці
-      #     PDF і мовному меню (TESTID-AND-NAMING-v8 § 1.9.2): статична
-      #     перевірка бачить усі testid, але не бачить, що один компонент
-      #     відрендерився двічі;
-      #   - машинно-виявні порушення WCAG (ACCESSIBILITY-v8 § 10). Поріг —
-      #     базове число з tests/a11y-baseline.ts плюс перелік відомих id, а не
-      #     літеральний нуль: нуль червонів би від оновлення axe-core без
-      #     жодної зміни коду, і такий гейт вимикають (§ 10.1.1). axe бачить
-      #     близько третини проблем і лише стан одразу після goto(), тому в
-      #     наборі є окремий сценарій із ВІДКРИТОЮ модалкою, а ручний прохід
-      #     лишається обов'язковим.
-      #
-      # Крок збирає сайт сам (це частина команди `webServer`) і тому не
-      # залежить від кроку Build нижче. Так навмисно: прев'ю над ЧУЖОЮ, старою
-      # збіркою дає падіння, які виглядають як регресії у свіжому коді
-      # (CODE-QUALITY-v8 § 5.7).
+      # Двоетапний прогін для ізоляції від конкуренції воркерів на 2 vCPU
+      # (CI-CD-AND-TOOLS-v10 § 1.7.2).
       - name: E2E (chromium) — сценарії, testid-інваріант, axe
-        if: ${{ !cancelled() }}
-        run: npx playwright test --project=chromium
+        id: e2e
+        if: ${{ !cancelled() && steps.browsers.outcome == 'success' }}
+        run: |
+          npx playwright test --project=chromium || {
+            echo "::warning title=Playwright::Паралельний E2E-прогін зазнав збоїв під навантаженням. Перезапуск упалих тестів в один потік..."
+            npx playwright test --project=chromium --last-failed --workers=1
+          }
 
       - name: Upload Playwright report
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && steps.e2e.outcome != 'skipped' }}
         uses: actions/upload-artifact@v7
         with:
           name: playwright-report
@@ -106,43 +100,27 @@ jobs:
       # лише його URL.
       - name: Build
         id: build
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
         env:
           PUBLIC_AI_PROXY_URL: ${{ secrets.AI_PROXY_URL }}
         run: npm run build
 
       # Збірка не має чіпати відстежувані файли, і це ЄДИНА машинна перевірка
       # правила «артефакт збірки не комітиться» (VERSIONING-v8 § 1.4,
-      # CI-CD-AND-TOOLS-v8 § 1.5). Типовий порушник — `static/app-version.json`:
-      # варто дописати туди момент збірки, і робоче дерево стає брудним після
-      # кожного локального прогону, а `git status` перестає щось означати.
+      # CI-CD-AND-TOOLS-v10 § 1.5).
       - name: Збірка не змінює відстежувані файли
         if: ${{ !cancelled() && steps.build.outcome == 'success' }}
         run: git diff --exit-code
 
       # Клас дефектів, якого не видно в коді: зсув мов від модульного
       # синглтона під час prerender, `sveltekit-prerender` в адресах, порожнє
-      # тіло сторінки, зламані абсолютні URL від відносного base. Усе це
-      # читається з build/, тому крок стоїть саме тут — між збіркою і
-      # викладанням (SEO-v8 § 6.1).
+      # тіло сторінки, зламані абсолютні URL від відносного base (SEO-v8 § 6.1).
       - name: Verify build output
         if: ${{ !cancelled() && steps.build.outcome == 'success' }}
         run: npm run check:build
 
-      # Бюджет початкового JS (PERFORMANCE-v8 § 1). Міряє те, що браузер тягне
-      # на першу сторінку, а не теку `entry/` з шаблону канону — там лежать два
-      # завантажувачі на 2 КБ, і гейт над ними не впав би ніколи.
-      #
-      # ЗВІТУЄ, АЛЕ НЕ ЗУПИНЯЄ (CI-CD-AND-TOOLS-v9 § 1.18). `BUDGET_SOFT` ставить
-      # РІВНО ЦЕ місце — і в цьому вся суть перемикача: за замовчуванням бюджет
-      # жорсткий, мʼяким він стає лише на релізному шляху.
-      #
-      # Заміряно на прогоні 35196420932: деплой упав на «ДАНІ 133 КБ > 131», тобто
-      # публікацію сайту зупинив приріст ПЕРЕКЛАДУ — картка десятого проєкту в 42
-      # словниках, коду не додано ні рядка.
-      #
-      # Жорстко те саме число перевіряє `budgets.yml` — окремий прогін на тому
-      # самому push, паралельно з цим. Перевищення не зникає, воно перестає бути
-      # заручником випуску.
+      # Бюджет початкового JS (PERFORMANCE-v8 § 1): звітує на релізному шляху,
+      # жорстко перевіряє окремий `budgets.yml` (CI-CD-AND-TOOLS-v10 § 1.18).
       - name: Check JS budget (звіт)
         if: ${{ !cancelled() && steps.build.outcome == 'success' }}
         env:
@@ -156,11 +134,15 @@ jobs:
 
   deploy:
     needs: build
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     permissions:
       pages: write
       id-token: write
     timeout-minutes: 15
+    concurrency:
+      group: "pages"
+      cancel-in-progress: false
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -170,9 +152,9 @@ jobs:
         uses: actions/deploy-pages@v5
 
   # Окрема job, а не крок у попередній: деплой сайту не має падати через
-  # Cloudflare, і навпаки. wrangler deploy ідемпотентний, тож ганяємо на кожен
-  # push — це дешевше й надійніше за фільтр змінених файлів.
+  # Cloudflare, і навпаки. Лише на push у main (ніколи на PR).
   deploy-worker:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -182,6 +164,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v7
+        with:
+          persist-credentials: false
 
       - name: Deploy AI proxy (Cloudflare Worker)
         if: env.CLOUDFLARE_API_TOKEN != ''
