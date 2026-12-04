@@ -125,7 +125,8 @@ function makeStorage(kind: Area) {
 
 	const setJSON = (key: string, value: unknown): boolean => {
 		try {
-			return set(key, JSON.stringify(value));
+			const raw = JSON.stringify(value);
+			return typeof raw === "string" && set(key, raw);
 		} catch {
 			// JSON.stringify throws on cyclic structures and on BigInt.
 			failures += 1;

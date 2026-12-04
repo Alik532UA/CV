@@ -51,8 +51,7 @@ const MIGRATION_KEY = "__migrated";
  * no hotkeys, no scrollbar — because the migration took the whole of `onMount`
  * down with it.
  *
- * The `try` sits inside the loop, as the canon writes it: one unreadable key does
- * not cancel the other two.
+ * If any operation fails, no marker is written, so startup can retry.
  *
  * Covered by `storageMigration.test.ts`.
  */
@@ -61,20 +60,16 @@ export function migrateStorageKeys() {
 	// so this one line covers SSR and "storage is unavailable" both.
 	if (!browser || storage.get(MIGRATION_KEY)) return;
 
-        for (const key of LEGACY_KEYS) {
-                try {
-                        const legacy = localStorage.getItem(key);
-                        // A prefixed value already there wins: it is newer by construction.
-                        if (legacy !== null && localStorage.getItem(STORAGE_PREFIX + key) === null) {
-                                localStorage.setItem(STORAGE_PREFIX + key, legacy);
-                        }
-                } catch {
-                        // Storage blocked, quota full, or the key unreadable. Nothing to migrate
-                        // is a normal outcome, not an error worth breaking hydration over.
-                }
-        }
+	try {
+		for (const key of LEGACY_KEYS) {
+			const legacy = localStorage.getItem(key);
+			if (legacy !== null && localStorage.getItem(STORAGE_PREFIX + key) === null) {
+				localStorage.setItem(STORAGE_PREFIX + key, legacy);
+			}
+		}
+	} catch {
+		return;
+	}
 
-        // Through the facade: it cannot throw, and a failure here only costs one
-        // repeat of the copy above, which is idempotent.
-        storage.set(MIGRATION_KEY, "true");
+	storage.set(MIGRATION_KEY, "true");
 }

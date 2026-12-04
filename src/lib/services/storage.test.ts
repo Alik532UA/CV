@@ -156,6 +156,7 @@ describe("the facade never throws", () => {
 		cyclic.self = cyclic;
 		expect(() => storage.setJSON("draft", cyclic)).not.toThrow();
 		expect(storage.setJSON("draft", cyclic)).toBe(false);
+		expect(storage.setJSON("draft", undefined)).toBe(false);
 	});
 });
 

@@ -146,4 +146,22 @@ describe("міграція не виходить назовні жодною п�
 
 		expect(() => migrateStorageKeys()).not.toThrow();
 	});
+
+	it("повторює міграцію після тимчасової помилки запису", () => {
+		const store = fakeStorage({ theme: "dark" });
+		let blocked = true;
+		vi.stubGlobal("localStorage", {
+			getItem: (key: string) => store.getItem(key),
+			setItem: (key: string, value: string) => {
+				if (blocked && key === STORAGE_PREFIX + "theme") throw new Error("quota");
+				store.setItem(key, value);
+			}
+		});
+		migrateStorageKeys();
+		expect(store.getItem(STORAGE_PREFIX + "__migrated")).toBeNull();
+		blocked = false;
+		migrateStorageKeys();
+		expect(store.getItem(STORAGE_PREFIX + "theme")).toBe("dark");
+		expect(store.getItem("theme")).toBe("dark");
+	});
 });
