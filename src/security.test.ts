@@ -70,6 +70,14 @@ describe('безпека — CSP (SECURITY-v10 § 6)', () => {
 		expect(/readFileSync\(\s*['"]src\/app\.html['"]/.test(svelteConfig)).toBe(true);
 	});
 
+	it('first-frame theme lookup uses the environment prefix and no legacy bare key', () => {
+		const layout = read('src/routes/+layout.svelte');
+
+		expect(layout).toContain('<meta name="storage-prefix" content={STORAGE_PREFIX} />');
+		expect(appHtml).toContain('meta[name="storage-prefix"]');
+		expect(appHtml).not.toContain("localStorage.getItem('theme')");
+	});
+
 	it('власні інлайн-скрипти стоять ПІСЛЯ %sveltekit.head% (§ 6.3)', () => {
 		const head = appHtml.indexOf('%sveltekit.head%');
 		expect(head, '%sveltekit.head% не знайдено').toBeGreaterThan(-1);

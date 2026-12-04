@@ -3,7 +3,7 @@ import { storage } from "./storage.ts";
 
 export type ContactMode = "messengers" | "adaptive" | "qr";
 
-/** Storage key without prefix; the storage facade prepends `cv-svelte_`. */
+/** Storage key without prefix; the storage facade prepends the active namespace. */
 const STORAGE_KEY = "standMode";
 
 /**

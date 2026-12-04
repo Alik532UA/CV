@@ -191,8 +191,8 @@ describe("PROJECT-CONTEXT.md звірений із кодом", () => {
 	});
 
 	it("префікс сховищ той самий, що в коді", () => {
-		const declared = /export const STORAGE_PREFIX = "([^"]+)"/.exec(read("src/lib/config/storage.ts"))?.[1];
-		expect(declared, "storage.ts більше не оголошує STORAGE_PREFIX").toBeTruthy();
+		const declared = /export const PROJECT_PREFIX = "([^"]+)"/.exec(read("src/lib/config/storage.ts"))?.[1];
+		expect(declared, "storage.ts більше не оголошує PROJECT_PREFIX").toBeTruthy();
 		expect(DOC, `у документі має стояти \`${declared}\``).toContain(`\`${declared}\``);
 	});
 

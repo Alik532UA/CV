@@ -59,6 +59,7 @@ beforeEach(() => {
 
 afterEach(() => {
 	vi.unstubAllGlobals();
+	vi.unstubAllEnvs();
 });
 
 describe("namespacing", () => {
@@ -161,9 +162,26 @@ describe("the facade never throws", () => {
 });
 
 describe("JSON helpers", () => {
+	const isLogEntries = (
+		value: unknown
+	): value is { level: string }[] =>
+		Array.isArray(value) &&
+		value.every(
+			(entry) =>
+				typeof entry === "object" &&
+				entry !== null &&
+				"level" in entry &&
+				typeof entry.level === "string"
+		);
+
 	it("round-trips an object", () => {
 		storage.setJSON("logs", [{ level: "info" }]);
-		expect(storage.getJSON("logs")).toEqual([{ level: "info" }]);
+		expect(storage.getJSON("logs", isLogEntries)).toEqual([{ level: "info" }]);
+	});
+
+	it("rejects valid JSON that does not match the caller's type guard", () => {
+		storage.setJSON("logs", { level: "info" });
+		expect(storage.getJSON("logs", isLogEntries)).toBeNull();
 	});
 
 	/**
@@ -173,8 +191,22 @@ describe("JSON helpers", () => {
 	 */
 	it("treats a corrupt value as absent without counting an outage", () => {
 		localStorage.setItem(`${STORAGE_PREFIX}logs`, "{not json");
-		expect(storage.getJSON("logs")).toBeNull();
+		expect(storage.getJSON("logs", isLogEntries)).toBeNull();
 		expect(storageFailures()).toBe(0);
+	});
+});
+
+describe("environment-specific prefix", () => {
+	it("uses separate development and production namespaces", async () => {
+		vi.stubEnv("VITE_ENV", "dev");
+		vi.resetModules();
+		const { STORAGE_PREFIX: devPrefix } = await import("#lib/config/storage.ts");
+		expect(devPrefix).toBe("cv-svelte-dev_");
+
+		vi.stubEnv("VITE_ENV", "prod");
+		vi.resetModules();
+		const { STORAGE_PREFIX: prodPrefix } = await import("#lib/config/storage.ts");
+		expect(prodPrefix).toBe("cv-svelte_");
 	});
 });
 

@@ -27,6 +27,7 @@
 	import Toast from "#lib/components/ui/Toast.svelte";
 	import { logService } from "#lib/services/logService.svelte.ts";
 	import { standMode } from "#lib/services/standMode.svelte.ts";
+	import { STORAGE_PREFIX } from "#lib/config/storage.ts";
 
 	let { children } = $props();
 
@@ -155,6 +156,10 @@
 		};
 	});
 </script>
+
+<svelte:head>
+	<meta name="storage-prefix" content={STORAGE_PREFIX} />
+</svelte:head>
 
 <SEO />
 

@@ -10,8 +10,27 @@ export interface LogEntry {
 	message: string;
 }
 
+function isLogEntries(value: unknown): value is LogEntry[] {
+	return (
+		Array.isArray(value) &&
+		value.every(
+			(entry) =>
+				typeof entry === "object" &&
+				entry !== null &&
+				"timestamp" in entry &&
+				typeof entry.timestamp === "string" &&
+				"level" in entry &&
+				(entry.level === "info" || entry.level === "warn" || entry.level === "error") &&
+				"category" in entry &&
+				typeof entry.category === "string" &&
+				"message" in entry &&
+				typeof entry.message === "string"
+		)
+	);
+}
+
 const LOG_LIMIT = 1000;
-/** Key inside the facade — the `cv-svelte_` prefix is added there, not here. */
+/** Key inside the facade — the active environment prefix is added there. */
 const LOG_KEY = "logs";
 const LOG_CONFIG: Record<string, boolean> = {
 	ui: true,
@@ -51,8 +70,8 @@ class LogService {
 		// to be spelled out here as a second copy of the one in config/storage.ts,
 		// and a full quota threw out of the constructor — that is, out of module
 		// initialisation, taking the whole app down before the first paint.
-		const saved = storage.session.getJSON<LogEntry[]>(LOG_KEY);
-		if (Array.isArray(saved)) this.logs = saved;
+		const saved = storage.session.getJSON(LOG_KEY, isLogEntries);
+		if (saved) this.logs = saved;
 	}
 
 	private add(level: LogLevel, category: string, rawMessage: string) {

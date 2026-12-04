@@ -10,7 +10,7 @@ import { STORAGE_PREFIX } from "#lib/config/storage.ts";
  *  1. **Every key carries the project prefix.** This origin is shared —
  *     alik532ua.github.io serves DigitalWorkshop and the other projects from
  *     the same localStorage — so `clear()` here removes only what starts with
- *     `cv-svelte_` and leaves the neighbours alone.
+ *     the active `STORAGE_PREFIX` and leaves the neighbours alone.
  *
  *  2. **Nothing here throws.** Storage is not a plain object. A full quota
  *     throws on any write; Safari in private mode has historically thrown on
@@ -111,16 +111,20 @@ function makeStorage(kind: Area) {
 		}
 	};
 
-	const getJSON = <T>(key: string): T | null => {
+	const getJSON = <T>(key: string, validate: (value: unknown) => value is T): T | null => {
 		const raw = get(key);
 		if (raw === null) return null;
+
+		let value: unknown;
 		try {
-			return JSON.parse(raw) as T;
+			value = JSON.parse(raw);
 		} catch {
 			// Corrupt value, not a storage failure: a half-written entry from an
 			// older format should read as "nothing saved", not as an outage.
 			return null;
 		}
+
+		return validate(value) ? value : null;
 	};
 
 	const setJSON = (key: string, value: unknown): boolean => {

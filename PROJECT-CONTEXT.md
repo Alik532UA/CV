@@ -42,8 +42,8 @@ origin, реєстр нижче.
 | Порт для Playwright | **5299**, `--strictPort` |
 | Порт прев'ю зібраного сайту | **5399**, `--strictPort` (конфігурація `cv-preview`) |
 | Спільний origin з іншими застосунками? | **так** — див. реєстр нижче |
-| PROJECT_PREFIX (для сховищ) | `cv-svelte_` |
-| Префікс dev-середовища | не застосовується (dev-прев'ю немає) |
+| PROJECT_PREFIX (prod/dev) | prod `cv-svelte_`; dev `cv-svelte-dev_` |
+| Середовище | `VITE_ENV` або Vite `DEV`; dev-прев'ю на GitHub Pages немає |
 | Другий деплой-артефакт | Cloudflare Worker `worker/` — AI-проксі |
 
 ## Реєстр префіксів на спільному origin

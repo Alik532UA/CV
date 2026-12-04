@@ -13,7 +13,7 @@ import { storage } from "#lib/services/storage.ts";
  * **What is wiped, and why not more.** The origin is shared with the sibling
  * projects on GitHub Pages, so `localStorage.clear()` here would destroy OTHER
  * projects' data. The `storage` facade removes only keys carrying the
- * `cv-svelte_` prefix, which is exactly why the reset goes through it rather than
+ * active environment prefix, which is exactly why the reset goes through it rather than
  * touching storage directly (STORAGE-NAMESPACE-v8 § 2).
  *
  * **There is no PWA here yet — and the reset is already scoped for one.** No

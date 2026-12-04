@@ -77,8 +77,14 @@
 	<script>
 		(function () {
 			try {
-				var PREFIX = 'cv-svelte_';
-				var saved = localStorage.getItem(PREFIX + 'theme') || localStorage.getItem('theme');
+				var prefixMeta = document.querySelector('meta[name="storage-prefix"]');
+				var isLocal =
+					window.location.hostname === 'localhost' ||
+					window.location.hostname === '127.0.0.1' ||
+					window.location.hostname === '[::1]';
+				var PREFIX =
+					prefixMeta?.getAttribute('content') ?? (isLocal ? 'cv-svelte-dev_' : 'cv-svelte_');
+				var saved = localStorage.getItem(PREFIX + 'theme');
 				var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
 				var theme = saved || (prefersDark ? 'dark' : 'light');
 				document.documentElement.setAttribute('data-theme', theme);

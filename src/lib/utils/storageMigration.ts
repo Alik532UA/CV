@@ -7,7 +7,7 @@ const LEGACY_KEYS = ["theme", "backgroundType", "lang"];
 const MIGRATION_KEY = "__migrated";
 
 /**
- * Bring pre-namespace settings under the `cv-svelte_` prefix, once per browser.
+ * Bring pre-namespace settings under the active environment prefix, once per browser.
  *
  * This is the one module allowed to touch unprefixed keys directly
  * (STORAGE-NAMESPACE-v8, step 4); the ESLint exemption for it is in
@@ -31,7 +31,7 @@ const MIGRATION_KEY = "__migrated";
  * save three dozen bytes here.
  *
  * The price of copying instead: the legacy keys stay behind forever, and after a
- * `hardReset()` — which wipes `cv-svelte___migrated` along with the rest of the
+ * `hardReset()` — which wipes the migration marker along with the rest of the
  * namespace — they are imported again. Both are cheap and reversible; the theme
  * of a neighbouring site is not ours to spend.
  *

@@ -2,6 +2,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 vi.mock("$app/env", () => ({ browser: true }));
 
+const { STORAGE_PREFIX } = await import("#lib/config/storage.ts");
+
 function makeStorage(initial: Record<string, string> = {}): Storage {
 	const store = new Map<string, string>(Object.entries(initial));
 	return {
@@ -77,13 +79,13 @@ describe("standMode service & qrUrl", () => {
 	});
 
 	it("restores saved mode from storage (including legacy 1/0)", async () => {
-		vi.stubGlobal("localStorage", makeStorage({ "cv-svelte_standMode": "messengers" }));
+		vi.stubGlobal("localStorage", makeStorage({ [`${STORAGE_PREFIX}standMode`]: "messengers" }));
 		const mod1 = await import("./standMode.svelte");
 		expect(mod1.standMode.mode).toBe("messengers");
 		expect(mod1.standMode.enabled).toBe(false);
 
 		vi.resetModules();
-		vi.stubGlobal("localStorage", makeStorage({ "cv-svelte_standMode": "1" }));
+		vi.stubGlobal("localStorage", makeStorage({ [`${STORAGE_PREFIX}standMode`]: "1" }));
 		stubViewport({ coarse: true, width: 390 });
 		const mod2 = await import("./standMode.svelte");
 		expect(mod2.standMode.mode).toBe("qr");
@@ -95,15 +97,15 @@ describe("standMode service & qrUrl", () => {
 
 		standMode.applyParam("messengers");
 		expect(standMode.mode).toBe("messengers");
-		expect(mockStorage.getItem("cv-svelte_standMode")).toBe("messengers");
+		expect(mockStorage.getItem(`${STORAGE_PREFIX}standMode`)).toBe("messengers");
 
 		standMode.applyParam("1");
 		expect(standMode.mode).toBe("qr");
-		expect(mockStorage.getItem("cv-svelte_standMode")).toBe("qr");
+		expect(mockStorage.getItem(`${STORAGE_PREFIX}standMode`)).toBe("qr");
 
 		standMode.applyParam("adaptive");
 		expect(standMode.mode).toBe("adaptive");
-		expect(mockStorage.getItem("cv-svelte_standMode")).toBe("adaptive");
+		expect(mockStorage.getItem(`${STORAGE_PREFIX}standMode`)).toBe("adaptive");
 
 		standMode.applyParam("0");
 		expect(standMode.mode).toBe("messengers");
