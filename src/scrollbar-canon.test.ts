@@ -46,8 +46,8 @@ describe("scrollbar canon § 8.2 — the first-frame script duplicates the contr
 	});
 
 	it("the default mode matches in both places", () => {
-		// app.html: `localStorage.getItem(...) || 'custom'`
-		const html = APP_HTML.match(/scrollbarMode'\)\s*\|\|\s*'([a-z-]+)'/);
+		// app.html: metadata-provided key, then `'custom'` as the fallback.
+		const html = APP_HTML.match(/localStorage\.getItem\(scrollbarMeta\.content\)\)\s*\|\|\s*'([a-z-]+)'/);
 		// controller: `mode = $state<ScrollbarMode>("custom")`
 		const ts = CONTROLLER.match(/mode\s*=\s*\$state<ScrollbarMode>\("([a-z-]+)"\)/);
 		expect(html?.[1], "no default found in app.html").toBeTruthy();

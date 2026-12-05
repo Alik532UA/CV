@@ -73,9 +73,12 @@ describe('безпека — CSP (SECURITY-v10 § 6)', () => {
 	it('first-frame theme lookup uses the environment prefix and no legacy bare key', () => {
 		const layout = read('src/routes/+layout.svelte');
 
-		expect(layout).toContain('<meta name="storage-prefix" content={STORAGE_PREFIX} />');
-		expect(appHtml).toContain('meta[name="storage-prefix"]');
-		expect(appHtml).not.toContain("localStorage.getItem('theme')");
+		expect(layout).toContain('themeFirstFrame(STORAGE_PREFIX)');
+		expect(layout).toContain('<meta name="scrollbar-first-frame" content={`${STORAGE_PREFIX}scrollbarMode`} />');
+		expect(appHtml).toContain('meta[name="theme-first-frame"]');
+		expect(appHtml).toContain('localStorage.getItem(data.key)');
+		expect(appHtml).toContain('Object.prototype.hasOwnProperty.call(data.scheme, saved)');
+		expect(appHtml).toContain('meta[name="scrollbar-first-frame"]');
 	});
 
 	it('власні інлайн-скрипти стоять ПІСЛЯ %sveltekit.head% (§ 6.3)', () => {

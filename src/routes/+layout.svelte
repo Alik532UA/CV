@@ -28,6 +28,7 @@
 	import { logService } from "#lib/services/logService.svelte.ts";
 	import { standMode } from "#lib/services/standMode.svelte.ts";
 	import { STORAGE_PREFIX } from "#lib/config/storage.ts";
+	import { themeFirstFrame } from "#lib/controllers/colorScheme.ts";
 
 	let { children } = $props();
 
@@ -158,7 +159,8 @@
 </script>
 
 <svelte:head>
-	<meta name="storage-prefix" content={STORAGE_PREFIX} />
+	<meta name="theme-first-frame" content={themeFirstFrame(STORAGE_PREFIX)} />
+	<meta name="scrollbar-first-frame" content={`${STORAGE_PREFIX}scrollbarMode`} />
 </svelte:head>
 
 <SEO />

@@ -77,17 +77,14 @@
 	<script>
 		(function () {
 			try {
-				var prefixMeta = document.querySelector('meta[name="storage-prefix"]');
-				var isLocal =
-					window.location.hostname === 'localhost' ||
-					window.location.hostname === '127.0.0.1' ||
-					window.location.hostname === '[::1]';
-				var PREFIX =
-					prefixMeta?.getAttribute('content') ?? (isLocal ? 'cv-svelte-dev_' : 'cv-svelte_');
-				var saved = localStorage.getItem(PREFIX + 'theme');
-				var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-				var theme = saved || (prefersDark ? 'dark' : 'light');
-				document.documentElement.setAttribute('data-theme', theme);
+				var themeMeta = document.querySelector('meta[name="theme-first-frame"]');
+				if (themeMeta) {
+					var data = JSON.parse(themeMeta.getAttribute('content'));
+					var saved = localStorage.getItem(data.key);
+					if (Object.prototype.hasOwnProperty.call(data.scheme, saved)) {
+						document.documentElement.setAttribute('data-theme', saved);
+					}
+				}
 				// СХЕМУ ОГОЛОШУЄ CSS, а не цей рядок. Тут стояло
 				// `documentElement.style.colorScheme = theme` — інлайновий стиль
 				// перебиває будь-яку таблицю стилів, тож звуження в `app.css`
@@ -104,7 +101,8 @@
 				// src/lib/controllers/ScrollbarState.svelte.ts, which a script in the
 				// document head cannot import. src/scrollbar-canon.test.ts fails if
 				// the two drift apart.
-				var sb = localStorage.getItem(PREFIX + 'scrollbarMode') || 'custom';
+				var scrollbarMeta = document.querySelector('meta[name="scrollbar-first-frame"]');
+				var sb = (scrollbarMeta && localStorage.getItem(scrollbarMeta.content)) || 'custom';
 				var fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 				var wide = window.matchMedia('(min-width: 1100px)').matches;
 				if (fine && (sb === 'custom' || ((sb === 'minimap' || sb === 'minimap-full') && wide))) {
@@ -123,6 +121,7 @@
 				//
 				// Звітувати нікуди: logService з'явиться після гідрації, а
 				// лічильник у storage.ts — це інший, ще не завантажений модуль.
+				// log-exempt: first-frame storage can be blocked before the logger loads.
 				// Наслідок видно у звіті пізніше: STORAGE_FAILURES зросте на
 				// першій же операції застосунку з тим самим сховищем.
 			}

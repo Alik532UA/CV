@@ -46,6 +46,9 @@ origin, реєстр нижче.
 | Середовище | `VITE_ENV` або Vite `DEV`; dev-прев'ю на GitHub Pages немає |
 | Другий деплой-артефакт | Cloudflare Worker `worker/` — AI-проксі |
 
+Перший кадр теми читає повний ключ і мапу `SCHEME` з `theme-first-frame`;
+режим смуги прокрутки отримує окремий ключ із `scrollbar-first-frame`.
+
 ## Реєстр префіксів на спільному origin
 
 Реєстр префіксів браузерного сховища (`localStorage` / `sessionStorage`) на спільному origin (`alik532ua.github.io`). Жоден префікс не є початком іншого (STORAGE-NAMESPACE-v10).
