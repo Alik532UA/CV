@@ -88,6 +88,11 @@ class BetaChecklistState {
 		Object.values(this.marks).filter((m) => m.version === __APP_VERSION__).length
 	);
 
+	/** Позначки з інших версій: у поступ не рахуються, але показуються окремо. */
+	staleCount = $derived(
+		Object.values(this.marks).filter((m) => m.version !== __APP_VERSION__).length
+	);
+
 	total = ALL_CHECKS.length;
 
 	/** Викликає сторінка після монтування: сховище на сервері недоступне. */

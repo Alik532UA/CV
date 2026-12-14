@@ -29,11 +29,10 @@ const PAGE_SOURCE = readFileSync("src/routes/beta-test-checklists/+page.svelte",
  * SvelteKit, і під `node` файл падає ще до першого `it`. Текст тут не гірший за
  * імпорт — він із того самого єдиного джерела, а не з другого списку.
  */
-const HIDDEN_ROUTES: string[] = [
-	...readFileSync("src/lib/i18n/routing.ts", "utf8")
-		.match(/HIDDEN_ROUTES[^=]*=\s*\[([^\]]*)\]/)?.[1]
-		.matchAll(/"([^"]+)"/g) ?? []
-].map((m) => m[1]);
+const ROUTING_SOURCE = readFileSync("src/lib/i18n/routing.ts", "utf8");
+const HIDDEN_ROUTES: string[] = Object.values(
+	JSON.parse(readFileSync("src/lib/i18n/hidden-routes.json", "utf8")) as Record<string, string>
+).map((slug) => `/${slug}`);
 
 const walk = (dir: string, out: string[] = []): string[] => {
 	for (const entry of readdirSync(dir)) {
@@ -165,7 +164,10 @@ describe("§ 5.4 — решта інваріантів", () => {
 	it("в англійському тексті немає кирилиці, в українському вона є", () => {
 		// Забутий переклад тип не бачить: рядок є, і він українською.
 		const notTranslated = ALL_CHECKS.filter(
-			(c) => CYRILLIC.test(c.text.en) || CYRILLIC.test(c.category.en)
+			(c) =>
+				CYRILLIC.test(c.text.en) ||
+				CYRILLIC.test(c.category.en) ||
+				(c.steps?.en.some((s) => CYRILLIC.test(s)) ?? false)
 		).map((c) => c.id);
 		expect(notTranslated, "англійський текст лишився українським").toEqual([]);
 
@@ -176,7 +178,9 @@ describe("§ 5.4 — решта інваріантів", () => {
 	it("в українському тексті один вид апострофа", () => {
 		// Два різні апострофи ламають пошук по чеклисту, а шукати в ньому
 		// доводиться щоразу, коли зі звіту треба знайти пункт за словом.
-		const straight = ALL_CHECKS.filter((c) => /'/.test(c.text.uk)).map((c) => c.id);
+		const straight = ALL_CHECKS.filter(
+			(c) => /'/.test(c.text.uk) || (c.steps?.uk.some((s) => /'/.test(s)) ?? false)
+		).map((c) => c.id);
 		expect(straight, "прямий апостроф замість ’").toEqual([]);
 	});
 
@@ -218,13 +222,38 @@ describe("§ 5.4 — решта інваріантів", () => {
 	});
 
 	it("текст не починається з номера і не називає внутрішніх речей", () => {
-		const numbered = ALL_CHECKS.filter((c) => /^\s*\d/.test(c.text.uk) || /^\s*\d/.test(c.text.en));
+		const numbered = ALL_CHECKS.filter(
+			(c) =>
+				/^\s*\d/.test(c.text.uk) ||
+				/^\s*\d/.test(c.text.en) ||
+				(c.steps?.uk.some((s) => /^\s*\d+[.)]/.test(s)) ?? false) ||
+				(c.steps?.en.some((s) => /^\s*\d+[.)]/.test(s)) ?? false)
+		);
 		expect(numbered.map((c) => c.id), "номер малює сторінка з позиції (§ 2.2)").toEqual([]);
 
 		// Людина, яка згодилася потикати сайт, не знає, що таке локатор.
 		const internals = /\.svelte|\.ts\b|testid|localStorage|\$state|\$derived|singleton|синглтон/i;
-		const leaked = ALL_CHECKS.filter((c) => internals.test(c.text.uk) || internals.test(c.text.en));
+		const leaked = ALL_CHECKS.filter(
+			(c) =>
+				internals.test(c.text.uk) ||
+				internals.test(c.text.en) ||
+				(c.steps?.uk.some((s) => internals.test(s)) ?? false) ||
+				(c.steps?.en.some((s) => internals.test(s)) ?? false)
+		);
 		expect(leaked.map((c) => c.id), "внутрішня назва в тексті для гравця").toEqual([]);
+	});
+
+	it("кроки виконання (steps) узгоджені між мовами й непорожні", () => {
+		const bad = ALL_CHECKS.filter((c) => c.steps !== undefined)
+			.filter(
+				(c) =>
+					c.steps!.uk.length === 0 ||
+					c.steps!.uk.length !== c.steps!.en.length ||
+					c.steps!.uk.some((s) => !s.trim()) ||
+					c.steps!.en.some((s) => !s.trim())
+			)
+			.map((c) => c.id);
+		expect(bad, "порожні або неузгоджені steps між uk та en").toEqual([]);
 	});
 
 	it("сортування дає manual → testable → covered і зберігає порядок оголошення", () => {
@@ -274,6 +303,7 @@ describe("§ 5.4 — решта інваріантів", () => {
 	 * почервоніє першим.
 	 */
 	it("посилання на екрани обов'язкові, щойно маршрут не один (§ 8.4)", () => {
+		expect(ROUTING_SOURCE).toContain("hidden-routes.json");
 		expect(HIDDEN_ROUTES.length, "перелік прихованих не прочитано — перевірка мертва").toBeGreaterThan(0);
 
 		const meaningful = new Set(

@@ -8,7 +8,8 @@
 		sortChecks,
 		type Coverage
 	} from "#lib/data/betaChecklist.ts";
-	import { betaChecklist, type Vote } from "#lib/controllers/BetaChecklistState.svelte.ts";
+	import { betaChecklist } from "#lib/controllers/BetaChecklistState.svelte.ts";
+	import BetaCheckItem from "#lib/components/beta/BetaCheckItem.svelte";
 
 	/**
 	 * Сторінка ручної перевірки (BETA-CHECKLIST-v8).
@@ -44,8 +45,6 @@
 	const activeTab = $derived(BETA_TABS.find((t) => t.id === activeTabId) ?? BETA_TABS[0]);
 	const ordered = $derived(sortChecks(activeTab.checks));
 
-	const VOTES: readonly Vote[] = ["ok", "fail", "unclear", "skip"];
-
 	function selectTab(id: string) {
 		activeTabId = id;
 		if (typeof window !== "undefined") {
@@ -63,9 +62,6 @@
 			}
 		}
 	});
-
-	/** `theme_1` → `theme-1`: локатори лише kebab-case ASCII (TESTID § 1.2). */
-	const slug = (id: string) => id.replace(/_/g, "-");
 
 	onMount(() => betaChecklist.load());
 	onDestroy(() => clearTimeout(copiedTimer));
@@ -111,7 +107,12 @@
 			перейменування: воно не чіпає `id` пункта й тому нікому не стирає
 			прогрес (§ 2.2).
 		-->
-		<a class="beta-back" href={resolve("")} data-testid="beta-home-link">
+		<a
+			class="beta-back"
+			href={resolve("")}
+			data-sveltekit-preload-data="off"
+			data-testid="beta-home-link"
+		>
 			← {BETA_UI.back[lang]}
 		</a>
 
@@ -122,6 +123,11 @@
 			<span class="beta-progress" data-testid="beta-progress-value">
 				{betaChecklist.done}/{betaChecklist.total}
 			</span>
+			{#if betaChecklist.staleCount > 0}
+				<span class="beta-stale-count" data-testid="beta-stale-count">
+					({betaChecklist.staleCount} {BETA_UI.staleTotal[lang]})
+				</span>
+			{/if}
 
 			<!--
 				ВЕРСІЯ ЗБІРКИ ВИДИМА (§ 8.5.1, `BETA-VERSION-VISIBLE`).
@@ -229,66 +235,32 @@
 		Інваріант у `src/beta-checklist-canon.test.ts` тримає саме цю умову: де
 		вкладки називають більш ніж один змістовий маршрут, посилання обов'язкові.
 	-->
-	{#each COVERAGE_ORDER as level (level)}
-		{@const checks = ordered.filter((c: { coverage: Coverage }) => c.coverage === level)}
-		<!--
-			Зсув нумерації: номери йдуть наскрізно 1..n по ВКЛАДЦІ (§ 2.2). Лічильник
-			CSS скидався на кожному `<ol>`, тобто кожен із трьох рівнів починався з
-			одиниці — і на екрані було до трьох пунктів «1», а номер потрібен саме
-			тоді, коли людина каже «зламалося на третьому».
-		-->
-		{@const offset = ordered.findIndex((c: { coverage: Coverage }) => c.coverage === level)}
-		{#if checks.length > 0}
-			<section class="beta-level" data-testid="beta-level-{level}-section">
-				<h2>{BETA_UI.level[level].title[lang]}</h2>
-				<p class="beta-level-hint">{BETA_UI.level[level].hint[lang]}</p>
+	{#if ordered.length === 0}
+		<p class="beta-empty" data-testid="beta-empty-tab-text">{BETA_UI.emptyTab[lang]}</p>
+	{:else}
+		{#each COVERAGE_ORDER as level (level)}
+			{@const checks = ordered.filter((c: { coverage: Coverage }) => c.coverage === level)}
+			<!--
+				Зсув нумерації: номери йдуть наскрізно 1..n по ВКЛАДЦІ (§ 2.2). Лічильник
+				CSS скидався на кожному `<ol>`, тобто кожен із трьох рівнів починався з
+				одиниці — і на екрані було до трьох пунктів «1», а номер потрібен саме
+				тоді, коли людина каже «зламалося на третьому».
+			-->
+			{@const offset = ordered.findIndex((c: { coverage: Coverage }) => c.coverage === level)}
+			{#if checks.length > 0}
+				<section class="beta-level" data-testid="beta-level-{level}-section">
+					<h2>{BETA_UI.level[level].title[lang]} ({checks.length})</h2>
+					<p class="beta-level-hint">{BETA_UI.level[level].hint[lang]}</p>
 
-				<ol class="beta-list" style="counter-reset: beta {offset}">
-					{#each checks as check (check.id)}
-						{@const mark = betaChecklist.markOf(check.id)}
-						<li
-							class="beta-item"
-							class:negative={check.negative}
-							class:beta-item--marked={mark !== undefined}
-							class:beta-item--ok={mark?.vote === "ok"}
-							class:beta-item--fail={mark?.vote === "fail"}
-							class:beta-item--unclear={mark?.vote === "unclear"}
-							class:beta-item--skip={mark?.vote === "skip"}
-							data-testid="beta-check-{slug(check.id)}-item"
-						>
-							<p class="beta-category" data-testid="beta-check-{slug(check.id)}-category-text">
-								{check.category[lang]}
-							</p>
-							<p class="beta-text" data-testid="beta-check-{slug(check.id)}-text">
-								{check.text[lang]}
-							</p>
-
-							<div class="beta-votes">
-								{#each VOTES as vote (vote)}
-									<button
-										type="button"
-										class="vote vote-{vote}"
-										class:chosen={mark?.vote === vote}
-										aria-pressed={mark?.vote === vote}
-										onclick={() => betaChecklist.vote(check.id, vote)}
-										data-testid="beta-vote-{slug(check.id)}-{vote}-btn"
-									>
-										{BETA_UI.vote[vote][lang]}
-									</button>
-								{/each}
-							</div>
-
-							{#if betaChecklist.isStale(check.id)}
-								<p class="beta-stale" data-testid="beta-check-{slug(check.id)}-stale-hint">
-									{BETA_UI.staleMark[lang]}
-								</p>
-							{/if}
-						</li>
-					{/each}
-				</ol>
-			</section>
-		{/if}
-	{/each}
+					<ol class="beta-list" style="counter-reset: beta {offset}">
+						{#each checks as check (check.id)}
+							<BetaCheckItem {check} {lang} />
+						{/each}
+					</ol>
+				</section>
+			{/if}
+		{/each}
+	{/if}
 </section>
 
 <style>
@@ -318,8 +290,7 @@
 	}
 
 	.beta-toolbar,
-	.beta-tabs,
-	.beta-votes {
+	.beta-tabs {
 		display: flex;
 		flex-wrap: wrap;
 		gap: 8px;
@@ -389,6 +360,7 @@
 	.beta-back {
 		display: inline-flex;
 		align-items: center;
+		min-width: 44px;
 		min-height: 44px;
 		color: var(--text-secondary);
 		text-decoration: none;
@@ -440,112 +412,14 @@
 
 	/* Номер малює сторінка з позиції; вписаний у текст, він розійшовся б із нею
 	   на першій же вставці нового пункта (§ 2.2). */
-	.beta-item {
-		counter-increment: beta;
-		position: relative;
-		padding: 14px 16px 14px 46px;
-		border: 1px solid var(--border-color);
-		border-radius: 14px;
-		background: var(--panel-bg);
-	}
-	.beta-item--marked { border-width: 2px; }
-	.beta-item--ok { border-color: var(--vote-ok); }
-	.beta-item--fail { border-color: var(--vote-fail); }
-	.beta-item--unclear { border-color: var(--vote-unclear); }
-	.beta-item--skip { border-color: var(--vote-skip); }
-
-	.beta-item::before {
-		content: counter(beta);
-		position: absolute;
-		inset-inline-start: 16px;
-		top: 14px;
-		color: var(--text-secondary);
-		font-weight: 700;
-	}
-
-	/* Межа помітна не лише кольором: рамка товща і штрихова (ACCESSIBILITY § 6). */
-	.beta-item.negative {
-		border-width: 2px;
-		border-style: dashed;
-	}
-
-	.beta-category {
-		margin: 0 0 4px;
-		font-size: 0.75rem;
-		text-transform: uppercase;
-		letter-spacing: 0.06em;
-		color: var(--text-secondary);
-	}
-
-	.beta-text {
-		margin: 0 0 12px;
-		color: var(--text-primary);
-		line-height: 1.5;
-	}
-
-	.vote {
-		min-height: 44px;
-		padding: 8px 14px;
-		border-radius: 10px;
-		border: 1px solid var(--border-color);
-		background: var(--panel-bg);
-		color: var(--text-primary);
-		font-family: inherit;
-		font-size: 0.9rem;
-		cursor: pointer;
-	}
-	.vote-ok {
-		background: color-mix(in srgb, var(--panel-bg), var(--vote-ok) 8%);
-		border-color: color-mix(in srgb, var(--border-color), var(--vote-ok) 35%);
-	}
-	.vote-fail {
-		background: color-mix(in srgb, var(--panel-bg), var(--vote-fail) 8%);
-		border-color: color-mix(in srgb, var(--border-color), var(--vote-fail) 35%);
-	}
-	.vote-unclear {
-		background: color-mix(in srgb, var(--panel-bg), var(--vote-unclear) 8%);
-		border-color: color-mix(in srgb, var(--border-color), var(--vote-unclear) 35%);
-	}
-	.vote-skip {
-		background: color-mix(in srgb, var(--panel-bg), var(--vote-skip) 8%);
-		border-color: color-mix(in srgb, var(--border-color), var(--vote-skip) 35%);
-	}
-	.vote.chosen {
-		border-width: 4px;
-		font-weight: 700;
-	}
-	.vote-ok.chosen {
-		border-color: var(--vote-ok);
-		background: color-mix(in srgb, var(--panel-bg), var(--vote-ok) 18%);
-	}
-	.vote-fail.chosen {
-		border-color: var(--vote-fail);
-		background: color-mix(in srgb, var(--panel-bg), var(--vote-fail) 18%);
-	}
-	.vote-unclear.chosen {
-		border-color: var(--vote-unclear);
-		background: color-mix(in srgb, var(--panel-bg), var(--vote-unclear) 18%);
-	}
-	.vote-skip.chosen {
-		border-color: var(--vote-skip);
-		background: color-mix(in srgb, var(--panel-bg), var(--vote-skip) 18%);
-	}
-	.vote.chosen.vote-ok {
-		color: var(--vote-ok);
-	}
-	.vote.chosen.vote-fail {
-		color: var(--vote-fail);
-	}
-	.vote.chosen.vote-unclear {
+	.beta-stale-count {
+		font-size: 0.85rem;
 		color: var(--vote-unclear);
-	}
-	.vote.chosen.vote-skip {
-		color: var(--vote-skip);
+		font-weight: 600;
 	}
 
-	.beta-stale {
-		margin: 10px 0 0;
-		font-size: 0.8rem;
-		color: var(--score-low);
+	.beta-empty {
+		color: var(--text-secondary);
+		margin: 8px 0 0;
 	}
 </style>

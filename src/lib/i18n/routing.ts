@@ -1,6 +1,7 @@
 import { resolve } from "$app/paths";
 import { SITE_BASE } from "#lib/config/site.js";
 import type { Language } from "#lib/controllers/I18nState.svelte.ts";
+import hiddenRoutes from "./hidden-routes.json";
 
 /**
  * English is the site's default and lives at the bare path, because a CV is
@@ -121,7 +122,9 @@ export function langUrl(origin: string, lang: Language): string {
  * Значення — id маршруту в тій самій формі, у якій його повідомляє SvelteKit
  * (`page.route.id`), щоб порівняння не залежало від base path.
  */
-export const HIDDEN_ROUTES: readonly string[] = ["/beta-test-checklists"];
+export const HIDDEN_ROUTES: readonly string[] = Object.values(hiddenRoutes).map(
+	(slug) => `/${slug}`
+);
 
 export function isHiddenRoute(routeId: string | null): boolean {
 	return routeId !== null && HIDDEN_ROUTES.includes(routeId);

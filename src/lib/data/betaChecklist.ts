@@ -31,6 +31,11 @@ export interface Localized {
 	en: string;
 }
 
+export interface LocalizedSteps {
+	readonly uk: readonly string[];
+	readonly en: readonly string[];
+}
+
 export interface BetaCheck {
 	/**
 	 * Стабільний назавжди — це ключ прогресу в сховищі. Перейменувати означає
@@ -41,6 +46,7 @@ export interface BetaCheck {
 	id: string;
 	category: Localized;
 	text: Localized;
+	steps?: LocalizedSteps;
 	coverage: Coverage;
 	/** Обов'язковий для `covered`, заборонений для решти (§ 5.2). */
 	test?: string;
@@ -89,6 +95,20 @@ export const BETA_TABS: readonly BetaTab[] = [
 					uk: "На комп’ютері наведіть курсор на кнопку теми, якою ЗАРАЗ не користуєтесь, і не натискайте. Сторінка мусить показати цю тему цілком, а щойно курсор піде — повернутися до попередньої. Самі кнопки мусять бути пофарбовані кожна під СВОЮ тему, а не всі під поточну.",
 					en: "On a desktop, hover the button of a theme you are NOT using and do not click. The page must show that theme in full and return to the previous one as soon as the pointer leaves. The buttons themselves must each be coloured in THEIR OWN theme, not all in the current one."
 				},
+				steps: {
+					uk: [
+						"Відкрийте головну сторінку на комп’ютері.",
+						"Знайдіть у шапці перемикач тем із кнопками «Світла тема» та «Темна тема».",
+						"Наведіть курсор на неактивну кнопку, не натискаючи, і подивіться на кольори сторінки та обох кнопок.",
+						"Заберіть курсор і переконайтеся, що повернулася поточна тема."
+					],
+					en: [
+						"Open the home page on a desktop.",
+						"Locate the theme toggle group in the header with the Light Theme and Dark Theme buttons.",
+						"Hover the inactive button without clicking and inspect the page and button colours.",
+						"Move the pointer away and confirm the active theme returns."
+					]
+				},
 				coverage: "manual",
 				testid: "theme-toggle-toolbar"
 			},
@@ -117,6 +137,18 @@ export const BETA_TABS: readonly BetaTab[] = [
 					uk: "Виберіть світлу тему кнопкою, тоді змініть системне оформлення на темне. Сайт НЕ мусить потемніти: ваш вибір сильніший за систему.",
 					en: "Pick the light theme with the button, then switch your system to dark. The site must not go dark: your choice outranks the system."
 				},
+				steps: {
+					uk: [
+						"У шапці натисніть кнопку «Світла тема».",
+						"Перемкніть тему операційної системи на темну.",
+						"Перевірте, що сторінка лишилася світлою."
+					],
+					en: [
+						"Press the Light Theme button in the header.",
+						"Switch the operating system appearance to dark.",
+						"Verify the site remains light."
+					]
+				},
 				coverage: "manual",
 				negative: true,
 				testid: "theme-light-btn"
@@ -127,6 +159,16 @@ export const BETA_TABS: readonly BetaTab[] = [
 				text: {
 					uk: "Натисніть кнопку світлої теми в шапці. Кольори мусять стати світлими, а в адресі — з’явитися theme=light.",
 					en: "Press the light theme button in the header. The colours must turn light and theme=light must appear in the address."
+				},
+				steps: {
+					uk: [
+						"У шапці натисніть кнопку «Світла тема».",
+						"Переконайтеся, що кольори змінилися на світлі, а в адресному рядку додалося theme=light."
+					],
+					en: [
+						"Press the Light Theme button in the header.",
+						"Confirm the palette switches to light and the address bar gains theme=light."
+					]
 				},
 				coverage: "covered",
 				test: "tests/core.spec.ts",
@@ -146,6 +188,18 @@ export const BETA_TABS: readonly BetaTab[] = [
 					uk: "Натисніть правою кнопкою по смузі прокрутки праворуч. Мусить відкритися меню з чотирьох режимів, у якому позначено поточний.",
 					en: "Right-click the scrollbar on the right. A menu of four modes must open, with the current one marked."
 				},
+				steps: {
+					uk: [
+						"Наведіть курсор на смугу прокрутки вздовж правого краю екрана.",
+						"Натисніть праву кнопку миші.",
+						"Перевірте меню «Смуга прокрутки» з пунктами «Стандартна», «Авторська», «Мінімапа мінімальна», «Мінімапа» та позначку біля поточного режиму."
+					],
+					en: [
+						"Move the cursor over the scrollbar along the right edge of the screen.",
+						"Right-click to open the menu.",
+						"Verify the «Scrollbar» menu shows «Standard», «Author’s», «Minimal Minimap», and «Minimap», with the active mode marked."
+					]
+				},
 				coverage: "manual",
 				testid: "scrollbar-context-menu"
 			},
@@ -156,6 +210,18 @@ export const BETA_TABS: readonly BetaTab[] = [
 					uk: "Виберіть режим мінімапи на широкому екрані й потягніть смугу мишею вгору-вниз. Сторінка мусить їхати за курсором без ривків і без стрибків на початок.",
 					en: "Pick the minimap mode on a wide screen and drag the strip up and down with the mouse. The page must follow the cursor smoothly and must not jump back to the top."
 				},
+				steps: {
+					uk: [
+						"Розгорніть вікно ширше за 1100 пікселів і натисніть правою кнопкою по правій смузі прокрутки.",
+						"Виберіть пункт «Мінімапа» або «Мінімапа мінімальна».",
+						"Затисніть мишу на мінімапі й потягніть угору та вниз, перевіряючи плавність прокрутки."
+					],
+					en: [
+						"Widen the window past 1100 px and right-click the right-hand scrollbar.",
+						"Select «Minimap» or «Minimal Minimap».",
+						"Hold and drag the minimap strip up and down to verify smooth scrolling with no jumps."
+					]
+				},
 				coverage: "manual"
 			},
 			{
@@ -164,6 +230,18 @@ export const BETA_TABS: readonly BetaTab[] = [
 				text: {
 					uk: "Звузьте вікно до ширини телефона з вибраним режимом мінімапи. Мінімапа НЕ мусить з’явитися, а сторінка НЕ мусить лишитися взагалі без смуги прокрутки.",
 					en: "Narrow the window to phone width with the minimap mode selected. The minimap must not appear, and the page must not be left with no scrollbar at all."
+				},
+				steps: {
+					uk: [
+						"Натисніть правою кнопкою по смузі прокрутки й увімкніть режим «Мінімапа».",
+						"Звузьте вікно браузера до ширини телефона (менше 768 пікселів).",
+						"Переконайтеся, що мінімапа зникла, а прокрутка лишилася доступною."
+					],
+					en: [
+						"Right-click the scrollbar and enable «Minimap».",
+						"Resize the browser window down to phone width (under 768 px).",
+						"Verify the minimap hides and scrolling stays available."
+					]
 				},
 				coverage: "manual",
 				negative: true
@@ -210,6 +288,18 @@ export const BETA_TABS: readonly BetaTab[] = [
 					uk: "Натисніть кнопку мови в шапці й наберіть кілька літер назви мови в полі пошуку. Список мусить лишити тільки ті мови, що збігаються.",
 					en: "Press the language button in the header and type a few letters of a language name in the search field. The list must keep only the languages that match."
 				},
+				steps: {
+					uk: [
+						"На головній сторінці натисніть кнопку вибору мови в шапці («Вибрати мову»).",
+						"Введіть у поле «Пошук мови…» кілька літер назви або коду мови.",
+						"Перевірте, що в списку лишилися тільки мови, які збігаються з запитом."
+					],
+					en: [
+						"On the home page press the language selector button in the header.",
+						"Type a few letters of a language name or code into the «Search language…» input.",
+						"Verify the dropdown keeps only matching languages."
+					]
+				},
 				coverage: "manual",
 				testid: "lang-trigger-btn"
 			},
@@ -219,6 +309,18 @@ export const BETA_TABS: readonly BetaTab[] = [
 				text: {
 					uk: "Натисніть кнопку мови й виберіть English (UK). Сторінка мусить стати англійською, а мовний відрізок — зникнути з адреси.",
 					en: "Press the language button and pick English (UK). The page must switch to English and the language segment must disappear from the address."
+				},
+				steps: {
+					uk: [
+						"Перемкніться на будь-яку неанглійську версію сторінки (наприклад, /uk).",
+						"Натисніть кнопку мови в шапці й виберіть English (UK).",
+						"Перевірте англійський інтерфейс і відсутність мовного сегмента в адресі."
+					],
+					en: [
+						"Open any non-English version of the site (such as /uk).",
+						"Press the language button in the header and pick English (UK).",
+						"Confirm the page displays English and the language segment leaves the URL."
+					]
 				},
 				coverage: "covered",
 				test: "tests/core.spec.ts",
@@ -246,6 +348,18 @@ export const BETA_TABS: readonly BetaTab[] = [
 				text: {
 					uk: "Перемкніть сайт на українську, вставте опис вакансії й запустіть аналіз. Відповідь мусить бути українською, а не англійською.",
 					en: "Switch the site to Ukrainian, paste a job description and run the analysis. The answer must come back in Ukrainian, not English."
+				},
+				steps: {
+					uk: [
+						"У шапці натисніть кнопку вибору мови й виберіть українську.",
+						"Натисніть плаваючу кнопку «AI Matcher» у правому нижньому куті (або «Завантажити CV» → «AI Job Matcher»).",
+						"Вставте текст вакансії в поле введення й натисніть «Проаналізувати вакансію»."
+					],
+					en: [
+						"Switch the site language to Ukrainian in the header.",
+						"Click the floating «AI Matcher» button at the bottom right (or «Download CV» → «AI Job Matcher»).",
+						"Paste a job description into the input field and click the analyze button."
+					]
 				},
 				coverage: "manual"
 			},
@@ -276,6 +390,18 @@ export const BETA_TABS: readonly BetaTab[] = [
 					uk: "Натисніть бейдж моделі над відповіддю. Мусить відкритися список моделей, у якому позначено ту, що справді відповіла.",
 					en: "Press the model badge above the answer. A list of models must open with the one that actually answered marked."
 				},
+				steps: {
+					uk: [
+						"Відкрийте «AI Matcher», вставте опис вакансії й завершіть аналіз.",
+						"У заголовку вікна «AI Job Matcher» натисніть бейдж моделі поруч із назвою.",
+						"Перевірте випадаючий список моделей і галочку біля тієї, яка дала відповідь."
+					],
+					en: [
+						"Open «AI Matcher», enter a job description, and wait for the analysis result.",
+						"In the «AI Job Matcher» modal header, press the model badge next to the title.",
+						"Check the dropdown list of models and verify the checkmark matches the model that answered."
+					]
+				},
 				coverage: "covered",
 				test: "tests/ai-matcher.spec.ts",
 				testid: "ai-model-badge-btn"
@@ -286,6 +412,18 @@ export const BETA_TABS: readonly BetaTab[] = [
 				text: {
 					uk: "Вимкніть мережу й запустіть аналіз. Мусить з’явитися видиме повідомлення про помилку, а не порожня панель і не нескінченне очікування.",
 					en: "Turn the network off and run the analysis. A visible error message must appear, not an empty panel and not an endless wait."
+				},
+				steps: {
+					uk: [
+						"Відкрийте «AI Matcher» і введіть текст вакансії.",
+						"Вимкніть інтернет або переведіть вкладку в режим Offline.",
+						"Натисніть «Проаналізувати вакансію» й перевірте появу банера помилки."
+					],
+					en: [
+						"Open «AI Matcher» and enter a job description.",
+						"Turn off internet connectivity or switch the tab offline.",
+						"Press analyze and verify a visible error banner replaces loading."
+					]
 				},
 				coverage: "covered",
 				test: "tests/ai-matcher.spec.ts",
@@ -324,6 +462,18 @@ export const BETA_TABS: readonly BetaTab[] = [
 				text: {
 					uk: "Покладіть телефон набік і відкрийте вікно вибору резюме. Хрестик закриття мусить лишатися видимим на екрані.",
 					en: "Turn the phone on its side and open the CV chooser. The close cross must stay visible on screen."
+				},
+				steps: {
+					uk: [
+						"Поверніть телефон горизонтально на головній сторінці.",
+						"Натисніть кнопку «Завантажити CV» у першій секції.",
+						"Переконайтеся, що кнопка закриття вікна «Виберіть версію PDF» лишається на екрані без обрізання."
+					],
+					en: [
+						"Rotate the phone to landscape on the home page.",
+						"Tap the «Download CV» button in the hero section.",
+						"Confirm the close cross of the «Select PDF Version» dialog stays visible inside the viewport."
+					]
 				},
 				coverage: "manual",
 				testid: "hero-pdf-btn"
@@ -368,6 +518,18 @@ export const BETA_TABS: readonly BetaTab[] = [
 				text: {
 					uk: "Відкрийте вікно вибору резюме й тисніть Tab по колу. Фокус НЕ мусить вийти за межі вікна на сторінку під ним.",
 					en: "Open the CV chooser and press Tab around the loop. Focus must not leave the dialog for the page underneath."
+				},
+				steps: {
+					uk: [
+						"На головній сторінці натисніть кнопку «Завантажити CV».",
+						"Натисніть клавішу Tab щонайменше 10–15 разів поспіль, обійшовши всі варіанти вікна «Виберіть версію PDF».",
+						"Переконайтеся, що фокус циклічно ходить усередині вікна й не виходить на фонову сторінку."
+					],
+					en: [
+						"On the home page press the «Download CV» button.",
+						"Press Tab 10–15 times in a loop across the «Select PDF Version» modal items.",
+						"Verify keyboard focus wraps cleanly inside the modal without reaching background elements."
+					]
 				},
 				coverage: "manual",
 				negative: true,
@@ -443,6 +605,18 @@ export const BETA_TABS: readonly BetaTab[] = [
 					uk: "Позначте хоча б один пункт як зламаний і натисніть кнопку звіту. У буфері обміну мусить опинитися текст, у якому зламане стоїть першим.",
 					en: "Mark at least one item as broken and press the report button. The clipboard must hold text with the broken items first."
 				},
+				steps: {
+					uk: [
+						"Виберіть будь-який пункт чеклиста й натисніть кнопку «Не працює».",
+						"Угорі натисніть кнопку «Звіт у буфер».",
+						"Вставте скопійований текст у будь-яке поле й перевірте, що розділ зламаних пунктів стоїть найпершим."
+					],
+					en: [
+						"Pick any checklist item and press «Broken».",
+						"Press «Copy report» in the top toolbar.",
+						"Paste the clipboard contents and confirm the broken section is listed first."
+					]
+				},
 				coverage: "manual",
 				testid: "beta-report-btn"
 			},
@@ -452,6 +626,18 @@ export const BETA_TABS: readonly BetaTab[] = [
 				text: {
 					uk: "Заборонте браузеру доступ до буфера обміну й натисніть кнопку звіту. Звіт мусить з’явитися текстом у полі поруч, а не зникнути.",
 					en: "Deny the browser access to the clipboard and press the report button. The report must appear as text in the field next to it, not vanish."
+				},
+				steps: {
+					uk: [
+						"У налаштуваннях дозволів браузера для сайту забороніть доступ до буфера обміну.",
+						"Натисніть кнопку «Звіт у буфер» у шапці чеклиста.",
+						"Переконайтеся, що під панеллю кнопок з’явилося текстове поле зі звітом."
+					],
+					en: [
+						"Deny clipboard access for this origin in browser site permissions.",
+						"Press «Copy report» in the checklist toolbar.",
+						"Verify the read-only fallback textarea with the report appears beneath the toolbar."
+					]
 				},
 				coverage: "manual",
 				testid: "beta-report-btn"
@@ -494,6 +680,18 @@ export const BETA_UI = {
 	staleMark: {
 		uk: "Позначено на іншій версії — не рахується в поступі",
 		en: "Marked on a different version — not counted towards progress"
+	},
+	staleTotal: {
+		uk: "з іншої версії",
+		en: "from another build"
+	},
+	emptyTab: {
+		uk: "тут поки нічого",
+		en: "nothing here yet"
+	},
+	coveredBy: {
+		uk: "Покрито",
+		en: "Covered by"
 	},
 	level: {
 		manual: {
