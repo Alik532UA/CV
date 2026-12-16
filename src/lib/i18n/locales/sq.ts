@@ -19,7 +19,7 @@ export const sq: Translations = {
         description: "Inxhinier Automation QA dhe Integrues AI. Ndërtoj korniza testimi të shkallëzueshme, krijoj aplikacione web dhe lojëra, dhe integroj sisteme AI (LLM, STT, TTS, agjentë autonomë).",
         contactMe: "Më Kontaktoni",
         downloadCV: "Shkarko CV-në",
-        emailCopied: "Email-i u kopjua!",
+        emailCopied: "Email-i u kopjua",
         openMailClient: "Hap Klientin e Email-it"
     },
     about: {
@@ -168,7 +168,7 @@ export const sq: Translations = {
             },
             cv3d: {
                 title: "3D CV Experience",
-                description: "Lojë interaktive CV 3D e ndërtuar nga zero në Godot 4. Eksploro botën, ndërvepro me objekte dhe zbulo vezë Pashke!",
+                description: "Lojë interaktive CV 3D e ndërtuar nga zero në Godot 4. Eksploro botën, ndërvepro me objekte dhe zbulo vezë Pashke",
                 button: "Nis 3D CV",
                 tech: "Godot Engine, GDScript, Grafikë 3D"
             },

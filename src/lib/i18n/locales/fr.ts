@@ -19,7 +19,7 @@ export const fr: Translations = {
         description: "Ingénieur QA Automatisation et Intégrateur IA. Je conçois des frameworks de test évolutifs, crée des applications web et des jeux, et intègre des systèmes d'IA (LLM, STT, TTS, agents autonomes).",
         contactMe: "Me contacter",
         downloadCV: "Télécharger le CV",
-        emailCopied: "E-mail copié !",
+        emailCopied: "E-mail copié ",
         openMailClient: "Ouvrir le client mail"
     },
     about: {
@@ -168,7 +168,7 @@ export const fr: Translations = {
             },
             cv3d: {
                 title: "3D CV Experience",
-                description: "Jeu de CV 3D interactif construit de zéro sur Godot 4. Explorez le monde, interagissez avec les objets et découvrez des easter eggs !",
+                description: "Jeu de CV 3D interactif construit de zéro sur Godot 4. Explorez le monde, interagissez avec les objets et découvrez des easter eggs ",
                 button: "Lancer le CV 3D",
                 tech: "Godot Engine, GDScript, Graphismes 3D"
             },

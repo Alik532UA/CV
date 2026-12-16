@@ -19,7 +19,7 @@ export const lt: Translations = {
         description: "Automation QA inžinierius ir AI integratorius. Kuriu keičiamo dydžio testavimo karkasus, kuriu žiniatinklio programas ir žaidimus bei integruoju AI sistemas (LLM, STT, TTS, autonominius agentus).",
         contactMe: "Susisiekite su Manimi",
         downloadCV: "Atsisiųsti CV",
-        emailCopied: "El. laiškas nukopijuotas!",
+        emailCopied: "El. laiškas nukopijuotas",
         openMailClient: "Atidaryti El. Pašto Klientą"
     },
     about: {
@@ -168,7 +168,7 @@ export const lt: Translations = {
             },
             cv3d: {
                 title: "3D CV Experience",
-                description: "Interaktyvus 3D CV žaidimas, sukurtas nuo nulio su Godot 4. Tyrinėk pasaulį, sąveikauk su objektais ir rask velykinius kiaušinius!",
+                description: "Interaktyvus 3D CV žaidimas, sukurtas nuo nulio su Godot 4. Tyrinėk pasaulį, sąveikauk su objektais ir rask velykinius kiaušinius",
                 button: "Paleisti 3D CV",
                 tech: "Godot Engine, GDScript, 3D grafika"
             },

@@ -63,7 +63,7 @@ export const enUS: Translations = {
             ...en.projects.items,
             cv3d: {
                 ...en.projects.items.cv3d,
-                description: "Interactive 3D resume game built from scratch on Godot 4. Explore the world, interact with objects, and discover easter eggs!"
+                description: "Interactive 3D resume game built from scratch on Godot 4. Explore the world, interact with objects, and discover easter eggs"
             },
             teatralo4ka: {
                 ...en.projects.items.teatralo4ka,

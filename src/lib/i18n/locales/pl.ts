@@ -19,7 +19,7 @@ export const pl: Translations = {
         description: "Inżynier QA Automation i Integrator AI. Buduję skalowalne frameworki testowe, tworzę aplikacje webowe i gry oraz integruję systemy AI (LLM, STT, TTS, autonomiczne agenty).",
         contactMe: "Skontaktuj się",
         downloadCV: "Pobierz CV",
-        emailCopied: "Email skopiowany!",
+        emailCopied: "Email skopiowany",
         openMailClient: "Otwórz klienta poczty"
     },
     about: {
@@ -168,7 +168,7 @@ export const pl: Translations = {
             },
             cv3d: {
                 title: "3D CV Experience",
-                description: "Interaktywna gra-CV 3D zbudowana od podstaw w Godot 4. Odkrywaj świat, wchodź w interakcje z obiektami i znajdź easter eggi!",
+                description: "Interaktywna gra-CV 3D zbudowana od podstaw w Godot 4. Odkrywaj świat, wchodź w interakcje z obiektami i znajdź easter eggi",
                 button: "Uruchom 3D CV",
                 tech: "Godot Engine, GDScript, Grafika 3D"
             },

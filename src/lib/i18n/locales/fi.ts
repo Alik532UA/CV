@@ -19,7 +19,7 @@ export const fi: Translations = {
         description: "Automation QA Engineer ja tekoälyintegraattori. Rakennan skaalautuvia testauskehyksiä, luon web-sovelluksia ja pelejä sekä integroin tekoälyjärjestelmiä (LLM, STT, TTS, autonomiset agentit).",
         contactMe: "Ota Yhteyttä",
         downloadCV: "Lataa CV",
-        emailCopied: "Sähköposti kopioitu!",
+        emailCopied: "Sähköposti kopioitu",
         openMailClient: "Avaa sähköpostiohjelma"
     },
     about: {
@@ -168,7 +168,7 @@ export const fi: Translations = {
             },
             cv3d: {
                 title: "3D CV Experience",
-                description: "Interaktiivinen 3D-ansioluettelopeli, rakennettu tyhjästä Godot 4:llä. Tutki maailmaa, ole vuorovaikutuksessa esineiden kanssa ja löydä pääsiäismunia!",
+                description: "Interaktiivinen 3D-ansioluettelopeli, rakennettu tyhjästä Godot 4:llä. Tutki maailmaa, ole vuorovaikutuksessa esineiden kanssa ja löydä pääsiäismunia",
                 button: "Käynnistä 3D CV",
                 tech: "Godot Engine, GDScript, 3D-grafiikka"
             },

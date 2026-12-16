@@ -338,10 +338,6 @@ const KNOWN: Record<string, number> = {
 	"src/lib/components/ui/AiModelPicker.svelte :: .ai-badge-btn [dark]": 1.39,
 	"src/lib/components/ui/FloatingAiButton.svelte :: .floating-ai-btn [dark]": 1.39,
 	"src/lib/components/ui/PdfModal.svelte :: .ai-badge [dark]": 1.39,
-	"src/lib/components/sections/ProjectsSection.svelte :: .featured-badge [light]": 3.96,
-	"src/lib/components/sections/ProjectsSection.svelte :: .featured-badge [dark]": 3.96,
-	"src/lib/components/sections/ProjectsSection.svelte :: .featured-btn [light]": 3.96,
-	"src/lib/components/sections/ProjectsSection.svelte :: .featured-btn [dark]": 3.96
 };
 
 /**

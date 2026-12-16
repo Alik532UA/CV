@@ -26,7 +26,7 @@ export const kos: Translations = {
         description: "Automation QA Engineer ac AI Integrator. Nga oru test framework ku in yokelik, orala web app ac game, ac akfototoye AI system (LLM, STT, TTS, agent kan sifacna).",
         contactMe: "Kaskas Nu Sik",
         downloadCV: "Download CV",
-        emailCopied: "Email tuh kopi!",
+        emailCopied: "Email tuh kopi",
         openMailClient: "Ikasla Mail Client"
     },
     about: {
@@ -175,7 +175,7 @@ export const kos: Translations = {
             },
             cv3d: {
                 title: "3D CV Experience",
-                description: "3D resume game interactive, musaela mutawauk ke Godot 4. Suk facl, akfototoye ma, ac konauk easter egg!",
+                description: "3D resume game interactive, musaela mutawauk ke Godot 4. Suk facl, akfototoye ma, ac konauk easter egg",
                 button: "Mutawauk 3D CV",
                 tech: "Godot Engine, GDScript, 3D Graphics"
             },

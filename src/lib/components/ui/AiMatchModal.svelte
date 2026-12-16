@@ -240,7 +240,7 @@
 
     .job-textarea:focus {
         border-color: var(--accent-primary);
-        box-shadow: 0 0 10px rgba(var(--accent-primary-rgb), 0.2);
+        box-shadow: none;
     }
 
     .analyze-btn {
@@ -302,13 +302,13 @@
 
     .score-value {
         font-size: 1.5rem;
-        font-weight: 700;
+        font-weight: 600;
         color: var(--score-color);
     }
 
     .score-label {
         font-size: 0.7rem;
-        text-transform: uppercase;
+        text-transform: none;
         letter-spacing: 0.05em;
         color: var(--text-secondary);
     }

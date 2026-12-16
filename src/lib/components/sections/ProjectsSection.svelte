@@ -253,7 +253,7 @@
 
     .featured-card {
         border: 1px solid rgba(168, 85, 247, 0.5);
-        box-shadow: 0 0 25px rgba(112, 0, 255, 0.2);
+        box-shadow: none;
     }
 
     .featured-badge {
@@ -266,11 +266,11 @@
         gap: 6px;
         padding: 4px 12px;
         border-radius: 12px;
-        background: linear-gradient(135deg, #a855f7 0%, #7000ff 100%);
+        background: #7000ff;
         color: #ffffff;
         font-size: 0.75rem;
-        font-weight: 700;
-        text-transform: uppercase;
+        font-weight: 600;
+        text-transform: none;
         letter-spacing: 0.5px;
         box-shadow: 0 4px 14px rgba(112, 0, 255, 0.4);
     }
@@ -362,7 +362,7 @@
     }
 
     .featured-btn {
-        background: linear-gradient(135deg, #a855f7 0%, #7000ff 100%);
+        background: #7000ff;
         color: #ffffff;
         font-weight: 600;
         border: 1px solid rgba(168, 85, 247, 0.4);

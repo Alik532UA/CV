@@ -249,7 +249,7 @@
         height: 100%;
         background: var(--gradient);
         border-radius: 4px;
-        box-shadow: 0 0 10px rgba(var(--accent-primary-rgb), 0.3);
+        box-shadow: none;
     }
 
     .btn-toggle-exp {

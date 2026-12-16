@@ -26,7 +26,7 @@ export const chk: Translations = {
         description: "Automation QA Engineer me AI Integrator. Üa föri test framework mi tongeni watteoch, föri web app me game kewe, me äeäni AI system kewe (LLM, STT, TTS, autonomous agent kewe).",
         contactMe: "Contact Ngang",
         downloadCV: "Download CV",
-        emailCopied: "Email a kopi!",
+        emailCopied: "Email a kopi",
         openMailClient: "Süki Mail Client"
     },
     about: {
@@ -175,7 +175,7 @@ export const chk: Translations = {
             },
             cv3d: {
                 title: "3D CV Experience",
-                description: "3D resume game mi interactive, föri seni poputa lon Godot 4. Kükkün fanüfan, äeäni object kewe, me küna easter egg kewe!",
+                description: "3D resume game mi interactive, föri seni poputa lon Godot 4. Kükkün fanüfan, äeäni object kewe, me küna easter egg kewe",
                 button: "Föri 3D CV",
                 tech: "Godot Engine, GDScript, 3D Graphics"
             },

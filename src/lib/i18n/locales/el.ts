@@ -19,7 +19,7 @@ export const el: Translations = {
         description: "Μηχανικός Αυτοματισμού QA και Ολοκληρωτής AI. Δημιουργώ επεκτάσιμα πλαίσια δοκιμών, φτιάχνω web εφαρμογές & παιχνίδια, και ενσωματώνω συστήματα AI (LLM, STT, TTS, αυτόνομους πράκτορες).",
         contactMe: "Επικοινωνήστε Μαζί Μου",
         downloadCV: "Λήψη CV",
-        emailCopied: "Το email αντιγράφηκε!",
+        emailCopied: "Το email αντιγράφηκε",
         openMailClient: "Άνοιγμα Προγράμματος Email"
     },
     about: {
@@ -168,7 +168,7 @@ export const el: Translations = {
             },
             cv3d: {
                 title: "3D CV Experience",
-                description: "Διαδραστικό παιχνίδι 3D βιογραφικού, χτισμένο από το μηδέν στο Godot 4. Εξερευνήστε τον κόσμο, αλληλεπιδράστε με αντικείμενα και ανακαλύψτε easter eggs!",
+                description: "Διαδραστικό παιχνίδι 3D βιογραφικού, χτισμένο από το μηδέν στο Godot 4. Εξερευνήστε τον κόσμο, αλληλεπιδράστε με αντικείμενα και ανακαλύψτε easter eggs",
                 button: "Εκκίνηση 3D CV",
                 tech: "Godot Engine, GDScript, Γραφικά 3D"
             },

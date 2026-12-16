@@ -19,7 +19,7 @@ export const uk: Translations = {
         description: "Automation QA Engineer та AI Integrator. Створюю масштабовані тестові фреймворки, розробляю ігри та інтегрую нейромережі (LLM, STT, TTS, autonomous agents).",
         contactMe: "Зв'язатися",
         downloadCV: "Завантажити CV",
-        emailCopied: "Email скопійовано!",
+        emailCopied: "Email скопійовано",
         openMailClient: "Відкрити поштовий клієнт"
     },
     about: {
@@ -168,7 +168,7 @@ export const uk: Translations = {
             },
             cv3d: {
                 title: "3D CV Experience",
-                description: "Інтерактивне 3D резюме, створене з нуля на Godot 4. Досліджуйте світ, взаємодійте з об'єктами та знайдіть великодки!",
+                description: "Інтерактивне 3D резюме, створене з нуля на Godot 4. Досліджуйте світ, взаємодійте з об'єктами та знайдіть великодки",
                 button: "Відкрити 3D",
                 tech: "Godot Engine, GDScript, 3D Graphics"
             },

@@ -21,7 +21,7 @@
 	.log-entry--error { border-inline-start-color: #ef4444; background: rgba(239, 68, 68, 0.08); }
 	.log-entry--warn { border-inline-start-color: #f59e0b; background: rgba(245, 158, 11, 0.08); }
 	.entry-meta { display: flex; align-items: center; gap: 6px; margin-bottom: 2px; }
-	.badge { font-size: 0.625rem; font-weight: 700; padding: 1px 4px; border-radius: 3px; }
+	.badge { font-size: 0.625rem; font-weight: 600; padding: 1px 4px; border-radius: 3px; }
 	.badge--error { background: #dc2626; color: #ffffff; }
 	.badge--warn { background: #d97706; color: #000000; }
 	.category { font-weight: 600; color: #94a3b8; }

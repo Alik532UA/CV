@@ -759,7 +759,7 @@
         font-weight: 600;
     }
 
-    .bg-slider-value { color: var(--accent-primary); font-weight: 700; }
+    .bg-slider-value { color: var(--accent-primary); font-weight: 600; }
 
     .dropdown-divider { height: 1px; background: var(--border-color); margin: 4px 0; }
 
@@ -856,7 +856,7 @@
         box-shadow: 0 0 5px rgba(0, 0, 0, 0.5);
     }
 
-    .lang-code { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.02em; }
+    .lang-code { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.02em; }
 
     .bg-dropdown,
     .lang-dropdown {
@@ -934,8 +934,8 @@
     .lang-group-label {
         padding: 4px 12px 2px;
         font-size: 0.68rem;
-        font-weight: 700;
-        text-transform: uppercase;
+        font-weight: 600;
+        text-transform: none;
         letter-spacing: 0.05em;
         /* No extra opacity on top: against the light panel that took a 3.6:1
            label down to roughly 2:1. */

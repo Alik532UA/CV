@@ -19,7 +19,7 @@ export const ga: Translations = {
         description: "Innealtóir QA Uathoibrithe agus Comhtháthaitheoir AI. Tógaim creatlacha tástála inscálaithe, cruthaím feidhmchláir ghréasáin agus cluichí, agus comhtháthaím córais AI (LLM, STT, TTS, gníomhairí uathrialacha).",
         contactMe: "Déan Teagmháil Liom",
         downloadCV: "Íoslódáil CV",
-        emailCopied: "Ríomhphost cóipeáilte!",
+        emailCopied: "Ríomhphost cóipeáilte",
         openMailClient: "Oscail Cliant Ríomhphoist"
     },
     about: {
@@ -168,7 +168,7 @@ export const ga: Translations = {
             },
             cv3d: {
                 title: "3D CV Experience",
-                description: "Cluiche CV 3D idirghníomhach tógtha ón nialas ar Godot 4. Taiscéal an domhan, idirghníomhaigh le rudaí, agus faigh na huibheacha Cásca!",
+                description: "Cluiche CV 3D idirghníomhach tógtha ón nialas ar Godot 4. Taiscéal an domhan, idirghníomhaigh le rudaí, agus faigh na huibheacha Cásca",
                 button: "Seol 3D CV",
                 tech: "Godot Engine, GDScript, Grafaicí 3D"
             },

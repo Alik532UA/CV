@@ -239,7 +239,7 @@
         margin-bottom: clamp(12px, 2.6dvh, 30px);
         font-size: clamp(1.15rem, 3.4dvh, 1.75rem);
         text-align: center;
-        font-weight: 700;
+        font-weight: 600;
         letter-spacing: -0.02em;
         flex-shrink: 0;
     }

@@ -137,7 +137,7 @@
         padding: clamp(8px, 1.8dvh, 16px) 20px;
         border-radius: 16px;
         border: 1px solid rgba(var(--accent-primary-rgb), 0.35);
-        background: linear-gradient(135deg, rgba(var(--accent-primary-rgb), 0.14) 0%, rgba(139, 92, 246, 0.22) 100%);
+        background: rgba(var(--accent-primary-rgb), 0.14);
         color: var(--text-primary);
         font-family: inherit;
         cursor: pointer;
@@ -147,7 +147,7 @@
     }
 
     .ai-banner-btn:hover {
-        background: linear-gradient(135deg, rgba(var(--accent-primary-rgb), 0.24) 0%, rgba(139, 92, 246, 0.35) 100%);
+        background: rgba(var(--accent-primary-rgb), 0.24);
         border-color: var(--accent-primary);
         box-shadow: 0 4px 20px rgba(var(--accent-primary-rgb), 0.25);
     }
@@ -189,7 +189,7 @@
     }
 
     .ai-banner-title {
-        font-weight: 700;
+        font-weight: 600;
         font-size: clamp(0.92rem, 2.2dvh, 1.05rem);
         color: var(--text-primary);
         white-space: nowrap;
@@ -211,7 +211,7 @@
            навмисно — коли місця бракує, першим спрацьовує перенесення рядка,
            тож стискати шрифт до нечитабельного немає потреби. */
         font-size: clamp(0.66rem, 0.58rem + 0.35vw, 0.72rem);
-        font-weight: 700;
+        font-weight: 600;
         letter-spacing: 0.4px;
         background: var(--gradient);
         color: white;

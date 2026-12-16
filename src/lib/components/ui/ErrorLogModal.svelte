@@ -130,12 +130,12 @@
 	.modal-header, .modal-toolbar { display: flex; align-items: center; justify-content: space-between; padding: 10px 16px; border-bottom: 1px solid rgba(255, 255, 255, 0.1); }
 	.header-left, .tabs, .actions { display: flex; align-items: center; gap: 6px; }
 	.icon-wrap { display: flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 8px; border: 1px solid rgba(239, 68, 68, 0.3); color: #ef4444; }
-	.modal-title { font-size: 1rem; font-weight: 700; margin: 0; color: #ffffff; }
+	.modal-title { font-size: 1rem; font-weight: 600; margin: 0; color: #ffffff; }
 	.version-badge { font-size: 0.6875rem; font-family: monospace; opacity: 0.6; }
 	.btn-close { width: 28px; height: 28px; border: none; opacity: 0.7; cursor: pointer; border-radius: 6px; }
 	.tab, .btn-action { cursor: pointer; border-radius: 6px; transition: all 0.15s ease; display: flex; align-items: center; gap: 6px; padding: 4px 10px; font-size: 0.8125rem; border: 1px solid rgba(255, 255, 255, 0.15); }
 	.tab--active { border-color: rgba(255, 255, 255, 0.4); font-weight: 600; }
-	.tab-badge { font-size: 0.625rem; padding: 1px 5px; border-radius: 4px; font-weight: 700; }
+	.tab-badge { font-size: 0.625rem; padding: 1px 5px; border-radius: 4px; font-weight: 600; }
 	.tab-badge--error { background: #dc2626; color: #ffffff; }
 	.tab-badge--warn { background: #d97706; color: #000000; }
 	.tab-badge--info { background: #2563eb; color: #ffffff; }

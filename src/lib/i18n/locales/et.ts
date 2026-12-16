@@ -19,7 +19,7 @@ export const et: Translations = {
         description: "Automation QA insener ja AI integraator. Ehitan skaleeruvaid testiraamistikke, loon veebirakendusi ja mänge ning integreerin AI-süsteeme (LLM, STT, TTS, autonoomsed agendid).",
         contactMe: "Võta Ühendust",
         downloadCV: "Laadi Alla CV",
-        emailCopied: "E-kiri kopeeritud!",
+        emailCopied: "E-kiri kopeeritud",
         openMailClient: "Ava E-posti Klient"
     },
     about: {
@@ -168,7 +168,7 @@ export const et: Translations = {
             },
             cv3d: {
                 title: "3D CV Experience",
-                description: "Interaktiivne 3D CV-mäng, ehitatud nullist Godot 4-s. Uuri maailma, suhtle objektidega ja leia ülestõusmispühade munad!",
+                description: "Interaktiivne 3D CV-mäng, ehitatud nullist Godot 4-s. Uuri maailma, suhtle objektidega ja leia ülestõusmispühade munad",
                 button: "Käivita 3D CV",
                 tech: "Godot Engine, GDScript, 3D graafika"
             },

@@ -74,7 +74,7 @@
 
 	.status {
 		font-size: clamp(3.5rem, 2.5rem + 4vw, 6rem);
-		font-weight: 700;
+		font-weight: 600;
 		line-height: 1;
 		margin: 0;
 		/* Decorative scale, so it stays quiet next to the sentence that carries

@@ -19,7 +19,7 @@ export const ko: Translations = {
         description: "Automation QA 엔지니어이자 AI 통합 전문가입니다. 확장 가능한 테스트 프레임워크를 구축하고, 웹 애플리케이션과 게임을 만들며, AI 시스템(LLM, STT, TTS, 자율 에이전트)을 통합합니다.",
         contactMe: "연락하기",
         downloadCV: "이력서 다운로드",
-        emailCopied: "이메일이 복사되었습니다!",
+        emailCopied: "이메일이 복사되었습니다",
         openMailClient: "메일 클라이언트 열기"
     },
     about: {
@@ -168,7 +168,7 @@ export const ko: Translations = {
             },
             cv3d: {
                 title: "3D CV Experience",
-                description: "Godot 4로 처음부터 제작한 인터랙티브 3D 이력서 게임입니다. 세계를 탐험하고, 오브젝트와 상호작용하며, 이스터 에그를 발견해보세요!",
+                description: "Godot 4로 처음부터 제작한 인터랙티브 3D 이력서 게임입니다. 세계를 탐험하고, 오브젝트와 상호작용하며, 이스터 에그를 발견해보세요",
                 button: "3D CV 실행",
                 tech: "Godot Engine, GDScript, 3D 그래픽"
             },

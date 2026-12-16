@@ -180,7 +180,7 @@
         color: var(--text-secondary);
         margin-bottom: 25px;
         letter-spacing: 2px;
-        text-transform: uppercase;
+        text-transform: none;
         white-space: pre-line;
     }
 

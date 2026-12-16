@@ -19,7 +19,7 @@ export const no: Translations = {
         description: "Automation QA Engineer og AI-integrator. Jeg bygger skalerbare testrammeverk, lager webapper og spill, og integrerer AI-systemer (LLM, STT, TTS, autonome agenter).",
         contactMe: "Ta kontakt",
         downloadCV: "Last ned CV",
-        emailCopied: "E-post kopiert!",
+        emailCopied: "E-post kopiert",
         openMailClient: "Åpne e-postklient"
     },
     about: {
@@ -168,7 +168,7 @@ export const no: Translations = {
             },
             cv3d: {
                 title: "3D CV Experience",
-                description: "Interaktivt 3D-CV-spill bygget fra bunnen av i Godot 4. Utforsk verdenen, samhandle med objekter og finn påskeegg!",
+                description: "Interaktivt 3D-CV-spill bygget fra bunnen av i Godot 4. Utforsk verdenen, samhandle med objekter og finn påskeegg",
                 button: "Start 3D CV",
                 tech: "Godot Engine, GDScript, 3D-grafikk"
             },

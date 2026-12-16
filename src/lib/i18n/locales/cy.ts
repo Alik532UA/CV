@@ -19,7 +19,7 @@ export const cy: Translations = {
         description: "Peiriannydd Awtomeiddio QA ac Integreiddiwr AI. Rwy'n adeiladu fframweithiau profi graddadwy, yn creu apiau gwe a gemau, ac yn integreiddio systemau AI (LLM, STT, TTS, asiantau ymreolaethol).",
         contactMe: "Cysylltwch â Mi",
         downloadCV: "Lawrlwytho CV",
-        emailCopied: "Wedi copïo'r e-bost!",
+        emailCopied: "Wedi copïo'r e-bost",
         openMailClient: "Agor Cleient E-bost"
     },
     about: {
@@ -168,7 +168,7 @@ export const cy: Translations = {
             },
             cv3d: {
                 title: "3D CV Experience",
-                description: "Gêm CV 3D ryngweithiol wedi'i hadeiladu o'r dechrau ar Godot 4. Archwiliwch y byd, rhyngweithiwch â gwrthrychau, a darganfyddwch wyau Pasg!",
+                description: "Gêm CV 3D ryngweithiol wedi'i hadeiladu o'r dechrau ar Godot 4. Archwiliwch y byd, rhyngweithiwch â gwrthrychau, a darganfyddwch wyau Pasg",
                 button: "Lansio 3D CV",
                 tech: "Godot Engine, GDScript, Graffeg 3D"
             },

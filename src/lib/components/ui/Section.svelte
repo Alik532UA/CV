@@ -59,7 +59,7 @@
 
     .section-title {
         font-size: 2.5rem;
-        font-weight: 800;
+        font-weight: 600;
         position: relative;
         display: inline-block;
         color: var(--text-primary);

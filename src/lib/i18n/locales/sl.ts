@@ -19,7 +19,7 @@ export const sl: Translations = {
         description: "Automation QA Engineer in AI integrator. Gradim skalabilne testne okvire, ustvarjam spletne aplikacije in igre ter integriram AI sisteme (LLM, STT, TTS, avtonomni agenti).",
         contactMe: "Stopite v stik",
         downloadCV: "Prenesi CV",
-        emailCopied: "E-pošta kopirana!",
+        emailCopied: "E-pošta kopirana",
         openMailClient: "Odpri e-poštnega odjemalca"
     },
     about: {
@@ -168,7 +168,7 @@ export const sl: Translations = {
             },
             cv3d: {
                 title: "3D CV Experience",
-                description: "Interaktivna 3D CV igra, zgrajena od ničle v Godotu 4. Raziščite svet, sodelujte z objekti in odkrijte easter egge!",
+                description: "Interaktivna 3D CV igra, zgrajena od ničle v Godotu 4. Raziščite svet, sodelujte z objekti in odkrijte easter egge",
                 button: "Zaženi 3D CV",
                 tech: "Godot Engine, GDScript, 3D grafika"
             },

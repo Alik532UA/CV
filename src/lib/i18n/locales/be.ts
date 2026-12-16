@@ -19,7 +19,7 @@ export const be: Translations = {
         description: "Automation QA Engineer і AI-інтэгратар. Я будую маштабаваныя тэставыя фрэймворкі, ствараю вэб-дадаткі і гульні, а таксама інтэгрую сістэмы ШІ (LLM, STT, TTS, аўтаномныя агенты).",
         contactMe: "Звязацца са мной",
         downloadCV: "Спампаваць CV",
-        emailCopied: "Email скапіяваны!",
+        emailCopied: "Email скапіяваны",
         openMailClient: "Адкрыць паштовы кліент"
     },
     about: {
@@ -168,7 +168,7 @@ export const be: Translations = {
             },
             cv3d: {
                 title: "3D CV Experience",
-                description: "Інтэрактыўная 3D-гульня-рэзюмэ, створаная з нуля на Godot 4. Даследуйце свет, узаемадзейнічайце з аб'ектамі і знаходзьце пасхалкі!",
+                description: "Інтэрактыўная 3D-гульня-рэзюмэ, створаная з нуля на Godot 4. Даследуйце свет, узаемадзейнічайце з аб'ектамі і знаходзьце пасхалкі",
                 button: "Запусціць 3D CV",
                 tech: "Godot Engine, GDScript, 3D-графіка"
             },

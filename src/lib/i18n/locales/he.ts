@@ -22,7 +22,7 @@ export const he: Translations = {
         description: "מהנדס Automation QA ומשלב AI. אני בונה מסגרות בדיקה ניתנות להרחבה, יוצר אפליקציות web ומשחקים, ומשלב מערכות AI (LLM, STT, TTS, סוכנים אוטונומיים).",
         contactMe: "צור קשר",
         downloadCV: "הורד קורות חיים",
-        emailCopied: "האימייל הועתק!",
+        emailCopied: "האימייל הועתק",
         openMailClient: "פתח לקוח דוא\"ל"
     },
     about: {
@@ -171,7 +171,7 @@ export const he: Translations = {
             },
             cv3d: {
                 title: "3D CV Experience",
-                description: "משחק קורות חיים תלת-ממדי אינטראקטיבי שנבנה מאפס ב-Godot 4. חקור את העולם, קיים אינטראקציה עם אובייקטים וגלה ביצי פסחא!",
+                description: "משחק קורות חיים תלת-ממדי אינטראקטיבי שנבנה מאפס ב-Godot 4. חקור את העולם, קיים אינטראקציה עם אובייקטים וגלה ביצי פסחא",
                 button: "הפעל 3D CV",
                 tech: "Godot Engine, GDScript, גרפיקת 3D"
             },

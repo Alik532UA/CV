@@ -166,7 +166,7 @@
         align-items: center;
         gap: 4px;
         font-size: 0.72rem;
-        font-weight: 700;
+        font-weight: 600;
         letter-spacing: 0.4px;
         font-family: inherit;
         background: var(--gradient);
@@ -219,9 +219,9 @@
     .ai-model-menu__title {
         padding: 4px 8px;
         font-size: 0.68rem;
-        font-weight: 700;
+        font-weight: 600;
         letter-spacing: 0.6px;
-        text-transform: uppercase;
+        text-transform: none;
         opacity: 0.6;
     }
 

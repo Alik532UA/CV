@@ -19,7 +19,7 @@ export const nl: Translations = {
         description: "Automation QA Engineer en AI-integrator. Ik bouw schaalbare testframeworks, maak webapps & games, en integreer AI-systemen (LLM's, STT, TTS, autonome agenten).",
         contactMe: "Neem Contact Op",
         downloadCV: "Download CV",
-        emailCopied: "E-mail gekopieerd!",
+        emailCopied: "E-mail gekopieerd",
         openMailClient: "Mailclient Openen"
     },
     about: {
@@ -168,7 +168,7 @@ export const nl: Translations = {
             },
             cv3d: {
                 title: "3D CV Experience",
-                description: "Interactief 3D-cv-spel, volledig van de grond af gebouwd in Godot 4. Verken de wereld, interageer met objecten en ontdek easter eggs!",
+                description: "Interactief 3D-cv-spel, volledig van de grond af gebouwd in Godot 4. Verken de wereld, interageer met objecten en ontdek easter eggs",
                 button: "Start 3D CV",
                 tech: "Godot Engine, GDScript, 3D-graphics"
             },

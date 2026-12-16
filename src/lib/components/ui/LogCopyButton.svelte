@@ -233,7 +233,7 @@
 		border-color: #1b5e20;
 	}
 	.count {
-		font-weight: bold;
+		font-weight: 600;
 		font-size: 11px;
 		font-family: monospace;
 		line-height: 1;

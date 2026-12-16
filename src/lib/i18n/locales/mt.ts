@@ -19,7 +19,7 @@ export const mt: Translations = {
         description: "Inġinier Automation QA u Integratur tal-AI. Nibni oqfsa tal-ittestjar skalabbli, noħloq applikazzjonijiet web u logħob, u nintegra sistemi tal-AI (LLM, STT, TTS, aġenti awtonomi).",
         contactMe: "Ikkuntattjani",
         downloadCV: "Niżżel is-CV",
-        emailCopied: "L-email ġie kkupjat!",
+        emailCopied: "L-email ġie kkupjat",
         openMailClient: "Iftaħ il-Klijent tal-Email"
     },
     about: {
@@ -168,7 +168,7 @@ export const mt: Translations = {
             },
             cv3d: {
                 title: "3D CV Experience",
-                description: "Logħba tas-CV 3D interattiva, mibnija mix-xejn f'Godot 4. Esplora d-dinja, interaġixxi mal-oġġetti, u sib l-easter eggs!",
+                description: "Logħba tas-CV 3D interattiva, mibnija mix-xejn f'Godot 4. Esplora d-dinja, interaġixxi mal-oġġetti, u sib l-easter eggs",
                 button: "Nedi s-CV 3D",
                 tech: "Godot Engine, GDScript, Grafika 3D"
             },

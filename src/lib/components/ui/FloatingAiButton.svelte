@@ -11,7 +11,7 @@
     data-testid="ai-matcher-open-btn"
     title="AI Job Matcher ({aiChat.activeEntry.model})"
 >
-    <span class="pulse-glow"></span>
+    
     <span class="icon-wrapper">
         <Sparkles size={22} class="sparkle-icon" />
     </span>
@@ -51,22 +51,7 @@
         transform: translateY(0) scale(0.98);
     }
 
-    .pulse-glow {
-        position: absolute;
-        top: -50%;
-        left: -50%;
-        width: 200%;
-        height: 200%;
-        background: radial-gradient(circle, rgba(255, 255, 255, 0.3) 0%, transparent 70%);
-        opacity: 0;
-        transition: opacity 0.3s ease;
-        pointer-events: none;
-    }
 
-    .floating-ai-btn:hover .pulse-glow {
-        opacity: 1;
-        animation: rotateGlow 3s linear infinite;
-    }
 
     .icon-wrapper {
         display: flex;

@@ -34,7 +34,7 @@
 
     .date {
         color: var(--accent-primary);
-        font-weight: 700;
+        font-weight: 600;
         font-size: 0.9rem;
         display: block;
         margin-bottom: 5px;

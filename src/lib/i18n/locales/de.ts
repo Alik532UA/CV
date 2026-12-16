@@ -19,7 +19,7 @@ export const de: Translations = {
         description: "Automation QA Engineer und KI-Integrator. Ich entwickle skalierbare Testframeworks, erstelle Webanwendungen & Spiele und integriere KI-Systeme (LLMs, STT, TTS, autonome Agenten).",
         contactMe: "Kontakt Aufnehmen",
         downloadCV: "Lebenslauf Herunterladen",
-        emailCopied: "E-Mail kopiert!",
+        emailCopied: "E-Mail kopiert",
         openMailClient: "E-Mail-Programm öffnen"
     },
     about: {
@@ -168,7 +168,7 @@ export const de: Translations = {
             },
             cv3d: {
                 title: "3D CV Experience",
-                description: "Interaktives 3D-Lebenslauf-Spiel, von Grund auf in Godot 4 entwickelt. Erkunde die Welt, interagiere mit Objekten und entdecke Easter Eggs!",
+                description: "Interaktives 3D-Lebenslauf-Spiel, von Grund auf in Godot 4 entwickelt. Erkunde die Welt, interagiere mit Objekten und entdecke Easter Eggs",
                 button: "3D-Lebenslauf Starten",
                 tech: "Godot Engine, GDScript, 3D-Grafik"
             },

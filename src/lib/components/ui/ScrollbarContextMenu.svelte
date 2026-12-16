@@ -201,8 +201,8 @@
     .scrollbar-menu__title {
         padding: 2px 10px 8px;
         font-size: 0.68rem;
-        font-weight: 700;
-        text-transform: uppercase;
+        font-weight: 600;
+        text-transform: none;
         letter-spacing: 0.05em;
         color: var(--text-secondary);
     }

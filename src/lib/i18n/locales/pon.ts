@@ -26,7 +26,7 @@ export const pon: Translations = {
         description: "Automation QA Engineer oh AI Integrator. I kin wia test framework kan me kak keklapala, wia web app oh game kan, oh kapatapene AI system kan (LLM, STT, TTS, agent kan me sohte tekiedi).",
         contactMe: "Kolokol Ie",
         downloadCV: "Download CV",
-        emailCopied: "Email pekederdier!",
+        emailCopied: "Email pekederdier",
         openMailClient: "Ritingada Mail Client"
     },
     about: {
@@ -175,7 +175,7 @@ export const pon: Translations = {
             },
             cv3d: {
                 title: "3D CV Experience",
-                description: "3D resume game me interactive, wiawihda sang tapiada nan Godot 4. Rapahki sampah, kapatapene dipwisou kan, oh diarada easter egg kan!",
+                description: "3D resume game me interactive, wiawihda sang tapiada nan Godot 4. Rapahki sampah, kapatapene dipwisou kan, oh diarada easter egg kan",
                 button: "Tapihada 3D CV",
                 tech: "Godot Engine, GDScript, 3D Graphics"
             },

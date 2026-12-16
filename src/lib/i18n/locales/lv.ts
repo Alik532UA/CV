@@ -19,7 +19,7 @@ export const lv: Translations = {
         description: "Automation QA inženieris un AI integrētājs. Es veidoju mērogojamus testēšanas ietvarus, izstrādāju tīmekļa lietotnes un spēles, kā arī integrēju AI sistēmas (LLM, STT, TTS, autonomus aģentus).",
         contactMe: "Sazināties ar Mani",
         downloadCV: "Lejupielādēt CV",
-        emailCopied: "E-pasts nokopēts!",
+        emailCopied: "E-pasts nokopēts",
         openMailClient: "Atvērt E-pasta Klientu"
     },
     about: {
@@ -168,7 +168,7 @@ export const lv: Translations = {
             },
             cv3d: {
                 title: "3D CV Experience",
-                description: "Interaktīva 3D CV spēle, veidota no nulles ar Godot 4. Izpēti pasauli, mijiedarbojies ar objektiem un atrodi lieldienu olas!",
+                description: "Interaktīva 3D CV spēle, veidota no nulles ar Godot 4. Izpēti pasauli, mijiedarbojies ar objektiem un atrodi lieldienu olas",
                 button: "Palaist 3D CV",
                 tech: "Godot Engine, GDScript, 3D grafika"
             },

@@ -19,7 +19,7 @@ export const ro: Translations = {
         description: "Automation QA Engineer și Integrator AI. Construiesc framework-uri de testare scalabile, creez aplicații web și jocuri și integrez sisteme AI (LLM, STT, TTS, agenți autonomi).",
         contactMe: "Ia legătura",
         downloadCV: "Descarcă CV",
-        emailCopied: "E-mail copiat!",
+        emailCopied: "E-mail copiat",
         openMailClient: "Deschide clientul de e-mail"
     },
     about: {
@@ -168,7 +168,7 @@ export const ro: Translations = {
             },
             cv3d: {
                 title: "3D CV Experience",
-                description: "Joc-CV 3D interactiv construit de la zero în Godot 4. Explorează lumea, interacționează cu obiecte și descoperă easter eggs!",
+                description: "Joc-CV 3D interactiv construit de la zero în Godot 4. Explorează lumea, interacționează cu obiecte și descoperă easter eggs",
                 button: "Lansează 3D CV",
                 tech: "Godot Engine, GDScript, Grafică 3D"
             },

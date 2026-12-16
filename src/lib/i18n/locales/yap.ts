@@ -26,7 +26,7 @@ export const yap: Translations = {
         description: "Automation QA Engineer nge AI Integrator. Gu be maruwel u test framework nib ma'ay ni ngan gel, ngan rin'e web app nge game, nge ngan integrate AI system (LLM, STT, TTS, agent kan ni yad rayog e maruwel u yad).",
         contactMe: "Non Ngog",
         downloadCV: "Download CV",
-        emailCopied: "Email e ni copy!",
+        emailCopied: "Email e ni copy",
         openMailClient: "Ligeg e Mail Client"
     },
     about: {
@@ -175,7 +175,7 @@ export const yap: Translations = {
             },
             cv3d: {
                 title: "3D CV Experience",
-                description: "3D resume game nib interactive, ni yoloy nu tabolngin u Godot 4. Gay e fayleng, integrate object kan, nge fil easter egg kan!",
+                description: "3D resume game nib interactive, ni yoloy nu tabolngin u Godot 4. Gay e fayleng, integrate object kan, nge fil easter egg kan",
                 button: "Tabolngin e 3D CV",
                 tech: "Godot Engine, GDScript, 3D Graphics"
             },

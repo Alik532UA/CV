@@ -19,7 +19,7 @@ export const tr: Translations = {
         description: "Automation QA Mühendisi ve AI Entegratörü. Ölçeklenebilir test çerçeveleri kuruyorum, web uygulamaları ve oyunlar geliştiriyorum, AI sistemlerini (LLM, STT, TTS, otonom ajanlar) entegre ediyorum.",
         contactMe: "Benimle İletişime Geçin",
         downloadCV: "CV'yi İndir",
-        emailCopied: "E-posta kopyalandı!",
+        emailCopied: "E-posta kopyalandı",
         openMailClient: "E-posta İstemcisini Aç"
     },
     about: {
@@ -168,7 +168,7 @@ export const tr: Translations = {
             },
             cv3d: {
                 title: "3D CV Experience",
-                description: "Godot 4'te sıfırdan oluşturulmuş interaktif 3D özgeçmiş oyunu. Dünyayı keşfedin, nesnelerle etkileşime girin ve paskalya yumurtaları bulun!",
+                description: "Godot 4'te sıfırdan oluşturulmuş interaktif 3D özgeçmiş oyunu. Dünyayı keşfedin, nesnelerle etkileşime girin ve paskalya yumurtaları bulun",
                 button: "3D CV'yi Başlat",
                 tech: "Godot Engine, GDScript, 3D Grafik"
             },

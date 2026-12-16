@@ -19,7 +19,7 @@ export const is: Translations = {
         description: "Automation QA verkfræðingur og AI samþættir. Ég byggi stigstærðanleg prófunarkerfi, útbý vefforrit og leiki, og samþætti AI kerfi (LLM, STT, TTS, sjálfstæða umboðsmenn).",
         contactMe: "Hafðu samband",
         downloadCV: "Sækja ferilskrá",
-        emailCopied: "Tölvupóstur afritaður!",
+        emailCopied: "Tölvupóstur afritaður",
         openMailClient: "Opna tölvupóstforrit"
     },
     about: {
@@ -168,7 +168,7 @@ export const is: Translations = {
             },
             cv3d: {
                 title: "3D CV Experience",
-                description: "Gagnvirkur 3D ferilskrárleikur byggður frá grunni í Godot 4. Kannaðu heiminn, hafðu samskipti við hluti og finndu páskaegg!",
+                description: "Gagnvirkur 3D ferilskrárleikur byggður frá grunni í Godot 4. Kannaðu heiminn, hafðu samskipti við hluti og finndu páskaegg",
                 button: "Ræsa 3D CV",
                 tech: "Godot Engine, GDScript, 3D grafík"
             },
