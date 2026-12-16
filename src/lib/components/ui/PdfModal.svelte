@@ -1,6 +1,7 @@
 <script lang="ts">
     import BaseModal from "./BaseModal.svelte";
-    import { resolve } from "$app/paths";
+    import { asset } from "$app/paths";
+    const staticFile = (path: string) => asset(path as Parameters<typeof asset>[0]);
     import { FileText, FileCode, Sparkles } from "@lucide/svelte";
     import { t } from "#lib/controllers/I18nState.svelte.ts";
     import { fill } from "#lib/i18n/fill.ts";
@@ -66,7 +67,7 @@
                 >
                     <div class="pdf-preview">
                         <img
-                            src="{resolve('')}/pdf-preview/{file.image}"
+                            src={staticFile(`pdf-preview/${file.image}`)}
                             alt={fill(t.pdf_modal.previewAlt, { variant: t.pdf_modal[file.id] })}
                             loading="lazy"
                             decoding="async"

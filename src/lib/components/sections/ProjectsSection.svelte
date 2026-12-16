@@ -1,6 +1,7 @@
 <script lang="ts">
     import { ExternalLink, Code, Sparkles, Filter } from "@lucide/svelte";
-    import { resolve } from "$app/paths";
+    import { asset } from "$app/paths";
+    const staticFile = (path: string) => asset(path as Parameters<typeof asset>[0]);
     import Section from "../ui/Section.svelte";
     import { language, t } from "#lib/controllers/I18nState.svelte.ts";
     import { siblingUrl, type SiblingId } from "#lib/siblings.ts";
@@ -142,7 +143,7 @@
 
                 <div class="project-img">
                     <img
-                        src="{resolve('')}/images/{project.image}"
+                        src={staticFile(`images/${project.image}`)}
                         alt={project.title}
                         loading="lazy"
                         decoding="async"

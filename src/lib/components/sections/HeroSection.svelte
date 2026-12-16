@@ -1,6 +1,6 @@
 <script lang="ts">
     import { MapPin, Mail, FileText } from "@lucide/svelte";
-    import { resolve } from "$app/paths";
+    import { asset } from "$app/paths";
     import { t } from "#lib/controllers/I18nState.svelte.ts";
     import { EMAIL, CONTACTS } from "#lib/config/contacts.ts";
     import { handleEmailCopy } from "#lib/utils/emailCopy.ts";
@@ -126,7 +126,7 @@
         <div class="about-side">
             <div class="profile-card glass card">
                 <img
-                    src="{resolve('')}/images/profile.jpg"
+                    src={asset('images/profile.jpg')}
                     alt={t.ui.profilePhoto}
                     class="profile-img"
                     fetchpriority="high"
