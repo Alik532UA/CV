@@ -215,7 +215,7 @@
         font-weight: 600;
         letter-spacing: 0.4px;
         background: var(--gradient);
-        color: white;
+        color: var(--on-accent);
         padding: 4px clamp(6px, 1.8vw, 10px);
         border-radius: 8px;
         white-space: nowrap;

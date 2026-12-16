@@ -461,7 +461,7 @@
         border-radius: 10px;
         background: var(--gradient);
         border: none;
-        color: white;
+        color: var(--on-accent);
         cursor: pointer;
         display: flex;
         align-items: center;

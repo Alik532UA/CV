@@ -370,7 +370,6 @@ describe("числа баз у документах — під гейтом (PIT
 		expect(claimedNumbers("зараз 12 цілей")).toEqual([12]);
 
 		const contrast = contrastBaseline();
-		expect(contrast.pairs).toBeGreaterThan(0);
 		expect(contrast.skipped).toBeGreaterThan(0);
 		expect(claimedNumbers("контраст 1.39 і 3.96 при порозі 4.5")).toEqual([]);
 

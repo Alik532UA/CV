@@ -170,7 +170,7 @@
         letter-spacing: 0.4px;
         font-family: inherit;
         background: var(--gradient);
-        color: white;
+        color: var(--on-accent);
         padding: 4px 8px 4px 10px;
         border: none;
         border-radius: 20px;

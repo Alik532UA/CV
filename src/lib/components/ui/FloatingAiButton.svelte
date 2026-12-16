@@ -30,7 +30,7 @@
         padding: 12px 18px;
         border-radius: 50px;
         background: var(--gradient);
-        color: white;
+        color: var(--on-accent);
         border: 1px solid rgba(255, 255, 255, 0.2);
         box-shadow: 0 8px 24px rgba(var(--accent-primary-rgb), 0.4);
         cursor: pointer;

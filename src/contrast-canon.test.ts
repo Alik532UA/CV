@@ -333,11 +333,6 @@ const AA = 4.5;
  * показує нуль і не бреше, вона просто про інше.
  */
 const KNOWN: Record<string, number> = {
-	"src/app.css :: .btn-primary [dark]": 1.39,
-	"src/lib/components/ui/AiMatchModal.svelte :: .send-btn [dark]": 1.39,
-	"src/lib/components/ui/AiModelPicker.svelte :: .ai-badge-btn [dark]": 1.39,
-	"src/lib/components/ui/FloatingAiButton.svelte :: .floating-ai-btn [dark]": 1.39,
-	"src/lib/components/ui/PdfModal.svelte :: .ai-badge [dark]": 1.39,
 };
 
 /**
