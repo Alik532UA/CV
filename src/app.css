@@ -321,10 +321,20 @@ html.theme-shifting *:not(canvas) {
     }
 }
 
+/* Скло «наростає» після появи, а не вмикається одразу. Задано лише початок:
+   кінцем анімації є власний blur елемента, яким би він не був. Ті самі
+   тривалість і крива, що в DigitalWorkshop. */
+@keyframes blur-in {
+    from {
+        backdrop-filter: blur(0);
+    }
+}
+
 .glass {
     background: var(--card-bg);
     backdrop-filter: var(--glass-blur);
     border: 1px solid var(--border-color);
+    animation: blur-in 5s cubic-bezier(0.2, 0.8, 0.2, 1) 0.5s backwards;
 }
 
 .glow-text {
