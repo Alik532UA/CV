@@ -220,7 +220,6 @@
         grid-column: 1 / -1;
         background: var(--card-bg);
         backdrop-filter: var(--glass-blur);
-        -webkit-backdrop-filter: var(--glass-blur);
         border: 1px solid var(--border-color);
         border-radius: 12px;
         padding: 18px 22px;

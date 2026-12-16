@@ -166,7 +166,6 @@
 		border-radius: 14px;
 		background: var(--toast-bg, rgba(18, 18, 18, 0.88));
 		backdrop-filter: blur(16px);
-		-webkit-backdrop-filter: blur(16px);
 		border: 1px solid var(--border-color);
 		box-shadow: 0 12px 40px rgba(0, 0, 0, 0.25), 0 0 20px rgba(var(--accent-primary-rgb), 0.1);
 		min-width: 300px;

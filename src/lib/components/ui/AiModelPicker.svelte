@@ -212,7 +212,6 @@
         border: 1px solid var(--border-color);
         box-shadow: var(--panel-shadow);
         backdrop-filter: var(--glass-blur);
-        -webkit-backdrop-filter: var(--glass-blur);
         text-align: start;
     }
 

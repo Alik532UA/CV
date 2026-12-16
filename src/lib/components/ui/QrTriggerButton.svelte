@@ -70,6 +70,5 @@
 		border: 1px solid rgba(255, 255, 255, 0.35);
 		background: rgba(255, 255, 255, 0.16);
 		backdrop-filter: blur(6px);
-		-webkit-backdrop-filter: blur(6px);
 	}
 </style>
