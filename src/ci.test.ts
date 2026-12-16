@@ -598,7 +598,7 @@ const ACTION_RUNTIME: Record<string, string> = {
 	// Заміряно 2026-09-17 тією самою командою, яку радить повідомлення нижче:
 	// `gh api repos/actions/github-script/contents/action.yml?ref=v8` → node24.
 	// Звірено й із v9 — там теж node24, тобто підйом мажора рантайму не змінить.
-	'actions/github-script@v8': 'node24'
+	'actions/github-script@v9': 'node24'
 };
 
 describe('рантайм дій CI звіряється при підйомі (CI-ACTION-RUNTIME)', () => {
