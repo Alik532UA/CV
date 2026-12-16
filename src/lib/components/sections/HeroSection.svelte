@@ -120,7 +120,6 @@
                     {t.about.location}
                 </p>
                 <p class="bio-text">{t.about.content}</p>
-                <p class="bio-handles">Alik Zapolnov · alikcv.pp.ua · @alik532ua · Alik IT · Odesa, Ukraine</p>
             </div>
         </div>
 
@@ -210,7 +209,6 @@
         overflow-wrap: anywhere;
     }
 
-    .bio-handles { margin: 12px 0 0; font-size: 0.9rem; line-height: 1.5; color: var(--text-secondary); overflow-wrap: anywhere; }
 
     /* A direct child of .about-grid rather than of the text column, so it runs
        the full width instead of stopping short of the photo. Needs the gap
