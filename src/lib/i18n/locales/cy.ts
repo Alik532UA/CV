@@ -299,6 +299,7 @@ export const cy: Translations = {
         errorRateLimitMinute: "Gormod o geisiadau yn olynol. Rhowch gynnig arall arni ymhen munud.",
         errorRateLimitDay: "Cyrhaeddwyd y terfyn ceisiadau dyddiol. Rhowch gynnig arall arni yfory.",
         errorUnavailable: "Nid oes model ar gael ar hyn o bryd. Rhowch gynnig arall arni ymhen ychydig funudau, neu dewiswch fodel arall ar y bathodyn uchod.",
+        errorJobUnreadable: "Doedd dim modd darllen y dudalen. Gludwch destun yr hysbyseb swydd.",
         errorGeneric: "Rhoddodd y gwasanaeth DA ateb annisgwyl ({status}). Rhowch gynnig arall arni."
     }
 };

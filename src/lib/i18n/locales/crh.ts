@@ -301,6 +301,7 @@ export const crh: Translations = {
         errorRateLimitMinute: "Sıra ile pek çoq soraş. Bir daqqadan soñ kene deñeñiz.",
         errorRateLimitDay: "Künlük soraş sıñırı toldı. Yarın kene deñeñiz.",
         errorUnavailable: "Şu anda iç bir model mevcut degil. Birqaç daqqadan soñ deñeñiz yaki yuqarıdaki bejdte başqa model saylañız.",
+        errorJobUnreadable: "Saifeni oqup olmadı. İş ilânınıñ metnini yapıştırıñız.",
         errorGeneric: "AI hızmeti beklenmegen cevap qaytardı ({status}). Kene deñeñiz."
     }
 };

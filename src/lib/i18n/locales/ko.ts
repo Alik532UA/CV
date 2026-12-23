@@ -299,6 +299,7 @@ export const ko: Translations = {
         errorRateLimitMinute: "연속된 요청이 너무 많습니다. 1분 뒤에 다시 시도하세요.",
         errorRateLimitDay: "오늘의 요청 한도에 도달했습니다. 내일 다시 시도하세요.",
         errorUnavailable: "지금은 사용할 수 있는 모델이 없습니다. 몇 분 뒤에 다시 시도하거나 위 배지에서 다른 모델을 선택하세요.",
+        errorJobUnreadable: "페이지를 읽을 수 없습니다. 채용 공고 내용을 붙여 넣으세요.",
         errorGeneric: "AI 서비스가 예상치 못한 응답을 반환했습니다({status}). 다시 시도하세요."
     }
 };

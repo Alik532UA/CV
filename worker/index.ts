@@ -34,7 +34,8 @@ import {
 	buildMessages,
 	buildSystemPrompt,
 	isFirstAnalysis,
-	replyLanguageName
+	replyLanguageName,
+	trimHistory
 } from "../src/lib/services/aiPrompt";
 import {
 	buildBindingInput,
@@ -45,6 +46,10 @@ import {
 	type AiPromptMessage
 } from "../src/lib/services/aiWire";
 import { classifyBindingError } from "../src/lib/services/aiChain";
+import { asLink, readJobPage } from "./jobPage";
+import { checkRateLimit, type RateLimiterNamespace } from "./rateLimit";
+
+export { RateLimiter } from "./rateLimit";
 
 interface Env {
 	GEMINI_API_KEY?: string;
@@ -59,13 +64,18 @@ interface Env {
 	RATE_PER_MINUTE?: string;
 	RATE_PER_DAY?: string;
 	DAILY_TOTAL?: string;
+	/** Durable Object з лічильниками (`rateLimit.ts`). */
+	RATE_LIMITER?: RateLimiterNamespace;
+	/**
+	 * `1` — пускати сторінки з localhost. Лише для `npm run worker:dev`: поза
+	 * браузером `Origin` пише хто завгодно, а localhost — перше, що спробують.
+	 */
+	ALLOW_LOCALHOST?: string;
 }
 
 const DEFAULT_ORIGINS = [
 	"https://alikcv.pp.ua",
-	"https://alik532ua.github.io",
-	"http://localhost:5173",
-	"http://localhost:4173"
+	"https://alik532ua.github.io"
 ];
 
 /** Скільки моделей максимум пробуємо в межах одного запиту. */
@@ -74,12 +84,10 @@ const MAX_ATTEMPTS = 4;
 const PROVIDER_TIMEOUT_MS = 40_000;
 /** Після цього часу нових спроб не починаємо — краще помилка, ніж вічне колесо. */
 const TOTAL_DEADLINE_MS = 90_000;
-const URL_FETCH_TIMEOUT_MS = 8_000;
 
 const MAX_INPUT_CHARS = 20_000;
 const MAX_HISTORY_MESSAGES = 20;
 const MAX_HISTORY_CHARS = 24_000;
-const MAX_URL_TEXT_CHARS = 8_000;
 
 /**
  * Cooldown-и живуть у пам'яті ізоляту. Для трафіку портфоліо це фактично один
@@ -91,23 +99,14 @@ const MAX_URL_TEXT_CHARS = 8_000;
  */
 const cooldowns: CooldownMap = {};
 
-interface RateBucket {
-	minuteReset: number;
-	minuteCount: number;
-	dayReset: number;
-	dayCount: number;
-}
-const rateByIp = new Map<string, RateBucket>();
-let globalDayReset = 0;
-let globalDayCount = 0;
-
 export default {
 	async fetch(request: Request, env: Env): Promise<Response> {
 		const origin = request.headers.get("Origin");
 		const allowed = allowedOrigins(env);
+		const allowLocalhost = env.ALLOW_LOCALHOST === "1";
 
 		if (request.method === "OPTIONS") {
-			return isAllowedOrigin(origin, allowed)
+			return isAllowedOrigin(origin, allowed, allowLocalhost)
 				? new Response(null, { status: 204, headers: corsHeaders(origin) })
 				: new Response(null, { status: 403 });
 		}
@@ -132,7 +131,7 @@ export default {
 			//
 			// Origin-gated, бо це службова інформація про наш акаунт, хоч і не
 			// секретна: жодного ключа у відповіді немає, тільно назви моделей.
-			if (!isAllowedOrigin(origin, allowed)) {
+			if (!isAllowedOrigin(origin, allowed, allowLocalhost)) {
 				return json({ ok: false, error: "Origin not allowed" }, 403);
 			}
 			return json(await listProviderModels(env), 200, corsHeaders(origin));
@@ -142,7 +141,7 @@ export default {
 			return json({ ok: false, error: "Method not allowed" }, 405, corsHeaders(origin));
 		}
 
-		if (!isAllowedOrigin(origin, allowed)) {
+		if (!isAllowedOrigin(origin, allowed, allowLocalhost)) {
 			// Без CORS-заголовків: чужий сайт не має використовувати проксі як
 			// безкоштовний AI від імені цього домену.
 			console.warn(`[proxy] blocked origin: ${origin ?? "(none)"}`);
@@ -150,7 +149,11 @@ export default {
 		}
 
 		const ip = request.headers.get("CF-Connecting-IP") ?? "unknown";
-		const limit = checkRateLimit(ip, env, Date.now());
+		const limit = await checkRateLimit(env.RATE_LIMITER, ip, {
+			perMinute: numberFrom(env.RATE_PER_MINUTE, 6),
+			perDay: numberFrom(env.RATE_PER_DAY, 40),
+			total: numberFrom(env.DAILY_TOTAL, 300)
+		});
 		if (!limit.ok) {
 			console.warn(`[proxy] rate limit (${limit.scope}) for ${ip}`);
 			// `scope` їде на клієнт, бо «спробуйте за хвилину» і «спробуйте
@@ -196,10 +199,15 @@ async function handleMatch(
 	const startedAt = Date.now();
 	const firstAnalysis = isFirstAnalysis(req.history);
 
-	const input =
-		firstAnalysis && /^https?:\/\//i.test(req.input)
-			? await fetchJobTextFromUrl(req.input)
-			: req.input;
+	const link = firstAnalysis ? asLink(req.input) : null;
+	const input = link ? await readJobPage(link) : req.input;
+	if (input === null) {
+		return json(
+			{ ok: false, error: "job page could not be read", code: "job-unreadable" },
+			422,
+			corsHeaders(origin)
+		);
+	}
 
 	const system = buildSystemPrompt(req.replyLanguage);
 	const messages = buildMessages(input, req.history);
@@ -545,7 +553,7 @@ function parseBody(body: unknown): MatchRequest | { error: string } {
 	let history: AiPromptMessage[] = [];
 	if (raw.history !== undefined) {
 		if (!Array.isArray(raw.history)) return { error: "history must be an array" };
-		history = raw.history
+		const valid = raw.history
 			.filter(
 				(m): m is AiPromptMessage =>
 					Boolean(m) &&
@@ -554,14 +562,8 @@ function parseBody(body: unknown): MatchRequest | { error: string } {
 					["user", "model"].includes((m as AiPromptMessage).role) &&
 					typeof (m as AiPromptMessage).content === "string"
 			)
-			.slice(-MAX_HISTORY_MESSAGES)
 			.map((m) => ({ role: m.role, content: m.content }));
-
-		let total = 0;
-		history = history.filter((m) => {
-			total += m.content.length;
-			return total <= MAX_HISTORY_CHARS;
-		});
+		history = trimHistory(valid, MAX_HISTORY_MESSAGES, MAX_HISTORY_CHARS);
 	}
 
 	if (!input && history.length === 0) return { error: "Input text or URL is required." };
@@ -580,111 +582,6 @@ function parseBody(body: unknown): MatchRequest | { error: string } {
 	return { input, history, pinnedId, replyLanguage };
 }
 
-/**
- * Дістає текст вакансії за посиланням. Не вийшло — віддаємо саме посилання:
- * модель хоча б скаже, що не бачить опису, замість того, щоб аналізувати HTML
- * сторінки-заглушки.
- */
-async function fetchJobTextFromUrl(urlStr: string): Promise<string> {
-	try {
-		const res = await fetch(new URL(urlStr).toString(), {
-			headers: {
-				"User-Agent":
-					"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
-				Accept: "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8"
-			},
-			signal: AbortSignal.timeout(URL_FETCH_TIMEOUT_MS)
-		});
-		if (!res.ok) return urlStr;
-
-		const text = (await res.text())
-			.replace(/<script\b[^<]*>([\s\S]*?)<\/script>/gi, "")
-			.replace(/<style\b[^<]*>([\s\S]*?)<\/style>/gi, "")
-			.replace(/<[^>]+>/g, " ")
-			.replace(/\s+/g, " ")
-			.trim();
-
-		return text.length > 100 ? text.slice(0, MAX_URL_TEXT_CHARS) : urlStr;
-	} catch {
-		return urlStr;
-	}
-}
-
-interface RateVerdict {
-	ok: boolean;
-	scope?: "minute" | "day" | "global";
-	message?: string;
-	retryAfterSeconds?: number;
-}
-
-/**
- * Проксі приховує ключ, але сам відкритий для всіх — без лімітів квоту вичерпає
- * будь-хто, і ми повернемося до того, з чого починали.
- */
-function checkRateLimit(ip: string, env: Env, now: number): RateVerdict {
-	const perMinute = numberFrom(env.RATE_PER_MINUTE, 6);
-	const perDay = numberFrom(env.RATE_PER_DAY, 40);
-	const globalPerDay = numberFrom(env.DAILY_TOTAL, 300);
-
-	if (now > globalDayReset) {
-		globalDayReset = now + 86_400_000;
-		globalDayCount = 0;
-	}
-	if (globalDayCount >= globalPerDay) {
-		return {
-			ok: false,
-			scope: "global",
-			message: "global daily quota spent",
-			retryAfterSeconds: Math.ceil((globalDayReset - now) / 1000)
-		};
-	}
-
-	let bucket = rateByIp.get(ip);
-	if (!bucket) {
-		bucket = { minuteReset: now + 60_000, minuteCount: 0, dayReset: now + 86_400_000, dayCount: 0 };
-		rateByIp.set(ip, bucket);
-	}
-	if (now > bucket.minuteReset) {
-		bucket.minuteReset = now + 60_000;
-		bucket.minuteCount = 0;
-	}
-	if (now > bucket.dayReset) {
-		bucket.dayReset = now + 86_400_000;
-		bucket.dayCount = 0;
-	}
-
-	if (bucket.minuteCount >= perMinute) {
-		return {
-			ok: false,
-			scope: "minute",
-			message: "per-minute quota spent",
-			retryAfterSeconds: Math.ceil((bucket.minuteReset - now) / 1000)
-		};
-	}
-	if (bucket.dayCount >= perDay) {
-		return {
-			ok: false,
-			scope: "day",
-			message: "per-IP daily quota spent",
-			retryAfterSeconds: Math.ceil((bucket.dayReset - now) / 1000)
-		};
-	}
-
-	bucket.minuteCount++;
-	bucket.dayCount++;
-	globalDayCount++;
-
-	// Мапа не має рости безкінечно: ізолят живе годинами, IP-адрес за цей час
-	// може бути багато.
-	if (rateByIp.size > 5_000) {
-		for (const [key, value] of rateByIp) {
-			if (now > value.dayReset) rateByIp.delete(key);
-		}
-	}
-
-	return { ok: true };
-}
-
 function numberFrom(value: string | undefined, fallback: number): number {
 	const parsed = Number(value);
 	return Number.isFinite(parsed) && parsed > 0 ? parsed : fallback;
@@ -698,17 +595,19 @@ function allowedOrigins(env: Env): string[] {
 	return configured.length > 0 ? configured : DEFAULT_ORIGINS;
 }
 
-function isAllowedOrigin(origin: string | null, allowed: string[]): boolean {
+function isAllowedOrigin(
+	origin: string | null,
+	allowed: string[],
+	allowLocalhost: boolean
+): boolean {
 	if (!origin) return false;
 	const normalized = origin.toLowerCase();
 	if (allowed.includes(normalized)) return true;
 
-	// Будь-який порт локальної машини. Список фіксованих портів тут не працює:
+	// Будь-який порт локальної машини — і лише коли це дозволено змінною. Список фіксованих портів тут не працює:
 	// vite бере наступний вільний (5173 → 5174 → …), а IDE-харнеси й Playwright
-	// підставляють свій. Origin `localhost` може прийти тільки зі сторінки, яку
-	// розробник сам відкрив у себе, тому дозволяти всі порти безпечно — на відміну
-	// від публічних доменів, які лишаються строгим списком.
-	return /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(normalized);
+	// підставляють свій.
+	return allowLocalhost && /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(normalized);
 }
 
 function corsHeaders(origin: string | null): Record<string, string> {

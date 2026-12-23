@@ -59,9 +59,9 @@ describe("an empty answer is a failure, not a result", () => {
 		await aiChat.sendMessage("Is he open to relocation?");
 
 		expect(aiChat.error).toBe(t.ai.emptyAnswer);
-		// The visitor's own message stays — only the fabricated answer is gone.
-		expect(aiChat.history.length).toBe(before + 1);
-		expect(aiChat.history.at(-1)?.role).toBe("user");
+		// The question goes back to the input box, so it must leave the history:
+		// kept in both places, a retry sent the model the same question twice.
+		expect(aiChat.history.length).toBe(before);
 	});
 });
 
@@ -157,6 +157,27 @@ describe("a failure is reported in the visitor's language", () => {
 		await aiChat.analyzeJob("job");
 
 		expect(aiChat.error).toBe(t.ai.errorUnavailable);
+	});
+
+	it("an unreadable job page asks for the text instead of a made-up score", async () => {
+		failWith(422, { error: "job page could not be read", code: "job-unreadable" });
+
+		await aiChat.analyzeJob("https://jobs.example/1");
+
+		expect(aiChat.error).toBe(t.ai.errorJobUnreadable);
+		expect(aiChat.matchResult).toBeNull();
+	});
+
+	it("a question that failed is asked once, not twice", async () => {
+		respond({ result: { matchPercentage: 80, keyStrengths: [], summary: "ok" }, rawText: "{}" });
+		await aiChat.analyzeJob("job");
+
+		failWith(502, { error: "down", code: "all-providers-failed" });
+		expect(await aiChat.sendMessage("Remote?")).toBe(false);
+
+		respond({ reply: "Yes." });
+		expect(await aiChat.sendMessage("Remote?")).toBe(true);
+		expect(aiChat.history.map((m) => m.content)).toEqual(["job", "{}", "Remote?", "Yes."]);
 	});
 
 	it("a proxy message never reaches the screen verbatim", async () => {

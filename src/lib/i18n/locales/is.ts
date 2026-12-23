@@ -299,6 +299,7 @@ export const is: Translations = {
         errorRateLimitMinute: "Of margar beiðnir í röð. Reyndu aftur eftir mínútu.",
         errorRateLimitDay: "Daglegu hámarki beiðna er náð. Reyndu aftur á morgun.",
         errorUnavailable: "Ekkert líkan er tiltækt núna. Reyndu aftur eftir nokkrar mínútur eða veldu annað líkan á merkinu að ofan.",
+        errorJobUnreadable: "Ekki tókst að lesa síðuna. Límdu inn texta atvinnuauglýsingarinnar.",
         errorGeneric: "Gervigreindarþjónustan skilaði óvæntu svari ({status}). Reyndu aftur."
     }
 };

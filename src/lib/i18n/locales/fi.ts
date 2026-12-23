@@ -299,6 +299,7 @@ export const fi: Translations = {
         errorRateLimitMinute: "Liian monta pyyntöä peräkkäin. Yritä uudelleen minuutin kuluttua.",
         errorRateLimitDay: "Päivittäinen pyyntöraja on täynnä. Yritä huomenna uudelleen.",
         errorUnavailable: "Yksikään malli ei ole juuri nyt käytettävissä. Yritä muutaman minuutin kuluttua tai valitse toinen malli yllä olevasta merkistä.",
+        errorJobUnreadable: "Sivua ei voitu lukea. Liitä työpaikkailmoituksen teksti.",
         errorGeneric: "Tekoälypalvelu palautti odottamattoman vastauksen ({status}). Yritä uudelleen."
     }
 };

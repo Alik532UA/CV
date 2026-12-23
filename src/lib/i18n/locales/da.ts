@@ -299,6 +299,7 @@ export const da: Translations = {
         errorRateLimitMinute: "For mange forespørgsler i træk. Prøv igen om et minut.",
         errorRateLimitDay: "Den daglige grænse for forespørgsler er nået. Prøv igen i morgen.",
         errorUnavailable: "Ingen model er tilgængelig lige nu. Prøv igen om et par minutter, eller vælg en anden model på mærket ovenfor.",
+        errorJobUnreadable: "Siden kunne ikke læses. Indsæt teksten fra jobopslaget.",
         errorGeneric: "AI-tjenesten gav et uventet svar ({status}). Prøv igen."
     }
 };

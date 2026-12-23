@@ -299,6 +299,7 @@ export const ga: Translations = {
         errorRateLimitMinute: "An iomarca iarratas as a chéile. Bain triail eile as i gceann nóiméid.",
         errorRateLimitDay: "Sroicheadh an teorainn laethúil iarratas. Bain triail eile as amárach.",
         errorUnavailable: "Níl aon tsamhail ar fáil faoi láthair. Bain triail eile as i gceann cúpla nóiméad, nó roghnaigh samhail eile ar an suaitheantas thuas.",
+        errorJobUnreadable: "Níorbh fhéidir an leathanach a léamh. Greamaigh téacs an fhógra poist.",
         errorGeneric: "Thug an tseirbhís IS freagra gan choinne ({status}). Bain triail eile as."
     }
 };

@@ -299,6 +299,7 @@ export const sl: Translations = {
         errorRateLimitMinute: "Preveč zahtev zapored. Poskusite čez minuto.",
         errorRateLimitDay: "Dnevna omejitev zahtev je dosežena. Poskusite jutri.",
         errorUnavailable: "Trenutno ni na voljo noben model. Poskusite čez nekaj minut ali izberite drug model na znački zgoraj.",
+        errorJobUnreadable: "Strani ni bilo mogoče prebrati. Prilepite besedilo oglasa.",
         errorGeneric: "Storitev UI je vrnila nepričakovan odgovor ({status}). Poskusite znova."
     }
 };

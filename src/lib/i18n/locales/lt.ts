@@ -299,6 +299,7 @@ export const lt: Translations = {
         errorRateLimitMinute: "Per daug užklausų iš eilės. Bandyk po minutės.",
         errorRateLimitDay: "Dienos užklausų riba išnaudota. Bandyk rytoj.",
         errorUnavailable: "Šiuo metu nėra prieinamo modelio. Bandyk po kelių minučių arba pasirink kitą modelį viršuje esančiame ženklelyje.",
+        errorJobUnreadable: "Nepavyko perskaityti puslapio. Įklijuok darbo skelbimo tekstą.",
         errorGeneric: "DI paslauga grąžino netikėtą atsakymą ({status}). Bandyk dar kartą."
     }
 };

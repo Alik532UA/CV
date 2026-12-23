@@ -48,7 +48,12 @@ interface ProxyResponse {
 }
 
 /** Коди збою, які надсилає `worker/index.ts`. */
-type ProxyErrorCode = "rate-limited" | "no-providers" | "all-providers-failed" | "bad-request";
+type ProxyErrorCode =
+	| "rate-limited"
+	| "no-providers"
+	| "all-providers-failed"
+	| "bad-request"
+	| "job-unreadable";
 
 const PINNED_KEY = "ai-pinned-model";
 
@@ -68,7 +73,14 @@ function proxyUrl(): string {
  * розряд збою й технічна деталь для журналу; речення складається в `describe()`
  * зі словника вже після того, як стало відомо, якою мовою читають сторінку.
  */
-type FailureKind = "network" | "timeout" | "rateLimitMinute" | "rateLimitDay" | "unavailable" | "http";
+type FailureKind =
+	| "network"
+	| "timeout"
+	| "rateLimitMinute"
+	| "rateLimitDay"
+	| "unavailable"
+	| "jobUnreadable"
+	| "http";
 
 class AiRequestError extends Error {
 	readonly kind: FailureKind;
@@ -95,6 +107,8 @@ class AiRequestError extends Error {
 				return t.ai.errorRateLimitDay;
 			case "unavailable":
 				return t.ai.errorUnavailable;
+			case "jobUnreadable":
+				return t.ai.errorJobUnreadable;
 			case "http":
 				return fill(t.ai.errorGeneric, { status: this.status });
 		}
@@ -135,6 +149,7 @@ function isTimeout(err: unknown): boolean {
 function kindFor(code: ProxyErrorCode | undefined, scope: ProxyResponse["scope"]): FailureKind {
 	if (code === "rate-limited") return scope === "minute" ? "rateLimitMinute" : "rateLimitDay";
 	if (code === "no-providers" || code === "all-providers-failed") return "unavailable";
+	if (code === "job-unreadable") return "jobUnreadable";
 	return "http";
 }
 
@@ -306,8 +321,12 @@ class AiChatState {
 		}
 	}
 
-	async sendMessage(text: string) {
-		if (!text.trim() || this.isLoading) return;
+	/**
+	 * `false` — відповіді немає, і репліки в розмові теж: інакше повтор дав би дві
+	 * однакові поспіль. Текст повертає в поле той, хто викликав.
+	 */
+	async sendMessage(text: string): Promise<boolean> {
+		if (!text.trim() || this.isLoading) return false;
 
 		const userMsg = text.trim();
 		const context = this.history;
@@ -325,16 +344,20 @@ class AiChatState {
 				// репліка. Тут раніше вставлялося «Дякую за запитання!» — ввічлива
 				// фраза від імені моделі, якої модель не казала, і після якої HR
 				// чекав відповіді по суті.
+				this.history = context;
 				this.error = t.ai.emptyAnswer;
 				logService.error("ui", `AI returned an empty reply (model: ${data.model ?? "?"})`);
-				return;
+				return false;
 			}
 
 			this.history = [...this.history, { role: "model", content: modelReply }];
 			logService.info("ui", `Received reply from ${data.model ?? "?"}`);
+			return true;
 		} catch (err) {
+			this.history = context;
 			this.error = describeFailure(err);
 			logService.error("ui", `Send message error: ${detailOf(err)}`);
+			return false;
 		} finally {
 			this.isLoading = false;
 		}

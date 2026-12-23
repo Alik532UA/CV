@@ -299,6 +299,7 @@ export const sq: Translations = {
         errorRateLimitMinute: "Shumë kërkesa njëra pas tjetrës. Provoni pas një minute.",
         errorRateLimitDay: "Kufiri ditor i kërkesave u arrit. Provoni nesër.",
         errorUnavailable: "Për momentin asnjë model nuk është i disponueshëm. Provoni pas disa minutash ose zgjidhni një model tjetër te distinktivi më sipër.",
+        errorJobUnreadable: "Faqja nuk u lexua dot. Ngjisni tekstin e shpalljes së punës.",
         errorGeneric: "Shërbimi i IA-s ktheu një përgjigje të papritur ({status}). Provoni sërish."
     }
 };

@@ -72,6 +72,9 @@ npm run worker:dev   # воркер на http://localhost:8787
 npm run dev          # сайт; у .env: PUBLIC_AI_PROXY_URL=http://localhost:8787
 ```
 
+`worker:dev` вмикає `ALLOW_LOCALHOST`: бойовий воркер сторінок із localhost не
+пускає, тож із ним локальний сайт відповіді не отримає.
+
 `wrangler dev` бере секрети з файлу `worker/.dev.vars` (він у `.gitignore`):
 
 ```

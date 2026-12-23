@@ -10,10 +10,20 @@ workers_dev = true
 [ai]
 binding = "AI"
 
+# Лічильники лімітів, спільні для всіх примірників воркера (rateLimit.ts).
+# Входить у безкоштовний план; створюється сам під час wrangler deploy.
+[[durable_objects.bindings]]
+name = "RATE_LIMITER"
+class_name = "RateLimiter"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["RateLimiter"]
+
 [vars]
 # Кома-розділений список публічних origin'ів, у нижньому регістрі — саме так їх
-# надсилає браузер. localhost сюди писати не треба: будь-який його порт дозволений
-# у коді (порт dev-сервера змінюється, див. isAllowedOrigin).
+# надсилає браузер. localhost тут немає навмисно: його вмикає ALLOW_LOCALHOST, і
+# лише `npm run worker:dev`.
 ALLOWED_ORIGINS = "https://alikcv.pp.ua,https://alik532ua.github.io"
 
 # Ліміти проти вичерпання квоти через відкритий проксі.

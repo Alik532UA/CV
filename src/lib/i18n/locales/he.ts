@@ -302,6 +302,7 @@ export const he: Translations = {
         errorRateLimitMinute: "יותר מדי בקשות ברצף. נסו שוב בעוד דקה.",
         errorRateLimitDay: "מכסת הבקשות היומית נוצלה. נסו שוב מחר.",
         errorUnavailable: "כרגע אין מודל זמין. נסו שוב בעוד כמה דקות או בחרו מודל אחר בתגית שלמעלה.",
+        errorJobUnreadable: "לא ניתן לקרוא את הדף. הדביקו את טקסט המשרה.",
         errorGeneric: "שירות ה-AI החזיר תשובה בלתי צפויה ({status}). נסו שוב."
     }
 };

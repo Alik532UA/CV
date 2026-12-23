@@ -299,6 +299,7 @@ export const ro: Translations = {
         errorRateLimitMinute: "Prea multe cereri la rând. Încercați peste un minut.",
         errorRateLimitDay: "Limita zilnică de cereri a fost atinsă. Încercați mâine.",
         errorUnavailable: "În acest moment niciun model nu este disponibil. Încercați peste câteva minute sau alegeți alt model din insigna de mai sus.",
+        errorJobUnreadable: "Pagina nu a putut fi citită. Lipiți textul anunțului.",
         errorGeneric: "Serviciul IA a returnat un răspuns neașteptat ({status}). Încercați din nou."
     }
 };

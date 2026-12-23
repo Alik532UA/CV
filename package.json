@@ -20,7 +20,7 @@
 		"test": "npm run test:unit && npm run test:e2e",
 		"test:unit": "vitest run",
 		"test:e2e": "playwright test",
-		"worker:dev": "npx -y wrangler dev --config worker/wrangler.toml",
+		"worker:dev": "npx -y wrangler dev --config worker/wrangler.toml --var ALLOW_LOCALHOST:1",
 		"worker:deploy": "npx -y wrangler deploy --config worker/wrangler.toml",
 		"bump": "node scripts/bump-version.js",
 		"version": "node scripts/bump-version.js",

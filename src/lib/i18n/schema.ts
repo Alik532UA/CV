@@ -297,6 +297,8 @@ export interface Translations {
 		errorRateLimitMinute: string;
 		errorRateLimitDay: string;
 		errorUnavailable: string;
+		/** Сторінка вакансії за посиланням не відкрилась — просимо вставити текст. */
+		errorJobUnreadable: string;
 		/** `{status}` — код відповіді проксі; він потрібен у баг-репорті. */
 		errorGeneric: string;
 	};

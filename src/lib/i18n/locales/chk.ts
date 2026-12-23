@@ -306,6 +306,7 @@ export const chk: Translations = {
         errorRateLimitMinute: "Chommong request non eu fansoun. Sotuni sefan mwirin eu minute.",
         errorRateLimitDay: "Ewe limit non ei ran a mwuchuno. Sotuni sefan nesor.",
         errorUnavailable: "Esor eu model mi tongeni ikenai. Sotuni sefan mwirin ekkoch minute, are filata pwan eu model won ewe badge won asan.",
+        errorJobUnreadable: "Ese tongeni an epwe anneani ewe page. Kose mochen paste ewe makkeien angang.",
         errorGeneric: "Ewe AI service a ngeni eu poluwan mi ese affat ({status}). Sotuni sefan."
     }
 };

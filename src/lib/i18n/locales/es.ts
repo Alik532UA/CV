@@ -299,6 +299,7 @@ export const es: Translations = {
         errorRateLimitMinute: "Demasiadas peticiones seguidas. Inténtalo dentro de un minuto.",
         errorRateLimitDay: "Se ha alcanzado el límite diario de peticiones. Inténtalo mañana.",
         errorUnavailable: "Ahora mismo no hay ningún modelo disponible. Inténtalo en unos minutos o elige otro modelo en la insignia de arriba.",
+        errorJobUnreadable: "No se pudo leer la página. Pega el texto de la oferta.",
         errorGeneric: "El servicio de IA devolvió una respuesta inesperada ({status}). Inténtalo de nuevo."
     }
 };

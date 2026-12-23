@@ -299,6 +299,7 @@ export const ja: Translations = {
         errorRateLimitMinute: "短時間にリクエストが多すぎます。1 分ほど待ってからお試しください。",
         errorRateLimitDay: "本日のリクエスト上限に達しました。明日またお試しください。",
         errorUnavailable: "現在利用できるモデルがありません。数分後にもう一度試すか、上のバッジから別のモデルを選んでください。",
+        errorJobUnreadable: "ページを読み取れませんでした。求人の本文を貼り付けてください。",
         errorGeneric: "AI サービスが予期しない応答を返しました（{status}）。もう一度お試しください。"
     }
 };

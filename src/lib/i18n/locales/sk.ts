@@ -299,6 +299,7 @@ export const sk: Translations = {
         errorRateLimitMinute: "Príliš veľa požiadaviek za sebou. Skúste to o minútu.",
         errorRateLimitDay: "Denný limit požiadaviek je vyčerpaný. Skúste to zajtra.",
         errorUnavailable: "Momentálne nie je dostupný žiadny model. Skúste to o pár minút alebo vyberte iný model na odznaku vyššie.",
+        errorJobUnreadable: "Stránku sa nepodarilo prečítať. Vložte text inzerátu.",
         errorGeneric: "Služba AI vrátila neočakávanú odpoveď ({status}). Skúste to znova."
     }
 };

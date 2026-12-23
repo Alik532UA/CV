@@ -299,6 +299,7 @@ export const nl: Translations = {
         errorRateLimitMinute: "Te veel verzoeken achter elkaar. Probeer het over een minuut opnieuw.",
         errorRateLimitDay: "De daglimiet voor verzoeken is bereikt. Probeer het morgen opnieuw.",
         errorUnavailable: "Er is nu geen model beschikbaar. Probeer het over een paar minuten of kies hierboven een ander model.",
+        errorJobUnreadable: "De pagina kon niet worden gelezen. Plak de tekst van de vacature.",
         errorGeneric: "De AI-dienst gaf een onverwacht antwoord ({status}). Probeer het opnieuw."
     }
 };

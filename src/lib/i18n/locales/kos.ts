@@ -306,6 +306,7 @@ export const kos: Translations = {
         errorRateLimitMinute: "Pusla request ke pacl fototo. Srike sifil tukun sie minit.",
         errorRateLimitDay: "Limit lun len se inge safla. Srike sifil lutu.",
         errorUnavailable: "Wangin model oasr in pacl inge. Srike sifil tukun kutu minit, ku sulela sie pac model ke badge lucng.",
+        errorJobUnreadable: "Tia ku in riti page sac. Paste ma simla ke orekma uh.",
         errorGeneric: "AI service uh sang sie top su tia lungse ({status}). Srike sifil."
     }
 };

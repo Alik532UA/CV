@@ -121,6 +121,7 @@ export const enUS: Translations = {
         errorRateLimitMinute: "Too many requests in a row. Try again in a minute.",
         errorRateLimitDay: "The daily request limit has been reached. Try again tomorrow.",
         errorUnavailable: "No AI model is available right now. Try again in a few minutes, or pick another model from the badge above.",
+        errorJobUnreadable: "Could not read that page. Paste the text of the job ad instead.",
         errorGeneric: "The AI service returned an unexpected answer ({status}). Try again."
     }
 };

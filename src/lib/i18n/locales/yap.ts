@@ -306,6 +306,7 @@ export const yap: Translations = {
         errorRateLimitMinute: "Kari yoor e request u tabathan. Mu guy bayay u tomuren reb e minit.",
         errorRateLimitDay: "Ke mus e limit ko re rran ney. Mu guy bayay ko gabul.",
         errorUnavailable: "Dariy beeni e model nib fel' e chiney. Mu guy bayay u tomuren boch e minit, ara mu mel'eg beeni ku bugul e model u fare badge u lang.",
+        errorJobUnreadable: "Dabiyog ni beeg e page. Mu paste e thin ko maruwel.",
         errorGeneric: "Fare AI service e pi'eg reb e fulweg ni dariy ni ka nog ({status}). Mu guy bayay."
     }
 };

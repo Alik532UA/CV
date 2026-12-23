@@ -299,6 +299,7 @@ export const mt: Translations = {
         errorRateLimitMinute: "Wisq talbiet waħda wara l-oħra. Erġa' pprova wara minuta.",
         errorRateLimitDay: "Il-limitu ta' kuljum tat-talbiet intlaħaq. Erġa' pprova għada.",
         errorUnavailable: "Bħalissa m'hemm l-ebda mudell disponibbli. Erġa' pprova wara ftit minuti, jew agħżel mudell ieħor mill-badge ta' fuq.",
+        errorJobUnreadable: "Il-paġna ma setgħetx tinqara. Waħħal it-test tal-avviż tax-xogħol.",
         errorGeneric: "Is-servizz tal-IA ta tweġiba mhux mistennija ({status}). Erġa' pprova."
     }
 };

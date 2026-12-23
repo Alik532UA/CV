@@ -13,11 +13,12 @@
         aiChat.analyzeJob(jobInput);
     }
 
-    function handleSendMessage() {
+    async function handleSendMessage() {
         if (!chatInput.trim()) return;
         const msg = chatInput;
         chatInput = "";
-        aiChat.sendMessage(msg);
+        // Поки чекали, людина могла почати писати інше — його не затираємо.
+        if (!(await aiChat.sendMessage(msg)) && !chatInput) chatInput = msg;
     }
 
     function handleKeydown(e: KeyboardEvent) {

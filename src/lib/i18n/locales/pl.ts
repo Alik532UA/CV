@@ -299,6 +299,7 @@ export const pl: Translations = {
         errorRateLimitMinute: "Zbyt wiele żądań pod rząd. Spróbuj za minutę.",
         errorRateLimitDay: "Dzienny limit żądań został wyczerpany. Spróbuj jutro.",
         errorUnavailable: "W tej chwili żaden model nie jest dostępny. Spróbuj za kilka minut lub wybierz inny model na plakietce powyżej.",
+        errorJobUnreadable: "Nie udało się odczytać strony. Wklej treść ogłoszenia.",
         errorGeneric: "Usługa AI zwróciła nieoczekiwaną odpowiedź ({status}). Spróbuj ponownie."
     }
 };

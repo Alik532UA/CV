@@ -299,6 +299,7 @@ export const fr: Translations = {
         errorRateLimitMinute: "Trop de requêtes d'affilée. Réessayez dans une minute.",
         errorRateLimitDay: "La limite quotidienne de requêtes est atteinte. Réessayez demain.",
         errorUnavailable: "Aucun modèle n'est disponible pour le moment. Réessayez dans quelques minutes ou choisissez un autre modèle sur le badge ci-dessus.",
+        errorJobUnreadable: "Impossible de lire la page. Collez le texte de l'offre.",
         errorGeneric: "Le service IA a renvoyé une réponse inattendue ({status}). Réessayez."
     }
 };

@@ -299,6 +299,7 @@ export const lv: Translations = {
         errorRateLimitMinute: "Pārāk daudz pieprasījumu pēc kārtas. Mēģini pēc minūtes.",
         errorRateLimitDay: "Dienas pieprasījumu limits ir izsmelts. Mēģini rīt.",
         errorUnavailable: "Šobrīd nav pieejams neviens modelis. Mēģini pēc dažām minūtēm vai izvēlies citu modeli augšējā nozīmītē.",
+        errorJobUnreadable: "Lapu neizdevās nolasīt. Ielīmē darba sludinājuma tekstu.",
         errorGeneric: "MI pakalpojums atgrieza negaidītu atbildi ({status}). Mēģini vēlreiz."
     }
 };

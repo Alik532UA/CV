@@ -129,6 +129,40 @@ export function isFirstAnalysis(history: readonly AiPromptMessage[]): boolean {
 	return history.length === 0;
 }
 
+/**
+ * Історія в межах ліміту: вакансія, від якої йде розмова, і ОСТАННІ репліки.
+ *
+ * Доти відкидалося все після місця, де межа скінчилася, рахуючи від початку, —
+ * тобто саме те, про що щойно говорили. Вакансію скорочуємо лише настільки,
+ * наскільки не вистачило місця, і не більше ніж до половини межі.
+ */
+export function trimHistory(
+	history: readonly AiPromptMessage[],
+	maxMessages: number,
+	maxChars: number
+): AiPromptMessage[] {
+	const [first, ...rest] = history;
+	if (!first) return [];
+
+	const firstMinimum = Math.min(first.content.length, Math.floor(maxChars / 2));
+	const recent: AiPromptMessage[] = [];
+	let left = maxChars - firstMinimum;
+	for (const message of rest.reverse()) {
+		if (message.content.length > left || recent.length >= maxMessages - 1) break;
+		left -= message.content.length;
+		recent.unshift(message);
+	}
+
+	const kept = [{ ...first, content: first.content.slice(0, firstMinimum + left) }];
+	for (const message of recent) {
+		// Дві репліки однієї ролі поспіль частина провайдерів відхиляє. Після
+		// вакансії це відповідь на вже відкинуте, далі — повтор після збою.
+		if (message.role !== kept.at(-1)?.role) kept.push(message);
+		else if (kept.length > 1) kept[kept.length - 1] = message;
+	}
+	return kept;
+}
+
 export function buildMessages(
 	input: string,
 	history: readonly AiPromptMessage[] = []

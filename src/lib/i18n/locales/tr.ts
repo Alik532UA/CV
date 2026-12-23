@@ -299,6 +299,7 @@ export const tr: Translations = {
         errorRateLimitMinute: "Arka arkaya çok fazla istek. Bir dakika sonra tekrar deneyin.",
         errorRateLimitDay: "Günlük istek sınırına ulaşıldı. Yarın tekrar deneyin.",
         errorUnavailable: "Şu anda kullanılabilir model yok. Birkaç dakika sonra tekrar deneyin veya yukarıdaki rozetten başka bir model seçin.",
+        errorJobUnreadable: "Sayfa okunamadı. İş ilanının metnini yapıştırın.",
         errorGeneric: "Yapay zekâ hizmeti beklenmedik bir yanıt döndürdü ({status}). Tekrar deneyin."
     }
 };

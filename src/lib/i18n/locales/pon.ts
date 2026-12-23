@@ -306,6 +306,7 @@ export const pon: Translations = {
         errorRateLimitMinute: "Request tohto ni ahnsou mwotomwot. Song sapahl mwurin ehu minit.",
         errorRateLimitDay: "Limit en rahnwet solahr mie. Song sapahl lakapw.",
         errorUnavailable: "Sohte model me mie ansou wet. Song sapahl mwurin ekei minit, de pilada model tohrohr ni badge powe.",
+        errorJobUnreadable: "Sohte kak wadek page-o. Menlau paste mahsen en doahk-o.",
         errorGeneric: "AI service-o kihda sapeng me sohte lelepek ({status}). Song sapahl."
     }
 };

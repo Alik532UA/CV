@@ -299,6 +299,7 @@ export const ca: Translations = {
         errorRateLimitMinute: "Massa peticions seguides. Torna-ho a provar d'aquí a un minut.",
         errorRateLimitDay: "S'ha assolit el límit diari de peticions. Torna-ho a provar demà.",
         errorUnavailable: "Ara mateix no hi ha cap model disponible. Torna-ho a provar d'aquí a uns minuts o tria un altre model a la insígnia de dalt.",
+        errorJobUnreadable: "No s'ha pogut llegir la pàgina. Enganxa el text de l'oferta.",
         errorGeneric: "El servei d'IA ha retornat una resposta inesperada ({status}). Torna-ho a provar."
     }
 };

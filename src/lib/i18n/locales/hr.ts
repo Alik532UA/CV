@@ -299,6 +299,7 @@ export const hr: Translations = {
         errorRateLimitMinute: "Previše zahtjeva zaredom. Pokušajte za minutu.",
         errorRateLimitDay: "Dnevno ograničenje zahtjeva je iscrpljeno. Pokušajte sutra.",
         errorUnavailable: "Trenutačno nije dostupan nijedan model. Pokušajte za nekoliko minuta ili odaberite drugi model na oznaci iznad.",
+        errorJobUnreadable: "Stranicu nije bilo moguće pročitati. Zalijepite tekst oglasa.",
         errorGeneric: "AI usluga je vratila neočekivan odgovor ({status}). Pokušajte ponovno."
     }
 };

@@ -299,6 +299,7 @@ export const et: Translations = {
         errorRateLimitMinute: "Liiga palju päringuid järjest. Proovi minuti pärast uuesti.",
         errorRateLimitDay: "Päevane päringute piir on täis. Proovi homme uuesti.",
         errorUnavailable: "Praegu pole ükski mudel saadaval. Proovi mõne minuti pärast või vali ülal olevast märgist teine mudel.",
+        errorJobUnreadable: "Lehte ei õnnestunud lugeda. Kleebi töökuulutuse tekst.",
         errorGeneric: "Tehisintellekti teenus tagastas ootamatu vastuse ({status}). Proovi uuesti."
     }
 };
