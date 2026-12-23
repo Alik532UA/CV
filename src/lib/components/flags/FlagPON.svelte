@@ -1,10 +1,18 @@
+<script lang="ts">
+	import type { SVGAttributes } from 'svelte/elements';
+
+	// Прапор буває на сторінці двічі, а id має бути один.
+	const uid = $props.id();
+	let rest: SVGAttributes<SVGSVGElement> = $props();
+</script>
+
 <!-- Flag of Pohnpei State, FSM (1977-1992 version). -->
 <svg
     width="32"
     height="24"
     viewBox="0 0 570 300"
     preserveAspectRatio="xMidYMid meet"
-    {...$$restProps}
+    {...rest}
 >
     <defs
     />
@@ -118,18 +126,18 @@
     transform="matrix(18.095238,0,0,25.31746,947.71716,912.16213)">
     <g
     transform="matrix(0.60417861,0,0,0.43584157,-36.623844,-4.1529078)"
-    id="pon-star"
+    id="{uid}-pon-star"
     style="fill:#ffffff">
     <g
-    id="pon-cone">
+    id="{uid}-pon-cone">
     <polygon
     transform="rotate(18,3.1568758,-0.5)"
     points="0,0 0,1 0.5,1 "
-    id="pon-triangle" />
+    id="{uid}-pon-triangle" />
     <use
     
     transform="scale(-1,1)"
-    href="#pon-triangle"
+    href="#{uid}-pon-triangle"
     x="0"
     y="0"
     width="100%"
@@ -138,7 +146,7 @@
     <use
     
     transform="rotate(72)"
-    href="#pon-cone"
+    href="#{uid}-pon-cone"
     x="0"
     y="0"
     width="100%"
@@ -146,7 +154,7 @@
     <use
     
     transform="rotate(-72)"
-    href="#pon-cone"
+    href="#{uid}-pon-cone"
     x="0"
     y="0"
     width="100%"
@@ -154,7 +162,7 @@
     <use
     
     transform="rotate(144)"
-    href="#pon-cone"
+    href="#{uid}-pon-cone"
     x="0"
     y="0"
     width="100%"
@@ -162,7 +170,7 @@
     <use
     
     transform="rotate(-144)"
-    href="#pon-cone"
+    href="#{uid}-pon-cone"
     x="0"
     y="0"
     width="100%"
@@ -171,7 +179,7 @@
     <use
     
     transform="matrix(0.5,0.6247323,-1.2005142,0.5,-21.727845,21.457406)"
-    href="#pon-star"
+    href="#{uid}-pon-star"
     x="0"
     y="0"
     width="100%"
@@ -179,7 +187,7 @@
     <use
     
     transform="matrix(0.5,-0.6247323,1.2005142,0.5,-14.895999,-24.30279)"
-    href="#pon-star"
+    href="#{uid}-pon-star"
     x="0"
     y="0"
     width="100%"
@@ -187,7 +195,7 @@
     <use
     
     transform="matrix(-0.5,0.6247323,-1.2005142,-0.5,-58.351688,18.612024)"
-    href="#pon-star"
+    href="#{uid}-pon-star"
     x="0"
     y="0"
     width="100%"
@@ -195,7 +203,7 @@
     <use
     
     transform="matrix(-0.5,-0.6247323,1.2005142,-0.5,-51.519842,-27.148173)"
-    href="#pon-star"
+    href="#{uid}-pon-star"
     x="0"
     y="0"
     width="100%"
@@ -203,7 +211,7 @@
     <use
     
     transform="rotate(180,-36.623844,-2.8453829)"
-    href="#pon-star"
+    href="#{uid}-pon-star"
     x="0"
     y="0"
     width="100%"

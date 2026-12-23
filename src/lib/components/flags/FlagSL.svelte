@@ -1,10 +1,18 @@
+<script lang="ts">
+	import type { SVGAttributes } from 'svelte/elements';
+
+	// Прапор буває на сторінці двічі, а id має бути один.
+	const uid = $props.id();
+	let rest: SVGAttributes<SVGSVGElement> = $props();
+</script>
+
 <!-- Flag of Slovenia — with Mount Triglav and the sea. -->
 <svg
     width="32"
     height="24"
     viewBox="0 0 12 6"
     preserveAspectRatio="xMidYMid meet"
-    {...$$restProps}
+    {...rest}
 >
     <defs
     />
@@ -36,18 +44,18 @@
     <g
     style="fill:#fde80e;fill-opacity:1"
     transform="matrix(0.02100012,0,0,0.02100012,-0.106483,3.4779739)"
-    id="sl-a">
+    id="{uid}-sl-a">
     <path
     style="fill:#fde80e;fill-rule:evenodd;fill-opacity:1"
     
     d="m 134.0937,-109.56066 h 6.96082 l -3.48041,6.02733"
-    id="sl-b" />
+    id="{uid}-sl-b" />
     <use
     y="0"
     x="0"
     style="fill:#fde80e;fill-opacity:1"
     
-    href="#sl-b"
+    href="#{uid}-sl-b"
     width="600"
     transform="matrix(1,0,0,-1,3e-4,-215.1037)"
     height="300" />
@@ -60,7 +68,7 @@
     y="0"
     x="0"
     
-    href="#sl-a"
+    href="#{uid}-sl-a"
     width="600"
     transform="matrix(47.618776,0,0,47.618776,25.79089,-165.61753)"
     height="300"
@@ -69,7 +77,7 @@
     y="0"
     x="0"
     
-    href="#sl-a"
+    href="#{uid}-sl-a"
     width="600"
     transform="matrix(47.618776,0,0,47.618776,15.43089,-151.74253)"
     height="300"
